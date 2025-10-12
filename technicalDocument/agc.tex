@@ -1,0 +1,249 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+% \setmainfont{Times New Roman}
+% \setCJKmainfont{宋体}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\graphicspath{{C:/latex_image/}}
+\title{自动增益控制放大器设计报告}
+\author{李梓粤\quad 23344093 \quad 谢嘉锐 \quad23309166}
+\date{}
+\begin{document}
+\maketitle
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\section{摘要}
+自动增益控制放大器（Automatic Gain Control Amplifier，简称AGC放大器）是一种能够根据输入信号强度自动调整增益（放大倍数）的电路或系统。其核心目的是在输入信号动态范围较大时，保持输出信号的幅度相对稳定，避免信号过载或失真，同时确保弱信号能被有效放大。在一些需要稳定信号幅度的领域具广泛的应用：在通信领域，AGC可以补偿信号传输过程的衰减和干扰，确保输出的一致性；助听器中的AGC电路可以自动调节音量，避免音量突变造成的损伤等等。针对题目的基础要求和提高要求，我们分别制作了两种具有不同优势和适用领域的自动增益控制放大器，搭配使用可以有效实现题目要求。\textbf{设计报告中所有PCB板均为自制}。
+
+\textbf{关键词：自动增益控制，vca821，stm32，继电器}
+\section{基础要求电路}
+
+根据基础要求，我们设计了一个基于stm32和继电器模块的自动增益控制放大器，stm32型号为stm32F103C8T6。主要分为三个部分：\textbf{输入输出缩小电路、stm32控制电路、核心放大电路}。
+\begin{figure}[H]
+	\begin{minipage}{0.49\linewidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{pcb1}
+		\caption*{顶层}
+	\end{minipage}
+	\begin{minipage}{0.49\linewidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{pcb4}
+		\caption*{底层}
+	\end{minipage}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06051}
+\caption*{基础电路原理图}
+%\label{fig:}
+\end{figure}
+\subsection{输入输出缩小电路}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06034}
+\caption{输入输出缩小电路}
+\end{figure}
+stm32的ADC所能读取的范围为$0\sim 3.3V$，不能满足题目要求，同时为了避免引脚电压过高，故输入输出均通过两级反向比例放大电路缩小，再在读取电压值时通过乘上一个比例系数来还原原始电压值。
+\subsection{stm32控制电路}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06033}
+\caption{stm32控制电路}
+\end{figure}
+stm32的主要功能包括\textbf{ADC采集输入输出电压幅值、OLED显示输入输出电压幅值和放大倍数、自动切换挡位、手动切换挡位}等。以下展示核心代码块。
+\lstset{    
+ numbers=left,                                        % 在左侧显示行号
+ numberstyle=\tiny\color{gray},                       % 设定行号格式
+ frame=none,                                          % 不显示背景边框
+ backgroundcolor=\color[RGB]{245,245,244},            % 设定背景颜色
+ keywordstyle=\color[RGB]{40,40,255},                 % 设定关键字颜色
+ numberstyle=\footnotesize\color{darkgray},           
+ commentstyle=\color[RGB]{0,96,96},                   % 设置代码注释的格式
+ stringstyle=\color[RGB]{128,0,0},   		 		  % 设置字符串格式
+ showstringspaces=false,                              % 不显示字符串中的空格
+ language=c++,                                        % 设置语言
+ breaklines = true, 
+}
+{\fontspec{Consolas} 
+\begin{lstlisting}[caption = ADC采集输入输出电压幅值]
+	if(count == 200){ //采集满200次后计算峰峰值和平均值，保证数据准确，实现精确控制
+		Vout=(float)(HD0-LD0)/4095.0*3.3*2;  //V代表峰峰值，用于交流信号，U代表平均值用于直流信号
+		Uout=(float)(HD0+LD0)/2/4095.0*3.3*2;
+		Vin=(float)(HD1-LD1)/4095.0*3.3*2.6;
+		Uin=(float)(HD1+LD1)/2/4095.0*3.3*2.6;
+		HD0 = 0, HD1 = 0, LD0 = 4095, LD1 = 4095; //重置各变量，方便信号改变后重新测量
+		count = 0;
+	}
+	count = count + 1;
+	temp0 = AD_GetValue(ADC_Channel_4);	//单次启动ADC，转换通道4
+	temp1 = AD_GetValue(ADC_Channel_5);	//单次启动ADC，转换通道5
+		
+	if(HD0<temp0)
+		HD0=temp0;
+	if(LD0>temp0)
+		LD0=temp0;
+	if(HD1<temp1)
+		HD1=temp1;		
+	if(LD1>temp1)
+		LD1=temp1;	//记录所采集的最大值和最小值以计算峰峰值和平均值
+
+	amp0 = Vout/Vin;  //计算峰峰值放大倍数，用于交流信号
+	amp1 = Uout/Uin;  //计算平均值放大倍数，用于直流信号
+\end{lstlisting}
+\begin{lstlisting}[caption = OLED输出]
+	OLED_ShowString(1, 1, "Vin:0.000V");
+	OLED_ShowNum(1,5,Vin,1);
+	OLED_ShowNum(1,7,(uint16_t)(Vin*1000)%1000,3); //显示到小数点后三位
+
+	OLED_ShowNum(2,13,amp0,1);
+	OLED_ShowNum(2,15,(uint16_t)(amp0*100)%100,2); //显示放大倍数
+	\end{lstlisting}
+	\begin{lstlisting}[caption = 自动切换挡位]
+	if ((Vin > 0.1 && Vin <= 0.4)  || Uin <= 0.4 && Uin>0.1){
+		GPIO_SetBits(GPIOA, GPIO_Pin_11);
+		GPIO_ResetBits(GPIOA, GPIO_Pin_10);
+		GPIO_ResetBits(GPIOA, GPIO_Pin_9);
+		GPIO_ResetBits(GPIOA, GPIO_Pin_8); //5倍
+	}
+\end{lstlisting}
+\begin{lstlisting}[caption = 手动切换挡位]
+	Key_Num_pre = Key_GetNum(); //读取按键
+	if(Key_Num_pre == 0){
+		Key_Num_r = Key_Num_r; //无按键输入时，保持原挡位
+	}
+	else{
+		Key_Num_r = Key_Num_pre; 
+	}
+\end{lstlisting}
+}
+
+\subsection{核心放大电路}
+通过stm32引脚输出来控制继电器的开关，继电器激活时对应的反馈通路打开，即可调整到对应挡位。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06035}
+\caption{核心放大电路}
+\end{figure}
+
+\section{优缺点及特点分析}
+该电路优点是能精准控制放大倍数，能够满足不同放大倍数的要求。但缺点是具有最终稳定的电压范围较大，不能精准控制电压。
+此外，我们将核心放大电路的反馈电阻更换成滑动变阻器，可实现不同放大倍数挡位的配置，提高了灵活性，同时可以进行校准，消除其他定值电阻阻值误差带来的影响，提高准确性。
+
+\section{提高要求电路}
+根据提高要求，我们设计了一个基于VCA821的自动增益控制放大器。电路图如图4所示，主要分为三个部分：\textbf{输入缩小电路、AGC控制环路、输出放大电路}。
+\begin{figure}[H]
+	\begin{minipage}{0.49\linewidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{pcb2}
+		\caption*{顶层}
+	\end{minipage}
+	\begin{minipage}{0.49\linewidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{pcb3}
+		\caption*{底层}
+	\end{minipage}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06031}
+\caption{基于VCA821的自动增益控制放大器}
+\end{figure}
+
+\subsection{输入缩小电路}
+5V供电下，VCA821的输入电压范围为$-2.1V\sim 1.6V$，不能满足赛题中输入电压$0.1V_{pp}\sim 10V_{pp}$的要求，综合考虑后采用两级反相比例放大电路对输入信号进行初步缩小，以提高电路的输入电压范围。该部分电路所用运放为OPA2134，其压摆率在3.1V/us以上，能有效满足带宽要求。
+
+若只采用一级反相比例放大电路，对于直流信号，反相后电位始终为负，Vg电位时刻保持初始值4.19V，后续的AGC环路将失效（具体原理见后续对于AGC环路的分析），故采用两级反相比例放大电路。
+\subsection{AGC控制环路}
+\subsubsection{VCA821介绍}
+如图5所示：AGC控制环路主要由VCA821、OPA695、OPA820组成。OPA695和OPA820为高速运放，VCA821为可变增益运放。在讲解AGC环路的功能原理前，先介绍一下VCA821的引脚功能。
+
+VCA821是一个可控增益运算放大器，如图5所示，“+VIN”和“-VIN”为输入端；“+RG”和“-RG”引脚连接电阻R5，FB和OUT连接电阻R3，这个两个电阻的比值R3/R5决定了最大增益；Vref为参考电压，与电阻连接后接地；Vg引脚用来控制增益的大小，可通过改变Vg引脚的输入电位改变增益。如图6所示：Vg有效的作用区间为0.7V到1.1V，在此区间内，增益随Vg电压近似线性增长，Vg < 0.7V，Vg > 1.1V时，放大倍数几乎不变，Vg电位对增益无影响。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=3in,height=2.6in]{vca821}
+            \caption{VCA821}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=3in,height=2.6in]{06032}
+            \caption{增益随Vg电位变化}
+    \end{minipage}
+\end{figure}
+\subsubsection{AGC控制原理}
+没有输入时，Vg电位为4.19V，VCA821增益最大。输入4Vpp、2kHz的交流信号，相应的信号波形如图7所示：VF1~VF5为探针信号，具体位置见灰色区域，VG1为输入信号。输入信号VG1经过缩小电路后幅度变为430mV。
+
+t=0时，$Vg$电位为4.19V，VCA821增益最大，放大倍数为10，VCA821输出信号VF1略有失真（驱动电压的限制），幅度约为3.7V。VF1进入OPA695进行放大，由于VF1本身的幅度已经较大，接近电源电压，所以VF2的波形明显失真，幅度约为3.7V。VF2的信号进入OPA820构成的积分运算电路，电路通过串联一个二极管，对VF2进行“整流”，当$U_{VF2}-U_N$大于二极管的导通电压$V_D$，R8有电流流过，电容放电，VF3的电位降低。随着VF3电位的降低，VCA821的增益减小，VF2的幅度减小，当减小到$VF2_{max}-U_N=V_D$时，电容就不再放电，VF3的电位保持不变，最终实现输出信号的稳定。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06038}
+\caption{信号波形}
+\end{figure}
+
+\subsubsection{异常情况分析}
+（1）输入过小
+
+由上述内容可知，只要输出信号没有达到稳定值，AGC环路就会让增益一直降低，直到达到稳定值。然而，当输出信号太小时，VF2的幅度太小，不足以导通二极管，电容不放电，VF3的电位基本不变，最终输出小于稳定值。因此输入电压不能过小，如需进一步增大输入电压，则需提高输入放大电路的放大倍数；
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06041}
+\caption{信号波形(输入20mVpp、2kHz)}
+%\label{fig:}
+\end{figure}
+（2）输入负电位
+
+如果VCA821输入负电位的直流信号，即VF5 < 0。则VF1 < 0，二极管不导通，电容不放电，增益不变，最终不能实现稳定功能。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{06042}
+\caption{信号波形（输入-1V，直流)}
+%\label{fig:}
+\end{figure}
+\subsection{输出放大电路}
+通过调节OPA820反相端的电位值，可以调节输出稳定的电压值。但若调节使得输出的交流信号幅度（即峰峰值的一半）稳定在500mV，则当输入直流信号时，最终输出也将稳定在500mV，而不是1V，所以加入输出放大电路单独对直流信号进行放大。直流信号放大对于运算放大器的压摆率没有要求，故使用LM358，降低成本，实现性能指标与制造成本的平衡。
+\subsection{优缺点及特点分析}
+该电路可实现高稳定度的输出电压值，但无法准确控制放大倍数。
+特点：我们在加入了AGC控制环路和输出放大电路中均加入了滑动变阻器，使得最终输出的稳定电压值可调，显著提高了该电路的灵活性，使其可适应不同的稳定电压需求。
+
+\section{总结}
+我们设计了两种自动增益控制放大器，分别可以满足赛题中的基础要求和提高要求。在实际使用中，可根据具体需要选择使用。例如，当要求放大倍数精确可控而输出稳定度要求较低时，可选择基础要求电路；当要求输出偏差极小的稳定电压而放大倍数并不十分重要时，可选择提高要求电路。此外，我们在两种电路中均加入了滑动变阻器，使得电路相关参数可配置，有利于电路在不同需求场景下使用。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig}
+\caption{应用场景决策}
+%\label{fig:}
+\end{figure}
+\begin{table}[H]
+  \centering
+  \caption*{电路参数}
+  %\label{tab:}
+  \begin{tabular}{ccccc} % 修改列格式：l(左对齐), c(居中), r(右对齐)
+	\toprule		
+	\textbf{电路类型} & \textbf{输入阻抗} & \textbf{输出阻抗} & \textbf{输入电压范围} & \textbf{带宽} \\
+	\midrule
+	\textbf{基础要求电路} & $ 109k\Omega $ & $8.53\Omega$ &  $0.1V_{pp}\sim 10V_{pp}$ & $1Hz\sim 100kHz$   \\
+	\textbf{提高要求电路} & $ 109k\Omega $ & $3.37\Omega$ &  $ 0.1V_{pp}\sim 10V_{pp} $ &$ 10Hz\sim 100kHz $\\
+	\bottomrule
+  \end{tabular}
+\end{table}
+}
+\end{document}
+
+

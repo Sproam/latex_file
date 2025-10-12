@@ -1,0 +1,109 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{unicode-math}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\graphicspath{{C:/latex_image/}}
+\title{实验7\quad 频率调制（变容二极管调频器）}
+\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
+\date{\today}
+\begin{document}
+\maketitle
+% \vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\section{实验目的}
+1．熟悉电子元器件和高频电子线路实验系统；
+
+2．掌握用变容二极管调频振荡器实现FM的方法；
+
+3．理解静态调制特性、动态调制特性概念和测试方法。
+\section{实验内容概要}
+1．用示波器观察调频器输出波形，考察各种因素对于调频器输出波形的影响；
+
+2．变容二极管调频器静态调制特性测量；
+
+3．变容二极管调频器动态调制特性测量。
+\section{具体实验}
+\subsection{测试结果}
+\subsubsection{静态调制特性测量}
+\begin{table}[H]
+\centering
+\caption{测试表格}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$V_{12PO1}(V)$ & 2&2.5 &3	&3.5&	4&	4.5&	5&	5.5&	6&	6.5&	7&	7.5&	8&	8.5 \\ \hline
+$F_0(MHz)$ & 5.58 & 5.78 &6.00 &6.25 & 6.48 & 6.71& 6.87& 6.99& 7.09 & 7.15&7.18 &7.21 &7.23   &7.24\\ \hline
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06135}
+\caption{静态调制特性曲线}
+%\label{fig:}
+\end{figure}        
+\subsubsection{动态调制特性测量}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06131}
+\caption{调频波波形}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06132}
+\caption{调制信号与鉴频信号对比}
+%\label{fig:}
+\end{figure}
+由于存在调频系数$m_f$，鉴频信号与调制信号的幅值间呈一定的比例关系；
+
+由于鉴频器的非线性特点，鉴频信号与调制信号间有一定相移。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06133}
+        \caption{输入信号幅度过大时失真}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06134}
+        \caption{输入信号频率过小时失真}
+    \end{minipage}
+\end{figure}
+输入信号幅度过大时，最大频偏$\Delta \omega=k_f U_{\Omega m}$增大，则在将调频波转换成调幅调频波时，会超出谐振曲线线性度好的区域并出现割底失真；
+
+理论上输入信号的频率改变并不会导致失真。实验中在较大范围内改变频率时也并未产生失真现象，但在极低频率时也会产生一定的失真现象，可能是由于改变频率时输入幅度也略微改变等因素导致的。
+\subsection{结果分析}
+
+1．根据实验数据，在坐标纸上画出静态调制特性曲线，说明曲线斜率受哪些因素影响。
+如图
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06135}
+\caption{静态调制特性曲线}
+%\label{fig:}
+\end{figure}
+变容二极管的C-U关系可表示为$C=A(U-U^{'})^{-n}$，其中$A$为常数，$U^{'}$为势垒电压，$U$为外加反偏压，$n$为变容二极管主要参数之一。不妨取$n$ = 1，代入公式$$f=\frac{1}{2\pi\sqrt{L(C+C^{'})}}$$ 忽略$C^{'}$以获得更直观的表达式如下
+
+$$f=\frac{\sqrt{A(U-U^{'})}}{2\pi\sqrt{L}}$$
+
+由实验可知其曲线大致呈二分之一次方增长，与理论符合得较好。静态调制特性曲线斜率受到$A\,U\,U{'}\,n\,L\,C^{'}$等诸多因素的影响。
+
+2．说明4W1对于调频器工作的影响。
+
+调频器电路中，加到变容二极管上的直流偏置为+12V经由4W1、4R8和4R6分压后，从4R6得到的电压，因而调节4W1即可调整偏压。本实验所用调频器本质上是一个电容三点式振荡器（共基接法），调整电位器4W1，可改变变容二极管的偏压，即改变了变容二极管的容量，进而改变其振荡频率。当调整4W1增大偏压时，电容值下降，振荡频率增大。振荡频率过高时，可能使得调频器工作在谐振曲线线性度较差的区域内；谐振频率过低时，可能使得鉴频灵敏度过低。
+\section{总结}
+通过本次实验，我深入了解了调频技术的实现原理与关键特性。我主要验证了变容二极管对振荡频率的控制作用，明确了调频机制。对于鉴频过程中发生的各种失真现象，我也探究了其原理。对于实验结果，我通过公式的推导验证了实验现象的合理性，为今后的实验积累了宝贵的经验。
+}
+
+\end{document}
+

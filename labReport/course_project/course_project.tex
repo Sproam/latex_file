@@ -1,0 +1,165 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+% \setmainfont{Times New Roman}
+% \setCJKmainfont{宋体}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\newcommand{\makecover}{
+    \thispagestyle{empty} % 封面无页眉页脚
+    \begin{center}
+    
+        % 顶部校徽/校名（可选）
+        \vspace*{1.5cm}
+        % \includegraphics[width=0.3\textwidth]{university-logo} \\ % 替换为校徽文件名
+        % {\fontsize{22pt}{0}\selectfont \textbf{某某大学}} \\
+        \vspace{1.5cm}
+        
+        % 主标题
+        {\fontsize{26pt}{0}\selectfont \textbf{课程设计报告}} \\
+        \vspace{2cm}
+        
+        % 分隔线
+        \rule{\textwidth}{1pt} \\
+        \vspace{0.5cm}
+        
+        % 报告题目
+        {\fontsize{20pt}{0}\selectfont \textbf{小信号调谐放大器}} \\ % 替换为你的题目
+        \vspace{0.18cm}
+        \rule{\textwidth}{1pt} \\
+        \vspace{2.5cm}
+        
+        % 个人信息
+        \begin{tabular}{r l}
+            \fontsize{16pt}{0}\selectfont \textbf{课\hspace{2em}程：} & 
+            \fontsize{16pt}{0}\selectfont 高频电路 \\ % 替换为课程名
+            \\
+            \fontsize{16pt}{0}\selectfont \textbf{专\hspace{2em}业：} & 
+            \fontsize{16pt}{0}\selectfont 微电子科学与工程 \\ % 替换为你的专业
+            \\
+            \fontsize{16pt}{0}\selectfont \textbf{学\hspace{2em}号：} & 
+            \fontsize{16pt}{0}\selectfont 23309166 \\ % 替换为你的学号
+            \\
+            \fontsize{16pt}{0}\selectfont \textbf{姓\hspace{2em}名：} & 
+            \fontsize{16pt}{0}\selectfont 谢嘉锐 \\ % 替换为你的姓名
+            \\
+        \end{tabular}
+        \vfill
+        
+        % 底部日期
+        {\fontsize{18pt}{0}\selectfont \textbf{2025年6月10日}} \\
+        \vspace{1.5cm}
+    \end{center}
+    \newpage
+}
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\graphicspath{{C:/latex_image/}}
+\title{小信号调谐放大器设计报告}
+\author{微电子科学与工程\quad 23309166 \quad 谢嘉锐}
+\date{}
+\begin{document}
+\makecover
+
+\maketitle
+\vspace*{-0.5cm}
+{\fontsize{12bp}{14.4bp}\selectfont
+\section{方案设计}
+使用共射放大电路及LC并联谐振回路构成小信号调谐放大器。输入信号端接$1\mu F$隔直电容消除小信号中的直流偏移干扰；电源通过两个电阻分压，在基极处形成偏置电压以设置恰当的静态工作点，保证电路处于正常工作状态；发射极接$100\Omega$电阻形成负反馈，可抑制三极管的温漂，保持输出信号稳定，同时该电阻两端并联$1\mu F$电容以消除该电阻对交流等效电路的影响；输出信号端接$1\mu F$电容去除直流分量；在PCB板设计中，加入抽头选项，可选择是否将信号通过抽头输出，抽头可提高等效负载，进而提高放大倍数与Q值，但也会降低相对带宽，须根据实际情况选择，报告中的小信号调谐放大器最终没有采用抽头输出。PCB板及最终等效原理图如下。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06231}
+        \caption{PCB板2D预览图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06232}
+        \caption{最终等效原理图}
+    \end{minipage}
+\end{figure}
+\section{电路参数计算与元件选择}
+\subsection{静态工作点设置}
+电源电压$E_c=12V$，基极偏置电压 $U_b=E_c\cdot \frac{R_1}{R_2}=4.8V$，发射极电流 $I_c=\frac{U_b-0.7}{R_e}=41mV$
+\subsection{谐振回路元件参数选择}
+小信号调谐放大器采用390pF电容、180nH和200nH电感构成并联谐振回路，由$$f=\frac{1}{2\pi \sqrt{LC}}\quad L=L_1+L_2$$计算得出谐振频率约为$13.07MHz$,略大于目标谐振频率，但由于三极管极间电容、器件误差等诸多因素的影响，最终实测效果中谐振频率约为$11.80MHz$，符合要求，故采用此元件组合；隔直电容均采用$1\mu F$，负载电容采用要求的$510\Omega$，三极管采用要求的MMBT2222A型号；分压电阻$R_1$、$R_2$分别采用$15k\Omega$和$10k\Omega$；发射极电阻采用$100\Omega$。
+\section{仿真调试与分析}
+实验仿真电路图如下，multisim中缺少180nH元件，故用150nH替代，其影响可以忽略。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06236}
+\caption{实验仿真电路图}
+%\label{fig:}
+\end{figure}
+\begin{table}[H]
+  \centering
+  \caption*{\textbf{仿真数据}}
+  %\label{tab:}
+  \begin{tabular}{ccccccc}
+    \toprule
+    \textbf{谐振频率} & \textbf{电路增益}& \textbf{下限频率} & \textbf{上限频率}&\textbf{频带宽度} &\textbf{相对带宽}  \\
+    \midrule
+    12.41MHz &39.49dB & 10.76MHz & 14.29MHz &3.53MHz& 28.44\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06233}
+        \caption{下限频率}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06234}
+        \caption{谐振频率}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{06235}
+        \caption{上限频率}
+    \end{minipage}   
+\end{figure}
+仿真测试结果符合最终要求。但仿真结果与实际有较大误差，可能是由于高频情况下示波器、信号发生器等存在误差，电路板中的各寄生参数也有一定影响。
+\section{实验验证与测试}
+\subsection{测试结果}
+\begin{table}[H]
+  \centering
+  \caption*{\textbf{实测参数}}
+  %\label{tab:}
+  \begin{tabular}{ccccccc}
+    \toprule
+    \textbf{谐振频率} & \textbf{输出电压} & \textbf{下限频率} & \textbf{上限频率}&\textbf{频带宽度} &\textbf{相对带宽}  & \textbf{电路增益}\\
+    \midrule
+    11.8MHz & 1680mV & 8.34MHz & 13.00MHz &4.66MHz&39.5\%&30.53dB\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{06237}
+\caption{实物图}
+%\label{fig:}
+\end{figure}
+\subsection{结果分析}
+在制作该课程设计时，发现部分示波器与信号发生器等设备存在较大误差，导致结果偏差，耗费了很多时间，最终也没有很好地实现设计目标。报告中的小信号调谐放大器增益较小而相对带宽过大,根据公式$BQ=f$分析可知品质因数过低，又根据$$Q=\frac{R}{wL}\quad f=\frac{1}{2\pi \sqrt{LC}}$$理论上若适当减小L值，增大C值可在保持谐振频率不变的情况下提高品质因数，进而提高增益并减小带宽。但实测难以继续提高增益。可能的原因有：电路中三极管、导线等的寄生参数较大；PCB板设计不当，没有在电源电压接入处加入排针，只能通过将杜邦线焊接到焊盘上来提供电源电压，导致了很大误差；PCB板设计中没有使用铺铜来提高对电磁干扰的屏蔽作用等等。同时课程设计时间紧迫，导致最终实验效果未能完全实现最终要求。
+\subsection{总结}
+通过本次课程设计，我回顾了小信号调谐放大器的电路原理，并且完成了电路图和PCB设计、焊接、测试等流程，积累了宝贵的经验。尽管本次课程设计未能完美实现所有设计目标，但所遇到的情况，包括设备误差、寄生参数、PCB设计缺陷、时间压力等是很有价值的工程实践体验。在未来的电子设计项目中，我会更加注重工程实现的细节、可靠性和可测试性，避免重蹈覆辙，为设计出性能更稳定、更符合预期的电路打下坚实基础。
+
+}
+\end{document}
+
+

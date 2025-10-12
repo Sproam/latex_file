@@ -1,0 +1,227 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[top=2.54cm, bottom=2.54cm, left=3.17cm, right=3.17cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/latex_image/}}
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots}}
+\title{实验1 小信号调谐放大器（单调谐与双调谐放大器）}
+\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
+\date{\today}
+\begin{document}
+\maketitle
+% \vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+
+\section{实验目的}
+1.熟悉高频电子实验系统及元器件。
+
+2.理解单调谐/双调谐放大器原理。
+
+3.掌握幅频特性测量方法。
+
+4.分析集电极负载对谐振回路的影响。
+
+5.了解动态范围的测量与特性。
+\section{实验内容概要}
+1.点测法测单调谐/双调谐幅频特性。
+
+2.示波器测输入/输出幅度，计算放大倍数。
+
+3.观察耦合电容对双调谐曲线的影响。
+
+4.测试动态范围及波形失真现象。
+
+5.探究集电极负载对幅频特性的影响。
+\section{具体实验}
+\subsection{测试结果}
+
+\begin{table}[H]
+    \hspace{-0.1\textwidth}
+    \resizebox{1.2\textwidth}{!}{
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    输入信号频率（MHz） & 5.0 & 5.2 & 5.4 & 5.6 & 5.8 & 6.0 & 6.2 & 6.3 & 6.5 & 6.7 & 6.9 & 7.1 & 7.3 & 7.5 \\ \hline
+    输出电压幅值（mV）  &  640 & 720    & 800   & 880   & 1040    & 1280    & 1760    & 1840    &   1440  &  1040   &  920   &  720   &  690   &  640   \\ \hline
+    放大倍数 &3.2	&3.6&4.0&4.4&	5.2&	6.4	&8.8&	9.2	&7.2&5.2	&4.6&3.6&3.5&3.2 \\ \hline
+    \end{tabular}
+    }
+    \caption*{表1:单调谐,未接1R25}
+\end{table}
+\begin{table}[H]
+    \hspace{-0.1\textwidth}
+    \resizebox{1.2\textwidth}{!}{
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    输入信号频率（MHz） & 5.0 & 5.2 & 5.4 & 5.6 & 5.8 & 6.0 & 6.2 & 6.3 & 6.5 & 6.7 & 6.9 & 7.1 & 7.3 & 7.5 \\ \hline
+    输出电压幅值（mV） &640& 720& 760 &800& 880 &960 &1120& 1280 &1200 &1120& 960& 800& 720 &640   \\ \hline
+    放大倍数 &3.2	&3.6&3.8&4.0&4.4&	4.8&5.6	&6.4&6.0&5.6	&4.8&4.0&3.6&3.2 \\ \hline
+    \end{tabular}
+    }
+    \caption*{表2:单调谐,接通1R25}
+\end{table}
+\begin{table}[H]
+    \hspace{-0.1\textwidth}
+    \resizebox{1.2\textwidth}{!}{
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    放大器输入信号频率（MHz） &5.0&5.2& 5.4 & 5.5 & 5.6 & 5.7 & 5.8 & 5.9 & 6.0 & 6.1 & 6.2 & 6.3 & 6.4 & 6.5 & 6.6 & 6.7& 6.8&7.0\\ \hline
+    放大器输出幅度（mV）   &560& 580&960&1320 & 1560 & 1440 & 1240 &1220 &1160 & 1200 & 1280 & 1440 &1520  &1560 &1360  &1080 &920& 800 \\ \hline
+    \end{tabular}}
+    \caption*{表3:双调谐,耦合电容为某一值时}
+    \end{table}
+\begin{table}[H]
+    \hspace{-0.1\textwidth}
+    \resizebox{1.2\textwidth}{!}{
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    放大器输入信号频率（MHz）  &4.2 &4.4 &4.6 &4.8& 5.0& 5.1& 5.2& 5.3& 5.4 &5.6& 5.8 &6.0 &6.2 &6.3 &6.4 &6.6 &6.8& 7.0 &7.2 &7.4 &7.6 &7.8\\ \hline
+    放大器输出幅度（mV）   & 500 &520& 580 &660 &920& 1260& 1620 &1360 &1120 &1020& 940 &980& 1200& 1320 &1460 &1280 &940 &760 &680& 600 &580 &560\\ \hline
+    \end{tabular}}
+    \caption*{表4:双调谐,耦合电容增大时}
+    \end{table}
+
+\begin{table}[H]
+    \hspace{-0.1\textwidth}
+    \resizebox{1.2\textwidth}{!}{
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    放大器输入信号频率（MHz） &4.4& 4.6&4.8 &5.0 &5.2& 5.3& 5.4& 5.6 &5.8 &6.0& 6.2& 6.3 &6.4& 6.6& 6.8 &7& 7.2 \\ \hline
+    放大器输出幅度（mV）   &520 &580&620& 680& 740 &830 &920 &1120 &1280 &1340 &1400& 1460 &1280 &760& 680 &600 &580 \\ \hline
+    \end{tabular}}
+    \caption*{表5:双调谐,耦合电容减小时}
+    \end{table}
+    
+\begin{table}[H]
+    \hspace{-0.1\textwidth}
+    \resizebox{1.2\textwidth}{!}{
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    放大器输入（mV） & 150 & 180 & 200 & 230 & 250 & 280 & 310 & 350 & 400 & 500& 600&700\\ \hline
+    放大器输出（V）& 0.83 &1.06& 1.20& 1.52& 1.88 &2.21 &2.64& 4.08 &5.96& 7.00 &7.98 &9.10  \\ \hline
+    放大器电压放大倍数  &5.53&	5.88	&6.00	&6.60	&7.52&	7.89&	8.52	&11.66	&14.90	&14.00	&13.30	&13.00\\ \hline
+    \end{tabular}}
+    \caption*{表6:单调谐,改变输入电压}
+    \end{table}
+
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"表1"}
+            \caption{不接1R25时}
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"表3"}
+            \caption{接通1R25时}
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"表2"}
+            \caption{耦合电容为某一值时}
+
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"表4"}
+            \caption{耦合电容增大时}
+
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"图5"}
+            \caption{耦合电容减小时}
+
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"表6"}
+            \caption{输入输出曲线}
+
+        \end{minipage}
+            \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{"表7"}
+            \caption{输入-放大倍数曲线}
+        \end{minipage}
+\end{figure}
+    
+\subsection{结果分析}
+1．画出单调谐和双调谐的幅频特性，计算幅值从最大值下降到0.707时的带宽，并由此说明其优缺点。比较单调谐和双调谐在特性曲线上有何不同？
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}{0.49\linewidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{"表1"}
+		\caption*{单调谐幅频特性曲线}
+	\end{minipage}
+	\begin{minipage}{0.49\linewidth}
+		\centering
+		\includegraphics[width=0.9\linewidth]{"表2"}
+		\caption*{双调谐幅频特性曲线}
+	\end{minipage}
+\end{figure}
+
+根据图像及数据，幅值下降到0.707倍时，单调谐对应频率为6.00MHz与6.55MHz，带宽0.55MHz；
+
+双调谐对应频率为5.45MHz与6.75MHz，带宽1.3MHz。
+
+优缺点分析：
+
+\begin{table}[ht]
+\begin{tabular}{|c|c|c|}
+\hline
+& 优点 & 缺点 \\ \hline
+单调谐放大器 & 电路简单，制造成本低 & 带宽窄，矩形系数低，选择性较差 \\ \hline
+双调谐放大器 & 频带宽、矩形系数高、选择性较好 & 电路稍复杂，极间匹配不易满足，须调节耦合电容 \\ \hline
+\end{tabular}
+
+\end{table}
+
+曲线上的不同：
+
+单调谐放大器：曲线形状呈单峰对称，较尖锐；
+
+双调谐放大器：曲线形状通常为双峰，耦合电容较大时双峰间距离较大，耦合电容较小时双峰间距离减小直至融为单峰；
+
+
+2．画出放大器电压放大倍数与输入电压幅度之间的关系曲线。
+
+见图7
+
+3．当放大器输入幅度增大到一定程度时，输出波形会发生什么变化？为什么？
+
+输出波形将会失真，这可能是由于输入电压幅度过大时
+
+一、在输入电压的正半周，Vce趋近于饱和压降，三极管进入饱和区，产生饱和失真；
+
+二、在输入电压的负半周，Vbe低于导通电压，三极管进入截止区，产生截止失真；
+
+三、最终输出电压受限于电源电压，无法超过电源电压，产生削波。
+\section{总结}
+本实验所获得的体会：本次实验我掌握了高频电路实验箱的用法，又回顾了示波器等设备的操作要点。通过点测法，我绘制了单调谐、双调谐放大电路的幅频特性曲线，复习了相关电路的知识，并通过对比发现了集电极负载对电路性能的影响。并联一个额外的电阻1R25后，根据$R1//R_L<R_L, \quad Q=\frac{R}{\omega L}, \quad f=QB$可知,并联后集电极负载减小，品质因数下降，带宽增加，实验结果与理论符合得很好。此外我还了解了耦合电容值、输入电压对电路性能的影响等等。本次实验我在调试设备时花费了很多时间，不过也积累了一些经验教训，提高了自己的实验能力。
+
+
+
+}
+% \begin{figure}
+% \centering
+% \includegraphics[width=0.5\textwidth]{new}
+% \caption{能带结构示意图}
+% \end{figure}
+
+% $\begin{bmatrix}
+%     a & b & c \\
+%     d & e & f \\
+%     g & h & i
+%     \end{bmatrix}$
+\end{document}
+

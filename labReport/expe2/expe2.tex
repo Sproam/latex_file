@@ -1,0 +1,203 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\title{实验2 高频功率放大器}
+\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
+\date{\today}
+\begin{document}
+\maketitle
+% \vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+
+\section{实验目的}
+1．通过实验，加深对丙类功率放大器基本工作原理的理解，掌握丙类功率放大器的调谐特性。
+
+2．掌握输入激励电压，集电极电源电压及负载变化对放大器工作状态的影响。
+
+3．通过实验进一步了解调幅的工作原理。
+
+\section{实验内容概要}
+1．观察高频功率放大器丙类工作状态的现象，并分析其特点；
+
+2．测试丙类功放的调谐特性；
+
+3．测试负载变化时三种状态（欠压、临界、过压）的余弦电流波形；
+
+4．观察激励电压、集电极电压变化时余弦电流脉冲的变化过程；
+
+5．观察功放基极调幅波形；
+
+6. 测量功放输出功率。
+
+\section{具体实验}
+
+\subsection{测试结果}
+
+\subsubsection{测试前置放大级输出波形}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{output.jpg}
+\caption{前置放大级输出波形}
+\end{figure}
+
+经测试，输出电压幅度为{\huge 4.37mV}，放大倍数为{\huge 10.925}
+
+\subsubsection{激励电压$U_b$对放大器工作状态的影响}
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{欠压1.jpg}
+            \caption{欠压}
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{临界1.jpg}
+            \caption{临界}
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{过压1.jpg}
+            \caption{过压}
+
+        \end{minipage}
+    \end{figure}
+
+\subsubsection{集电极电源电压$U_c$对放大器工作状态的影响}
+    \begin{figure}[H]
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{欠压2.jpg}
+            \caption{欠压}
+
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{临界2.jpg}
+            \caption{临界}
+
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{过压2.jpg}
+            \caption{过压}
+
+        \end{minipage}
+    \end{figure}
+\subsubsection{负载电阻$R_L$变化对放大器工作状态的影响}
+
+    \begin{figure}[H]
+                \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{欠压3.jpg}
+            \caption{欠压}
+
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{临界3.jpg}
+            \caption{临界}
+
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{过压3.jpg}
+            \caption{过压}
+        \end{minipage}
+\end{figure}
+
+测得欠压、临界、过压时所对应的负载电阻的阻值分别为$0.57k \Omega \quad 1.86k \Omega \quad 5.86k \Omega$ 
+
+\subsubsection{功放调谐特性测试}
+
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+f（MHz） & 5.3 & 5.5 & 5.7 & 5.9 & 6.1 & 6.3 & 6.5 & 6.7 & 6.75 & 6.8 & 6.9 & 7.1 & 7.3 \\ \hline
+Vc（mV） & 450 & 459 & 509 & 556 & 712 & 915 & 1023 & 1274 & 1330 & 1276 & 1066 & 894 & 618 \\ \hline
+\end{tabular}
+\end{table}
+
+调谐曲线图如下:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{power_amp.png}
+\caption{功放调谐曲线图}
+\end{figure}
+
+误差分析：测得谐振频率为6.75MHz,与6.3Mhz相比偏大,可能的原因有:
+
+1. 实验箱元件老化或受环境温度等因素影响,电容或电感的实际值减小;
+
+2. 示波器测量误差;
+
+3. 寄生电容电感影响谐振频率等
+
+\subsubsection{功放调幅波的观察}
+    \begin{figure}[H]
+                \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{正弦波.jpg}
+            \caption{正弦波}
+
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{三角波.jpg}
+            \caption{三角波}
+
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{方波.jpg}
+            \caption{方波}
+        \end{minipage}
+\end{figure}
+
+实验中为基级调幅, 波谷变平可能是由于过调或激励电压过小,波腹变平可能是由于放大器工作在过压状态等;
+
+\subsubsection{功放输出功率的测试}
+
+经测试,功放最大输出电压为{\huge 12.11V},输出功率为{\huge 0.183W}
+
+\subsection{结果分析}
+1．认真整理实验数据，对实验参数和波形进行分析，说明输入激励电压、集电极电源电压，负载电阻对工作状态的影响。
+
+输入的激励电压Ubm增大时，icmax、Ucm也增大；当Ubm增大到一定程度，放大器的工作状态由欠压进入过压，输出波形由余弦脉冲波转变为幅度增大的中间凹陷的余弦脉冲波,欠压的余弦波幅度小于临界时的余弦脉冲波,而临界与过压时的最大输出电压相近;
+
+
+集电极电源电压Ec增大时, 所作动态特性曲线保持斜率不变而向右平移,Ucemin从小于Uces变为远大于,放大器工作状态逐步由过压变为欠压, 输出波形由中间凹陷的余弦脉冲波转变为幅度增大的余弦脉冲波,欠压的余弦波幅度大于临界时的余弦脉冲波;
+
+负载电阻RL增大时, 所作动态特性曲线的斜率的绝对值减小, 与输出特性曲线的交点向左下方移动,使得Ucm增大,放大器工作状态由欠压逐步变为过压,输出波形由余弦脉冲波转变为幅度减小的中间凹陷的余弦脉冲波,欠压的余弦波幅度大于临界时的余弦脉冲波;
+
+2．用实测参数分析丙类功率放大器的特点。
+
+1. 实验结果显示，集电极输出波形为余弦脉冲波，且管子导通不超过半个周期，印证了丙类调谐功率放大器采用反向偏置，在静态时，管子处于截止状态。只有当激励信号超过反偏压$E_b$及晶体管起始导通电压$U_i$之和时，管子才导通，且导通角$\theta < 90^\circ$的特点；
+
+2. 导通角小,Ucm与Ec的比值大,根据集电极的效率公式可知其效率高;
+
+3. 计算得出输出功率约为0.183W, 功率较高,适用于高功率射频发射场景;
+
+4. 由输出余弦脉冲波形可知,三极管的导通时间短,电路的热损耗低;
+
+5. 激励信号约6.3MHz, 可见其适用于高频场景。
+
+\section{总结}
+
+本次实验我回顾了丙类功率放大器的电路结构和原理,  通过实际调整相关参数, 观察到了放大器欠压、临界、过压三种工作状态下的输出波形，对电路有了更深刻的理解。针对实验中出现的一些反常现象，如功放的谐振频率偏移、调幅波的失真等，我做了一些分析和调整，积累了很多实验经验，对于功率放大器的应用场景和注意要点也有了更深入的认识。
+
+}
+\end{document}
+

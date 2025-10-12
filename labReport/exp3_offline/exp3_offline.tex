@@ -1,0 +1,149 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\title{实验3 正弦波振荡器}
+\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
+\date{\today}
+\begin{document}
+\maketitle
+% \vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+
+\section{实验目的}
+1.掌握电容三点式LC振荡电路和晶体振荡器的基本工作原理，熟悉其各元件的功能；
+
+2.掌握LC振荡器幅频特性的测量方法；
+
+3.熟悉电源电压变化对振荡器振荡幅度和频率的影响；
+
+4.了解静态工作点对晶体振荡器工作的影响，感受晶体振荡器频率稳定度高的特点。
+
+\section{实验内容概要}
+
+1.用示波器观察LC振荡器和晶体振荡器输出波形，测量振荡器输出电压峰-峰值，并以频率计测量振荡频率；
+
+2.测量LC振荡器的幅频特性；
+
+3.测量电源电压变化对振荡器的影响；
+
+4.观察并测量静态工作点变化对晶体振荡器工作的影响。
+
+\section{具体实验}
+
+\subsection{测试结果}
+
+\subsubsection{西勒振荡电路幅频特性测量}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+电压（V） & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\ \hline
+振荡频率f(MHZ) & 6.72 & 7.49 & 8.21 & 8.83 & 9.28 & 9.59 & 9.76 & 9.86 \\ \hline
+输出电压Vpp(V) & 1.08 & 1.36 & 1.51 & 1.53 & 1.60 & 1.63 & 1.63 & 1.64 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{05231.jpg}
+\caption{西勒振荡电路幅频特性曲线图}
+\end{figure}
+
+\subsubsection{克拉泼振荡电路幅频特性测量}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+电压（V） & 0 & 0.5 & 1 & 1.5 & 2 & 2.5 & 3 & 3.5 & 4 & 4.5 & 5 \\ \hline
+振荡频率f(MHZ) & 8.08 & 8.33 & 8.58 & 8.82 & 9.07 & 9.38 & 9.75 & 10.2 & 10.71 & 11.36 & 12.11 \\ \hline
+输出电压Vpp(V) & 1.70 & 1.69 & 1.66 & 1.51 & 1.47 & 1.44 & 1.39 & 1.31 & 1.20 & 1.12 & 1.02 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{05232.jpg}
+\caption{克拉泼振荡电路幅频特性曲线图}
+\end{figure}
+
+
+\subsubsection{晶体振荡器实验}
+实验测得晶体振荡器的频率为{\huge 8.99MHz }
+    \begin{figure}[H]
+                \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{05233.jpg}
+            \caption{晶体振荡器正常波形}
+
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{05234.jpg}
+            \caption{改变静态工作点}
+        \end{minipage}
+\end{figure}
+
+根据实验结果，电源电压变化对振荡器的频率几乎没有影响，$\frac{\Delta f}{f_0}$的数量级在$10^-{3}$左右。从结果上来说，西勒电路频率变化更小，且失谐量呈上下波动；克拉泼电路失谐量变化随电压变化呈先减小后增大。
+
+\subsection{结果分析}
+（1）根据测试数据，分别绘制西勒振荡器，克拉泼振荡器的幅频特性曲线，并进行分析比较；
+    \begin{figure}[H]
+                \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{05231.jpg}
+            \caption{西勒振荡器幅频特性曲线}
+
+        \end{minipage}
+        \begin{minipage}{0.49\linewidth}
+            \centering
+            \includegraphics[width=0.9\linewidth]{05232.jpg}
+            \caption{克拉泼振荡器幅频特性曲线}
+        \end{minipage}
+\end{figure}
+\textbf{分析：}
+
+西勒电路中$w_0 \approx \frac{1}{\sqrt{LC_{\Sigma}}}, C_{\Sigma} \approx C+C_3$
+因此变容管两端电压增大时，总电容减小，谐振频率增大；而等效负载电阻
+$R^{'} = n^2Q w_0 L$, 随$w_0$的一次方增长，
+且输出电压正比于负载电阻，故输出电压应随谐振频率的增大而线性增大，和实验结果较为吻合；
+
+克拉泼电路中，
+$w_0 \approx \frac{1}{\sqrt{LC_{\Sigma}}}, C_{\Sigma} \approx C$
+因此变容管两端电压增大时，总电容减小，谐振频率增大；
+而等效负载电阻$R^{'}\approx \frac{Q}{w_0^3 L C_1^2}$，与$w_0$的三次方成反比，与$C_1$的平方成反比，谐振频率刚开始增长时，$w_0$增大与$C_1$减小可以大致抵消，使得输出电压几乎不变，但之后由于$w_0$的次方数更高，故输出电压随频率的增大而减小，和实验结果较为吻合。
+
+\textbf{比较：}
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+ & 西勒电路 & 克拉泼电路 \\ \hline
+作可变频率振荡器 & 方便，幅度平稳 & 方便，但幅度不稳 \\ \hline
+频率稳定度 & 好 & 好 \\ \hline
+最高振荡频率 & 百兆赫至千兆赫 & 百兆赫但幅度下降 \\ \hline
+振荡频率增大时 & 振荡幅度增加 & 振荡幅度下降甚至停振 \\ \hline
+\end{tabular}
+\end{table}
+
+（2）根据实验，分析静态工作点对晶体振荡器工作的影响；
+
+根据实验，静态工作点对输出信号的频率的影响较小，体现了晶体振荡器频率稳定度高的特点，输出信号的频率几乎不变；静态工作点偏离会导致输出信号减小，当静态工作点改变到一定程度后,晶体振荡器输出波形幅度将骤然减小至几乎消失。
+\section{总结}
+本次实验，我回顾了三种振荡电路的基本工作原理和幅频特性，进一步了解西勒电路和克拉泼电路输出频率随可变电容容值变化的规律，并且通过调节静态工作点实际体会到了晶体振荡器振荡频率的高稳定度的特点。我还掌握了振荡电路幅频特性曲线的测试方法，受益匪浅。
+
+}
+\end{document}
+

@@ -1,0 +1,122 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{unicode-math}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\graphicspath{{C:/latex_image/}}
+\title{从FinFET到GAAFET——三维栅极技术的演进与突破}
+\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
+\date{\today}
+\fancyhf{}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+% \vspace*{-0.5cm}
+{\fontsize{12bp}{14.4bp}\selectfont
+\section{选题介绍}
+在佘老师主题为集成电路器件与制造的课程中，不同于传统平面场效应晶体管的FinFET（鳍式场效应晶体管）和GAAFET（全环绕栅极晶体管）工艺引起了我的兴趣，我因此针对FinFET和GAAFET这两种三维栅极技术的原理、工艺、特点与应用状况等方面完成了本实验报告。
+\section{三维栅极技术的必要性}
+1945年，贝尔实验室制造出首个可工作的金属氧化物场效应晶体管（即MOSFET，以下简称场效应晶体管）。在那之后，场效应晶体管的尺寸一直依照摩尔定律不断减小，包括场效应晶体管中沟道的尺寸。但当尺寸来到纳米量级时，短沟道效应与量子隧穿效应逐渐凸显，给场效应晶体管的制造工艺带来了新的挑战。短沟道效应（Short-Channel Effects）是指当场效应晶体管的栅极长度缩减到十几纳米及以下时，栅极对沟道的经典控制能力显著减弱，器件性能退化的物理现象，其影响包括阈值电压下降、漏致势垒降低、载流子速度饱和、迁移率下降等。短沟道效应使得量子隧穿更易发生，导致即使没有外加电压，电子也会在源极、漏极间移动，场效应晶体管无法关断，失去了开关功能。为解决这一问题，FinFET工艺应运而生。该工艺突破了原先平面场效应晶体管面临的短沟道效应困局，使得场效应晶体管向三维栅极技术发展，并为之后的GAAFET工艺奠定了基础。
+\section{FinFet的发展历程}
+为突破传统平面工艺的带来的限制，加州大学伯克利分校的胡正明教授团队于1999年率先提出并验证了具有三维立体鳍状沟道结构的FinFET概念。经过十余年在材料、工艺和集成技术等多个方面的完善，英特尔于2011年在22纳米节点首次实现FinFET的商业化量产。之后该技术迅速成为台积电、三星等全球主要半导体制造商的先进工艺标准（如16/14纳米及以下节点），通过更优异的栅控、更低的功耗和更高的性能，有力支撑了摩尔定律的延续，迄今仍是主流高性能逻辑芯片制造的核心技术基础。
+\section{FinFET的原理与工艺}
+相较于传统的平面场效应晶体管结构，FinFet中的栅极呈类似鱼鳍的叉状3D结构，可实现从栅极的三侧控制晶体管的导通与关断。存在外加电压时，和传统场效应晶体管一样会在栅氧化层下形成反型层导电沟道以实现载流子迁移。两者的区别是：平面场效应晶体管采用平坦沟道，栅极只能从其上方施加电压以控制沟道的开关；而FinFET的沟道是立体的、薄而高的鳍状结构，栅极像“门框”一样包裹住沟道的三面即沟道的两个侧壁与顶部，大大增强了栅极的静电控制能力，进而降低了漏电流，有效抑制了短沟道效应。具体来看，FinFET有效减小了亚阈值摆幅。该参数是表征场效应晶体管在开启与关断两种状态间切换的速度性能指标。传统平面场效应晶体管的该参数随着尺寸减小而难以继续降低，但采用FinFET结构成功使其趋近理想的60mV/dec，意味着当栅极电压变化约60mV时，源漏电流即可变化十倍，有效印证了FinFET相比原先工艺的长足进步。其结构大致如下。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06281}
+\caption{FinFet结构图（图源自知乎“FinFET的原理与工艺”\cite{zhihu_finfet}）}
+%\label{fig:}
+\end{figure}
+
+FinFET在工艺上与传统平面场效应晶体管存在也诸多区别。FinFET工艺中构建鳍状结构是一大难点，该结构并不是直接光刻而成的，其工艺有多种类型，以下简要介绍一种较为直观的基于自对准双重成像技术（SADP）制作FinFET的流程。首先在硅表面淀积一层辅助层，再通过光刻将辅助层刻蚀形成类似栅极的结构，该栅极的宽度将决定之后相邻两个鳍状结构的间距。随后将再进行一次光刻。首先在原有结构的基础上再淀积一层氧化硅作为硬掩膜版（该材料具有高选择性，将从上到下形形成光刻胶层－硬掩膜版－底层材料的的三层结构，更有利于刻蚀，实现高质量的图形转移和复制），刻蚀后即可形成类似栅极侧墙的结构。之后再将辅助层与硬掩膜版去除，即可形成超薄的Fin结构，巧妙地规避了工作尺寸较高的光刻机带来的限制。除了SADP工艺以外，还有SAQP（自对准四重成像技术） 和 LELE（光刻-刻蚀-光刻-刻蚀）双重图形化技术等可用于FinFET制造。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06283}
+\caption{FinFET工艺流程图（图源自CSDN“FinFET工艺流程图” \cite{csdn_finfet}）}
+%\label{fig:}
+\end{figure}
+\section{FinFET工艺的不足与后继}
+FinFET工艺是集成电路工艺跨越20nm尺寸的关键突破，使相关产业得以沿摩尔定律继续发展。但随着尺寸的进一步缩小，特别是进入5nm及以下节点，FinFET也逐渐暴露出其局限性。当尺寸更小时，栅极仅从三面控制沟道就显得“力不从心”，原先所不希望发生的短沟道效应又一次出现并阻碍着半导体行业的进一步发展。与此同时，随着工艺节点微缩，FinFET鳍状结构的宽度与高度间的设计矛盾日益尖锐。工艺优化中通常需要增加鳍高以增强栅极控制能力，同时适度增加鳍宽以提升驱动电流。然而，过宽的鳍片会显著削弱栅极对沟道中心的控制力并加剧热载流子效应与散热问题；而过高的鳍片则很难内部应力作用下保持直立。在5nm节点，过小的鳍宽导致迁移率下降、量子隧穿更易发生，过大的鳍高使得FinFET结构稳定性下降，对光刻机的精度要求也大大增加。因而，人们再次转向全新的工艺技术，即GAAFET。
+\section{GAAFET的原理}
+作为FinFET的后继，GAAFET的核心思想是将FinFET的栅极多面包围沟道概念推向极致，使得栅极材料在物理层面上均匀、完全地环绕整个沟道，为实现这一目的，GAAFET中的沟道结构也加进行了大量调整，最终呈现为悬浮的纳米线（Nanowire）或纳米片（Nanosheet）。GAAFET的根本优势就在于其全环绕栅极特性。在FinFET中，沟道底部与衬底相连，栅极只能控制顶部和两侧，底部区域成为栅控的薄弱环节。而GAA结构则实现了沟道（纳米线或片）被栅极材料全方位地包裹，彻底消除了栅控盲区。这种全方位的包裹显著增强了栅极对载流子和沟道电势的控制力，即使在沟道长度极短，即3nm以下时，也能极为有效地抑制短沟道效应，特别是漏致势垒降低和亚阈值泄漏电流，从而实现更接近前文所提及的理想亚阈值摆幅，并允许在更低的栅极电压下工作以降低动态功耗。此外，在纳米片GAA结构中，沟道宽度（纳米片宽度，决定驱动电流大小）和沟道高度（纳米片厚度，影响静电控制）可以实现独立设计和优化，提供了远优于FinFET（鳍高与鳍宽相互制约）的设计灵活性和性能调优空间。其结构如下图所示。GAAFET的工艺细节目前仍由三星电子、台积电等头部厂商所掌握，故不作具体介绍。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{06282}
+\caption{GAAFET结构与其他工艺对比图（图源自知乎“拯救摩尔定律：一文讲解GAA 芯片技术” \cite{zh_finfet}）}
+%\label{fig:}
+\end{figure}
+\section{GAAFET的应用现状}
+GAAFET的概念由比利时IMEC\,Cor\,Claeys博士及其研究团队于1990年发表文章中提出，但实际应用一直到本世纪20年代才开始。当下主要半导体厂商对于GAAFET工艺的态度亦有不同。三星电子于2022年率先量产采用GAAFET工艺的3nm芯片，不过三星电子称其为MBCFET（多层桥接沟道场效应晶体管），但受限于初期良率与功耗波动，客户拓展受阻；台积电则采取稳健策略，在3nm工艺节点依旧打磨FinFET技术，而计划2025年下半年量产2nm纳米片GAAFET；对于因特尔，来自产业链的消息表示他们会在5nm节点上放弃FinFET而转向GAAFET。而二线厂商，如中芯国际等，由于EUV光刻机限制与工艺瓶颈，目前产业化进程对比一线厂商仍有数年的差距。
+\section{总结}
+正如FinFET概念提出者胡正明教授所说，“FinFET证实了这个产业还有很多可以用我们的智慧来解决的问题，我还真是看不到半导体产业发展的极限。”半导体产业还没有到极限。原先FinFET所突破的记录如今又被GAAFET工艺刷新。从FinFET到GAAFET，三维栅极技术的演进与突破，不断延续着摩尔定律，将集成电路这一人类最极致的技术推向新的高峰。
+
+}
+\begin{thebibliography}{99}
+\bibitem{zhihu_finfet}
+筱明, 
+``FinFET的原理与工艺'', 
+知乎, 
+2020. 
+[在线]. 
+可用: \textcolor[HTML]{0088CC}{\url{https://zhuanlan.zhihu.com/p/161907975}}. 
+[访问: 2025-06-28].
+
+\bibitem{csdn_finfet}
+科基没了蟹, 
+``FinFET工艺流程'', 
+CSDN, 
+2023. 
+[在线]. 
+可用: \textcolor[HTML]{0088CC}{\url{https://blog.csdn.net/xn_love_study/article/details/127430214}}. 
+[访问: 2025-06-28].
+
+\bibitem{zh_finfet}
+石大小生, 
+``拯救摩尔定律：一文讲解GAA 芯片技术'', 
+知乎, 
+2021. 
+[在线]. 
+可用: \textcolor[HTML]{0088CC}{\url{https://zhuanlan.zhihu.com/p/341699920}}. 
+[访问: 2025-06-28].
+
+\bibitem{han2008}
+X. Han, C. Yang, D. Li, and S. Zhang, 
+``A Simple Nano-Scale Patterning Technology for FinFET Fabrication,'' 
+in \emph{Proc. 9th Int. Conf. Solid-State Integr.-Circuit Technol. (ICSICT)}, 
+pp. 1340-1342, 2008, doi: 10.1109/ICSICT.2008.4734790.
+
+\bibitem{kumar2010}
+M. Pavan Kumar, S. Kr. Gupta, and M. Paul, 
+``Corner Effects in SOI-Tri gate FinFET Structure by using 3D Process and Device Simulations,'' 
+in \emph{Proc. 3rd Int. Conf. Comput. Sci. Inf. Technol. (ICCSIT)}, 
+vol. 9, pp. 704-707, 2010, doi: 10.1109/ICCSIT.2010.5565081.
+\end{thebibliography}
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,145 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{unicode-math}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+% \linespread{1.2} % 1.2倍行距
+% \setlength{\parskip}{0.5em} % 增加段落间距
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
+\graphicspath{{C:/latex_image/}}
+\title{实验8（线上）调频波的解调（斜率鉴频和相位鉴频器）}
+\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
+\date{\today}
+\begin{document}
+\maketitle
+% \vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\section{实验目的}
+1．了解调频波产生和解调的全过程以及整机调试方法，建立起调频系统的初步概念；
+
+2．了解斜率鉴频与相位鉴频器的工作原理；
+
+3．熟悉初、次级回路电容、耦合电容对于电容耦合回路相位鉴频器工作的影响。
+\section{实验内容概要}
+1．调频-鉴频过程观察：用示波器观测调频器输入、输出波形，鉴频器输入、输出波形；
+
+2．观察初级回路电容、次级回路电容、耦合电容变化对FM波解调的影响。
+\section{具体实验}
+\subsection{测试结果}
+\subsubsection{相位鉴频实验}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{1}
+        \caption{相位鉴频输入输出波形对比}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{2}
+        \caption{输入信号幅度过大失真}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{3}
+        \caption{三角波波形}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{4}
+        \caption{三角波幅度过大失真波形}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{5}
+        \caption{方波波形}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{6}
+        \caption{方波幅度过大失真波形}
+    \end{minipage}
+\end{figure}
+\subsubsection{斜率鉴频实验}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{7}
+        \caption{斜率鉴频输入输出波形对比}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{8}
+        \caption{输入幅度过大失真}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{9}
+        \caption{三角波波形}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{10}
+        \caption{三角波幅度过大失真波形}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{11}
+        \caption{方波波形}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{12}
+        \caption{方波幅度过大失真波形}
+    \end{minipage}
+\end{figure}
+\subsubsection{使用扫频仪测量鉴频特性曲线}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{15}
+        \caption{相位鉴频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{14}
+        \caption{斜率鉴频特性曲线}
+    \end{minipage}
+\end{figure}
+\subsection{结果分析}
+1．画出调频-鉴频系统正常工作时的调频器输入、输出波形和鉴频器输入、输出波形。
+
+如以上图1至图14所示
+\section{总结}
+通过本次线上实验我了解了调频波的产生和解调的过程，回顾了两种鉴频电路——相位鉴频电路、斜率鉴频电路的工作原理。对于正弦波、三角波、方波等不同波形的鉴频输出、失真现象有了更深入的了解。
+}
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

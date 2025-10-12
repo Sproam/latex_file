@@ -1,0 +1,25 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{if}\PYG{p}{(}\PYG{n}{count}\PYG{+w}{ }\PYG{o}{=}\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{200}\PYG{p}{)}\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{c+c1}{//采集满200次后计算峰峰值和平均值，保证数据准确，实现精确控制}
+\PYG{+w}{    }\PYG{n}{Vout}\PYG{o}{=}\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)}\PYG{p}{(}\PYG{n}{HD0}\PYG{o}{\PYGZhy{}}\PYG{n}{LD0}\PYG{p}{)}\PYG{o}{/}\PYG{l+m+mf}{4095.0}\PYG{o}{*}\PYG{l+m+mf}{3.3}\PYG{o}{*}\PYG{l+m+mi}{2}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{//V代表峰峰值，用于交流信号，U代表平均值用于直流信号}
+\PYG{+w}{    }\PYG{n}{Uout}\PYG{o}{=}\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)}\PYG{p}{(}\PYG{n}{HD0}\PYG{o}{+}\PYG{n}{LD0}\PYG{p}{)}\PYG{o}{/}\PYG{l+m+mi}{2}\PYG{o}{/}\PYG{l+m+mf}{4095.0}\PYG{o}{*}\PYG{l+m+mf}{3.3}\PYG{o}{*}\PYG{l+m+mi}{2}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{Vin}\PYG{o}{=}\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)}\PYG{p}{(}\PYG{n}{HD1}\PYG{o}{\PYGZhy{}}\PYG{n}{LD1}\PYG{p}{)}\PYG{o}{/}\PYG{l+m+mf}{4095.0}\PYG{o}{*}\PYG{l+m+mf}{3.3}\PYG{o}{*}\PYG{l+m+mf}{2.6}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{Uin}\PYG{o}{=}\PYG{p}{(}\PYG{k+kt}{float}\PYG{p}{)}\PYG{p}{(}\PYG{n}{HD1}\PYG{o}{+}\PYG{n}{LD1}\PYG{p}{)}\PYG{o}{/}\PYG{l+m+mi}{2}\PYG{o}{/}\PYG{l+m+mf}{4095.0}\PYG{o}{*}\PYG{l+m+mf}{3.3}\PYG{o}{*}\PYG{l+m+mf}{2.6}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n}{HD0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{HD1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{LD0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{4095}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{LD1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{4095}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{//重置各变量，方便信号改变后重新测量}
+\PYG{+w}{    }\PYG{n}{count}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}
+\PYG{p}{\PYGZcb{}}
+\PYG{n}{count}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{count}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{;}
+\PYG{n}{temp0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{AD\PYGZus{}GetValue}\PYG{p}{(}\PYG{n}{ADC\PYGZus{}Channel\PYGZus{}4}\PYG{p}{)}\PYG{p}{;}\PYG{c+c1}{//单次启动ADC，转换通道4}
+\PYG{n}{temp1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{AD\PYGZus{}GetValue}\PYG{p}{(}\PYG{n}{ADC\PYGZus{}Channel\PYGZus{}5}\PYG{p}{)}\PYG{p}{;}\PYG{c+c1}{//单次启动ADC，转换通道5}
+\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{I}\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{I}\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{I}
+\PYG{k}{if}\PYG{p}{(}\PYG{n}{HD0}\PYG{o}{\PYGZlt{}}\PYG{n}{temp0}\PYG{p}{)}
+\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{IHD0}\PYG{o}{=}\PYG{n}{temp0}\PYG{p}{;}
+\PYG{k}{if}\PYG{p}{(}\PYG{n}{LD0}\PYG{o}{\PYGZgt{}}\PYG{n}{temp0}\PYG{p}{)}
+\PYG{+w}{    }\PYG{n}{LD0}\PYG{o}{=}\PYG{n}{temp0}\PYG{p}{;}
+\PYG{k}{if}\PYG{p}{(}\PYG{n}{HD1}\PYG{o}{\PYGZlt{}}\PYG{n}{temp1}\PYG{p}{)}
+\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{IHD1}\PYG{o}{=}\PYG{n}{temp1}\PYG{p}{;}\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{I}\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{I}
+\PYG{k}{if}\PYG{p}{(}\PYG{n}{LD1}\PYG{o}{\PYGZgt{}}\PYG{n}{temp1}\PYG{p}{)}
+\PYG{o}{\PYGZca{}}\PYG{o}{\PYGZca{}}\PYG{n}{ILD1}\PYG{o}{=}\PYG{n}{temp1}\PYG{p}{;}\PYG{c+c1}{//记录所采集的最大值和最小值以计算峰峰值和平均值}
+
+\PYG{n}{amp0}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Vout}\PYG{o}{/}\PYG{n}{Vin}\PYG{p}{;}\PYG{c+c1}{//计算峰峰值放大倍数，用于交流信号}
+\PYG{n}{amp1}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{Uout}\PYG{o}{/}\PYG{n}{Uin}\PYG{p}{;}\PYG{c+c1}{//计算平均值放大倍数，用于直流信号}
+\end{MintedVerbatim}
