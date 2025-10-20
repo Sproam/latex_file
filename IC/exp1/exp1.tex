@@ -1,145 +1,211 @@
 \documentclass[UTF8]{ctexart}
 \ctexset{section={format={\Large\bfseries}}}
+
 \usepackage{caption}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{subfigure}
 \usepackage{lmodern}
 \usepackage{amsmath}
-\usepackage{subfigure}
+\usepackage{listings}
+\usepackage{xcolor}
 \usepackage{multirow}
-\usepackage{unicode-math}
-\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
-% \linespread{1.2} % 1.2倍行距
-% \setlength{\parskip}{0.5em} % 增加段落间距
-\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}}
-\graphicspath{{C:/latex_image/}}
-\title{实验8\quad 频率调制（变容二极管调频器）}
-\author{微电子科学与工程 \quad 谢嘉锐 \quad 23309166}
-\date{\today}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{实验一 \ \ Cadence Virtuoso电路仿真入门}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/Users/write/Documents/MATLAB/plots/}{C:/latex_s/latex_image/20251013/}}
+
 \begin{document}
-\maketitle
-% \vspace*{-0.5cm}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
 {\fontsize{12pt}{14.4pt}\selectfont
+
 \section{实验目的}
-1．了解调频波产生和解调的全过程以及整机调试方法，建立起调频系统的初步概念；
+\begin{itemize}
+    \item 了解 Cadence Virtuoso 软件基本操作方法
+    \item 了解模拟集成电路基本仿真方法：DC、Tran
+    \item 了解 CMOS 反相器基本特性
+\end{itemize}
 
-2．了解斜率鉴频与相位鉴频器的工作原理；
+\section{实验内容}
+\begin{itemize}
+\item  在Cadence Virtuoso中绘制一个CMOS反相器电路原理图及创建对应的Symbol， 尺寸
+自由定义， 但翻转阈值需设置为VDD/2附近
+\item  直流仿真：对输入电压从0~VDD进行直流扫描， 观察输入输出电压波形及晶体管电流
+\item  瞬态仿真：分别输入1k、 1M、 1GHz的方波信号， 观察输入输出电压波形及晶体管电流
+将关键实验步骤、 实验数据及截图、 实验现象分析等内容形成实验报告
+\end{itemize}
+\subsection{绘制原理图与symbol}
+\hspace{2em}绘制原理图与symbol如下， 通过调整长宽比来调整反相器的翻转阈值至$V_{DD}/2$处，即0.9V左右，pmos的长为0.5um，宽为2um，nmos的长为1.1um，宽为1um，如下图所示：
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10131}
+        \caption{反相器原理图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10132}
+        \caption{翻转阈值示意图}
+    \end{minipage}
+\end{figure}
+symbol图如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{ic10133}
+\caption{symbol图}
+%\label{fig:}
+\end{figure}
+\subsection{直流仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{ic10134}
+\caption{直流仿真电路图}
+%\label{fig:}
+\end{figure}
+\hspace{2em}如图，使用1.8V直流电源作为$V_{DD}$,再使用另一个直流电源连接到输入端，设置直流电压从0V至1.8V扫描。实验过程中曾出现仿真结果异常的情况，原因是遗漏了衬底的连接，导致衬底电位悬空，影响了MOS管的正常工作，将衬底与源极连接后仿真结果恢复正常。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10135}
+        \caption{直流扫描下输入输出电压波形}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10136}
+        \caption{直流扫描下晶体管电流}
+    \end{minipage}
+\end{figure}
+\hspace{2em}如图，当输入电压与输出电压相等时的电压值即为反相器的翻转阈值，在这个状态下两个MOS管均处于饱和区，通过调整两个mos管的长宽比可以改变翻转阈值，此处设置为$V_{DD}/2$。晶体管电流经历了先增大再减小的过程，在输入电压为翻转阈值处，两个MOS管均处于导通状态使得电流具有最大值，在电压较高或较低时，两个MOS管中有一个处于截止状态，导致晶体管电流接近零。
+\subsection{瞬态仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{ic101313}
+\caption{瞬态仿真电路图}
+%\label{fig:}
+\end{figure}
+\hspace{2em}如图，使用1.8V直流电源作为$V_{DD}$,并使用另一个方波信号发生器连接到输入端，设置占空比为百分之五十，改变方波频率进行瞬态仿真。
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10137}
+        \caption{1kHz-输入输出波形}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10139}
+        \caption{1MHz-输入输出波形}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic101311}
+        \caption{1GHz-输入输出波形}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic10138}
+        \caption{1kHz-晶体管电流}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic101310}
+        \caption{1MHz-晶体管电流}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ic101312}
+        \caption{1GHz-晶体管电流}
+    \end{minipage}
+\end{figure}
 
-3．熟悉初、次级回路电容、耦合电容对于电容耦合回路相位鉴频器工作的影响。
-\section{实验内容概要}
-1．调频-鉴频过程观察：用示波器观测调频器输入、输出波形，鉴频器输入、输出波形；
+\hspace{2em}当输入方波信号时，反相器不断进行翻转，在频率较低时，反相器的输出电压也呈现方波的形式，而晶体管电流在输入电压每次达到翻转阈值时到达最高值，总体呈现多个冲激信号的形式。在频率较高时，超出了反相器的工作带宽，反相器输出跟不上输入信号的变化，无法正常工作，在图中可发现失真现象，同时出现反向电流等现象，可能是由于MOS管内寄生电容与寄生电感等的影响。
+\section{实验思考}
+\begin{itemize}
+    \item 把翻转阈值调到 $V_{DD}/2$，可以获得对称噪声裕度，提高反相器的稳定性
+    \item 由于空穴与电子迁移率的不同（电子的迁移率约为空穴的两倍），所以反相器的上升延迟和下降延迟会有一定的差别，晶体管电流的图像也不是完全对称的
+    \item 衬底连接十分重要，源衬短接可抑制体效应
+\end{itemize}
 
-2．观察初级回路电容、次级回路电容、耦合电容变化对FM波解调的影响。
-\section{具体实验}
-\subsection{测试结果}
-\subsubsection{相位鉴频实验}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{06136}
-        \caption{相位鉴频输入输出波形对比}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{06137}
-        \caption{输入信号幅度过大失真}
-    \end{minipage}
-\end{figure}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{06138}
-        \caption{三角波波形}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{06139}
-        \caption{三角波幅度过大失真波形}
-    \end{minipage}
-\end{figure}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061310}
-        \caption{方波波形}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061311}
-        \caption{方波幅度过大失真波形}
-    \end{minipage}
-\end{figure}
-\subsubsection{斜率鉴频实验}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{06132}
-        \caption{斜率鉴频输入输出波形对比}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{06133}
-        \caption{输入幅度过大失真}
-    \end{minipage}
-\end{figure}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061315}
-        \caption{三角波波形}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061316}
-        \caption{三角波幅度过大失真波形}
-    \end{minipage}
-\end{figure}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061314}
-        \caption{方波波形}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061317}
-        \caption{方波幅度过大失真波形}
-    \end{minipage}
-\end{figure}
-\subsubsection{使用扫频仪测量鉴频特性曲线}
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061313}
-        \caption{相位鉴频特性曲线}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.9\linewidth]{061312}
-        \caption{斜率鉴频特性曲线}
-    \end{minipage}
-\end{figure}
-\subsection{结果分析}
-1．画出调频-鉴频系统正常工作时的调频器输入、输出波形和鉴频器输入、输出波形。
-
-如以上图1至图14所示
-\section{总结}
-本次实验我了解了调频波的产生和解调的过程，回顾了两种鉴频电路——相位鉴频电路、斜率鉴频电路的工作原理。对于正弦波、三角波、方波等不同波形的鉴频输出、失真现象有了更深入的了解。
+\section{实验小结}
+\hspace{2em}通过本次实验，我了解了Cadence Virtuoso软件的基本操作方法，包括绘制原理图、symbol图、搭建仿真电路图、设置器件参数、调整仿真设置等；同时进行了DC、tran两种集成电路仿真方法的实验，仿真结果符合预期；通过仿真结果，我深入理解了CMOS反相器的基本特性。
 }
 \end{document}
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

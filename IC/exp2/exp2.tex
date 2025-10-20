@@ -1,0 +1,271 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{实验二\ \ RLC无源电路分析与仿真}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251015/}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+
+\section{实验目的}
+\begin{itemize}
+\item 了解RLC无源器件的基本特性
+\item 掌握无源滤波器的基本结构与特性
+\item 认识MOS管的大信号特性及线性区的导通电阻
+\item 了解电荷泵的基本结构及工作原理
+\end{itemize}
+\section{实验内容}
+\begin{itemize}
+\item 进行DC仿真扫描R2值的大小，得到输出电压随R2变化的曲线，用计算器得POUT随R2变化曲线，对比输出电压与最大输出功率证明推导结论准确性
+\item 进行AC仿真得到RC低通滤波器传输函数波特图,输入不同频率(低频，极点处，高频)正弦波及方波观察通过RC滤波器后输出电压的变化
+\item 搭建实验原理图，合理设置电源，
+MOS管及电阻电容参数，设置TRAN仿真，观测控制信号，电感电流及输出电压波形并寻求三
+者关系，根据电感电流证明电感电流无法突变的结论，观察不同负载电容大小下电路输出电压的变化，并根据电容时间常数分析利用电感储能元件的特性，简略分析电路的基本功能
+\item 搭建实验原理图，除CC需设置为10pF外， VDC改为1V外，其余参数与实验3一致,设置TRAN仿真，观测控制信号，
+电容耦合电压VC及输出电压波形,根据原理及波形证明电容电压无法突变的结论，思考实际仿VC与原理分析中VC存在出入的原因
+\end{itemize}
+\subsection{最大功率点搜寻}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{1}
+        \caption{仿真电路图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{3}
+        \caption{仿真结果}
+    \end{minipage}
+\end{figure}
+\hspace{2em}搭建仿真电路图如图1所示，对R2进行参数扫描，根据$I=\frac{V_{DC}}{R_1+R_2}, V_{OUT}=V_{DC}\times \frac{R_2}{R_1+R_2}$，可得$$P_{OUT}=V_{OUT}I=\frac{V_{DC}^2}{\frac{R_1^2}{R_2}+R_2+2R_1}\leq \frac{V_{DC}^2}{4R_1}$$
+符合仿真结果，在$R_1=R_2$时有最大值。
+\subsection{RC低通滤波电路}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{4}
+        \caption{仿真电路图}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{5}
+        \caption{波特图}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{6}
+        \caption{波特图(对数纵轴)}
+    \end{minipage}
+\end{figure}
+\hspace{2em}搭建仿真电路图如图3所示，传递函数，幅频特性及相频特性为$$H(\omega)=\frac{1}{1+j\omega RC}\quad A=\frac{1}{\sqrt{1+(\frac{f}{f_H})^2}}\quad \varphi = -\arctan\frac{f}{f_H}$$
+根据参数计算，上限截止频率$f_H$=159.15kHz, 也即该低通滤波器的-3dB点，观察仿真图像，符合理论预期。
+\subsubsection{不同频率正弦波输入}
+    \begin{figure}[H]
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{8}
+            \caption{10kHz下输出波形}
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{9}
+            \caption{158kHz下}
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{10}
+            \caption{10MHz下输出波形}
+        \end{minipage}
+    \end{figure}
+\subsubsection{不同频率方波输入}
+    \begin{figure}[H]
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{11}
+            \caption{10kHz下输出波形}
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{12}
+            \caption{158kHz下输出波形}
+        \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+            \centering
+            \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{13}
+            \caption{10MHz下输出波形}
+        \end{minipage}
+    \end{figure}
+\hspace{2em}对于正弦波输入，当频率在上限截止频率附近时，输出电压约为输入电压的0.707倍，同时出现约为-45度相移，当频率远超上限截止频率时，输出电压幅值极低，相移约为-90度, 符合相频特性曲线和幅频特性曲线，但是波形没有出现较大失真。
+
+
+\hspace{2em}对于方波输入，当频率在上限截止频率附近时，方波原本陡峭的上升沿和下降沿会变得非常倾斜和圆滑，其幅值也低于输入方波的幅值，这是因为方波的3次谐波、5次谐波等的频率都远远高于上限截止频率，会被低通滤波器大幅度地衰减，几乎被滤除干净，当它们被移除后，波形就无法再保持方正，边缘变得圆滑。而当基波频率已经远远高于滤波器的截止频率时，输出波形几乎会变成一条幅值非常非常小的、接近于直流的微弱波动线，原因是基波被极度衰减，高次谐波几乎完全消失。而方波在不同频率下的相移则与正弦波的情况相同，仿真结果符合理论预期。
+
+\subsection{电感特性及电容时间常数}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{14}
+        \caption{仿真电路图}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{15}
+        \caption{瞬态仿真波形}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{16 }
+        \caption{波形局部放大}
+    \end{minipage}
+\end{figure}
+\hspace{2em}搭建仿真电路图如图12所示，这是一个同步升压变换器，其核心作用是通过电感储能和开关管的高速切换，将一个较低的输入直流电压提升为一个较高的稳定输出电压。
+
+
+\hspace{2em}它的工作原理可分为两步：首先，在脉冲信号控制下，高电平时主开关管$M_1$导通，电感$L_1$从输入源吸收并储存能量，其电流逐渐增加，此时，输出由电容 $C_L$上的电荷为负载供电；然后，低电平时$M_1$关断，$M_2$导通，由于电感电流不能突变，$L_1$ 会产生一个左正右负的感应电动势, 其感应电压与输入电压串联，形成一个更高的电压。叠加后的高电压通过$M_2$向输出电容 $C_L$ 充电并为负载 $R_L$ 供电，此时其电流逐渐减小。根据仿真图像，电感电流随着控制信号的高低电平变化，呈现周期性增大再减小的变化，印证了电感电流不能突变的理论。输出电压则被稳定在一个高于输入电压的水平。
+通过调节控制信号的占空比，就可以精确控制输出电压的大小。
+
+\hspace{2em}另外，通过了解相关资料，发现$M_2$不仅仅是在控制信号为低电平时才导通。
+在$M_1$关断后的死区时间内，$M_1$和$M_2$的驱动信号都为关断状态，但即使控制信号还没有让$M_2$导通，其体二极管也会先“被迫”导通，起到续流作用。当控制信号变为低电平后，$M_2$的沟道才被主动打开，以更低损耗的方式接替体二极管的工作，降低了能量损耗。而$C_L$则具有稳定输出电压，滤除开关操作产生的高频纹波的作用。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{18}
+\caption{不同负载电容下的输出电压}
+%\label{fig:}
+\end{figure}
+\hspace{2em}时间常数$\tau = R_L \times C_L$，当电容增大时，时间常数也增大，意味着放电速度更慢，使得在$M_1$导通的短暂时间内，输出电压下降得非常缓慢，纹波更小，由仿真图像可知，在电容为最大值 50uF时，输出电压波形最为平滑，符合该理论。但是，电容值越大，要达到稳定电压所需要注入的电荷就越多，达到稳定电压所需要的时间就越长，这也和实验结果相符，在电容为最小值10uF时，最然最终输出电压存在较大纹波，但是最快达到稳定电压。
+\subsection{电容特性}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{17}
+        \caption{仿真电路图}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{19}
+        \caption{仿真波形}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{20}
+        \caption{适当更改电容值后}
+    \end{minipage}
+\end{figure}
+\hspace{2em}搭建仿真电路图如图16所示，该电路是一个电压倍增型电荷泵，其核心功能是利用一个脉冲控制信号作为动力，将一个输入的直流电压提升到一个更高的输出电压。两个MOS管均采用二极管接法，它的工作原理依赖于周期性的电荷转移：当控制信号处于低电平时，作为单向开关的MOS管$M_1$导通，直流电压源对$C_c$进行充电，使其电压接近直流电压源；接着，当控制信号跃升至高电平时，根据电容电压不能突变的原理，$C_c$的电势被整体“顶起”，其高电势端通过另一个单向开关$M_2$导通，将存储的电荷转移并“泵”入到负载电容$C_L$中。通过这样周而复始的“充电-提升-放电”过程，$C_L$上的电压被逐步建立并稳定在理想情况下接近直流电压源与时钟摆幅之和的水平。
+
+
+\hspace{2em}按照给定的参数进行仿真时，发现$V_C$与原理分析存在差异，其波形不再是理想的方波而是出现了失真现象，原因是 $C_c$电容值过小，导致时间常数小，充放电速度过快，出现失真现象，将 $C_c$的容值增大为 1nF，并且将 $C_L$的容值减小为1nF，减少其充电所需要的电荷数，进一步减小失真，修正后的仿真波形如图18所示，符合理论预期，印证了电容电压无法突变的理论。
+\section{实验思考}
+\hspace{2em}
+通过本次实验，我了解了时域与频域之间的联系。尤其在RC低通滤波器对不同频率方波的响应中可以观察到，滤波器通过改变信号的频谱结构，导致了其时域波形的失真。
+
+
+\hspace{2em}
+其次，实验中的同步升压变换器与电荷泵电路，对于储能元件电容和电感有了更深入的认识，深刻理解了电容电压不能突变与电感电流不能突变的特点，从而理解了开关电源技术的基础。
+
+
+\hspace{2em}
+最后，仿真波形与理论分析的差异体现了理想模型与实际电路的区别。在仿真和应用中要考虑多种因素，尤其是不同器件的参数选择。
+
+\section{实验小结}
+\begin{itemize}
+    \item 通过对分压电路和RC滤波器的仿真，了解了RLC无源器件在电路中作为基本构建模块的电压、电流特性和能量关系。
+    \item 搭建并仿真了RC低通滤波器，通过分析其波特图以及对不同频率信号的响应，掌握了无源滤波器的基本结构、截止频率概念及其对信号的幅频和相频特性。
+    \item 通过搭建同步升压变换器和电荷泵电路，并观察MOS管作为开关的工作状态，认识了MOS管在导通与关断时的大信号开关特性，及其在线性区的导通电阻对电路充放电时间常数的影响。
+    \item 成功搭建了电压倍增型电荷泵电路，通过分析其工作波形，理解了其利用电容进行周期性电荷转移以实现升压的工作原理。
+\end{itemize}
+}
+\end{document}
+
+
+
+·
