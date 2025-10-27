@@ -1,0 +1,220 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\usepackage{bm}
+\definecolor{mycolor}{RGB}{0,136,204}
+\definecolor{softblue}{RGB}{0,102,204}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{实验三 \ \ MOS管特性分析与仿真}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251022}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+
+\section{实验目的}
+\begin{itemize}
+    \item 理论要求：了解MOS管器件结构、 物理特性与电学特性， 通过能带图理解MOS管导通原理
+
+    \item 软件操作：掌握Virtuoso ADE-L仿真方法：新增DC参数扫描、 Parameter Analysis功能
+
+    \item 仿真实践：仿真验证并掌握MOS管的各工作区（ 饱和区、 线性区与亚阈值区） 电学特性，包括转移特性、 输出特性
+\end{itemize}
+\section{实验内容}
+\begin{itemize}
+    \item 准备工作：在Cadence Virtuoso中搭建一个基于nmos\_1p8器件的仿真平台
+    \item 实验一：转移特性曲线。设定$V_{GS}$=1V， $V_{DS}$=1.8V， 进行DC仿真， 读取器件DC工作点参数信息；保持$V_{DS}$=1.8V， 对$V_{GS}$进行DC扫描， 获得ID-$V_{GS}$曲线， 验证平方律关系
+    \item 实验二：输出特性曲线。保持$V_{GS}$=1V， 扫描$V_{GS}$， 获得ID-$V_{DS}$曲线， 验证沟道长度调制效应；在以上仿真基础上， 利用Parameter Analysis功能， 扫描出输出特性曲线簇
+    \item 实验三：模型文件理解与阅读。查阅相关pdf文件，找寻到实验一、 二中仿真得到的参数， 与文档提供的参数进行对比
+    \item 实验四：工艺角仿真。仿照nmos\_1p8的仿真方法， 搭建一个pmos\_1p8的仿真平台，设定|$V_{GS}$|=1V， |$V_{DS}$|=1.8V， 依次将model\ section设置成tt、 ss、 ff、 sf及fs， 进行DC仿真， 记录每次仿真得到的nmos\_1p8和pmos\_1p8的$V_{TH}$， 与模型文件进行比对
+    \item 将关键实验步骤、 实验数据及截图、 实验现象分析等内容形成实验报告
+\end{itemize}
+\subsection{转移特性曲线}
+\hspace{2em}
+搭建仿真电路图如图1所示，
+\textcolor{softblue}{在仿真设置界面处的Design Variables右键点击并选择Copy from cellview，此时在放置器件时设定的vgs和vds出现在Design Variable中，这样的操作是为了快速导入原理图的参数变量，同时给参数设定一个默认值，之后才能在analyses中进行参数扫描的具体设置。}
+设定$V_{DS}$为1.8V，对$V_{GS}$进行DC扫描，从0V扫描至1V，步长为20mV，获得转移特性曲线如图2所示。
+\textcolor{softblue}{当vgs=1，vds=1.8时，MOS管处于饱和状态。此时$I_D$与$V_{GS}$理论上呈现平方律的关系$I_D=\frac{1}{2}\mu C_{ox}\frac{W}{L}(V_G-V_{TH})^2$.}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{1}
+        \caption{仿真电路图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{2}
+        \caption{转移特性曲线}
+    \end{minipage}
+\end{figure}
+%\label{fig:}
+\subsection{输出特性曲线}
+\hspace{2em}
+\textcolor{softblue}{将DC工作点信息标注到原理图中，如下图所示，其中，id代表流经晶体管漏极、源极的电流，vgs代表栅源电压；gm代表晶体管的跨导，等于漏极电流变化量除以栅源电压的变化量；vdsat代表晶体管的vds的饱和电压，通常等于过驱动电压，但由于沟道调制效应，在vds增大时，vdsat也会略微增大。}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{7}
+\caption{包含DC工作点信息的仿真电路图}
+%\label{fig:}
+\end{figure}
+\hspace{2em}
+\textcolor{softblue}{将DC工作点信息打印到新窗口，查找到阈值电压$V_{TH}$为485.82mV，rout的值为$7.30696K\Omega$，指的是Output Resistance，表示MOS管的输出电阻，可反映输出端口的驱动能力；gds的值为$136.856u$，指的是MOS管的小信号输出导纳，rout和gds互为倒数；参数ron的值为$936.558\Omega$，指的是On-Resistance，表示MOS管的导通电阻，器件在导通状态下源漏之间的电阻值,只有在MOS管导通时才有意义。}
+
+\hspace{2em}\textcolor{softblue}{当$V_{DS}$大于过驱动电压即$V_{GS}-V_{TH}$且$V_{GS}$大于$V_{TH}$时，NMOS工作在饱和区；当$V_{DS}$小于过驱动电压且$V_{GS}$大于$V_{TH}$时，NMOS工作在线性区；当$V_{GS}$小于$V_{TH}$时，NMOS工作在截止区。通过使用Parameter Analysis实现多个参数的扫描仿真，获得输出特性曲线簇如图4所示，根据实验一所获得的$V_{TH}$数值 485.82mV，在每条输出特性曲线上标出$V_{DS}=V_{GS}-V_{TH}$的点，然后将所有的标记点用平滑曲线连接起来，得到一条曲线。由于扫描的精度有限，仅为20mV，所以标记点也有所偏差，但是依然能够反映线性区和饱和区的分界线和平方律关系。如图3中黄线所示，黄线左侧为线性区，右侧为饱和区。}
+
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{3}
+        \caption{输出特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{4}
+        \caption{输出特性曲线簇}
+    \end{minipage}
+\end{figure}
+\subsection{模型文件理解与阅读}
+\hspace{2em}
+\textcolor{softblue}{文件中的转移特性曲线与仿真结果不同，是因为文件中纵轴使用了对数坐标，它能够反映出MOS管的亚阈值特性，在亚阈值区，转移特性曲线（对数坐标）呈线性增长，其斜率的倒数为亚阈值摆幅。}
+
+\subsection{工艺角仿真}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{1}
+        \caption{NMOS仿真电路图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{6}
+        \caption{PMOS仿真电路图}
+    \end{minipage}
+\end{figure}
+\begin{table}[H]
+  \centering
+  \caption*{不同工艺角下仿真NMOS和PMOS的$V_{TH}$}
+  %\label{tab:}
+  \begin{tabular}{cccc}
+    \toprule
+    \textbf{Model Section} & \textbf{Description} & \bm{$V_{THN}(mV)$} & \bm{$|V_{THP}|(mV)$} \\
+    \midrule
+    Typical & NMOS typical PMOS typical & 485.82 & 478.112 \\
+    ss & NMOS slow PMOS slow & 541.509 & 544.11 \\
+    ff & NMOS fast PMOS fast & 429.826 & 411.677 \\
+    sf & NMOS fast PMOS slow & 541.509 & 411.677 \\
+    fs & NMOS slow PMOS fast & 429.826 & 544.11 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\hspace{2em}
+s代表slow，指的是MOS管处于最慢工艺状态（即迁移率最低、阈值电压最高、器件速度最慢），可用来测试时序裕度，而f代表fast，指的是最快工艺状态（即迁移率最高、阈值电压最低、器件速度最快），可用来进行功率分析。slow情况下阈值电压高，fast情况下阈值电压低，typical情况下阈值电压介于两者之间。仿真结果符合理论预期。
+\section{实验思考}
+\hspace{2em}本次实验中我对PDF中蓝色字体的问题的回答都已在\textbf{实验内容}部分用蓝色标注出来，以下为我的其他思考：
+\begin{itemize}
+    \item 仿真中得到的跨导$g_m$、输出电阻$r_{out}$等参数，是MOS管小信号模型的基础。这些参数直接反映了器件的放大能力和驱动能力，是后续设计放大器等模拟电路的关键。例如，跨导$g_m$越大，电压控制电流的能力越强；输出电阻$r_{out}$越大，输出端口的电流稳定性越好。
+    \item 工艺角（ss, ff, sf, fs）仿真让我认识到，由于制造过程的波动，实际生产出的芯片参数会在一个范围内变化。进行工艺角分析，可以确保电路在不同情况下都能正常工作，这是保证芯片可靠性的重要设计环节。
+\end{itemize}
+
+\section{实验小结}
+\hspace{2em}通过本次实验，我完成了以下目标：
+\begin{itemize}
+    \item 巩固了对MOS管结构、I-V特性和不同工作区划分的理解，认识到$V_{TH}$、过驱动电压等关键参数在电路分析中的作用。
+    \item 掌握了在Cadence Virtuoso中使用ADE-L进行DC扫描和参数扫描（Parameter Analysis）的基本方法，学会了如何搭建仿真电路、设置变量、运行仿真及查看关键参数。
+    \item 成功仿真了NMOS管的转移特性和输出特性曲线，验证了其在饱和区、线性区和亚阈值区的电学行为，并通过工艺角仿真了解了工艺变化对器件参数的影响。
+\end{itemize}
+
+}
+\end{document}
+
+
+
