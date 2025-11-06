@@ -1,10 +1,10 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  30 JUN 2025 16:24
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  4 NOV 2025 19:34
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**c:/Latex/技术文档/agc
-(c:/Latex/技术文档/agc.tex
+**c:/latex_s/Latex/technicalDocument/agc
+(c:/latex_s/Latex/technicalDocument/agc.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
 (c:/texlive/2025/texmf-dist/tex/latex/ctex/ctexart.cls (c:/texlive/2025/texmf-dist/tex/latex/ctex/config/ctexbackend.cfg
@@ -585,25 +585,25 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 28.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 28.
-File: C:/latex_image/pcb1.png Graphic file (type bmp)
-<C:/latex_image/pcb1.png>
+File: C://latex_s/latex_image/others/pcb1.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/pcb1.png>
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.53937> on input line 43.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 43.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 43.
-File: C:/latex_image/pcb4.png Graphic file (type bmp)
-<C:/latex_image/pcb4.png>
-File: C:/latex_image/06051.jpg Graphic file (type bmp)
-<C:/latex_image/06051.jpg>
+File: C://latex_s/latex_image/others/pcb4.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/pcb4.png>
+File: C://latex_s/latex_image/others/06051.jpg Graphic file (type bmp)
+<C://latex_s/latex_image/others/06051.jpg>
 
 
 [1
 
 ]
-File: C:/latex_image/06034.png Graphic file (type bmp)
-<C:/latex_image/06034.png>
+File: C://latex_s/latex_image/others/06034.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/06034.png>
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <12> on input line 62.
 
@@ -611,8 +611,8 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    Font shape `TU/SimSun(0)/m/sl' in size <10.53937> not available
 (Font)              Font shape `TU/SimSun(0)/m/it' tried instead on input line 63.
 [2]
-File: C:/latex_image/06033.png Graphic file (type bmp)
-<C:/latex_image/06033.png>
+File: C://latex_s/latex_image/others/06033.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/06033.png>
  (c:/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 ) (c:/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
@@ -642,38 +642,38 @@ Package fontspec Info:
 [3]
 
 [4]
-File: C:/latex_image/06035.png Graphic file (type bmp)
-<C:/latex_image/06035.png>
+File: C://latex_s/latex_image/others/06035.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/06035.png>
 
 
 [5]
-File: C:/latex_image/pcb2.png Graphic file (type bmp)
-<C:/latex_image/pcb2.png>
-File: C:/latex_image/pcb3.png Graphic file (type bmp)
-<C:/latex_image/pcb3.png>
-File: C:/latex_image/06031.png Graphic file (type bmp)
-<C:/latex_image/06031.png>
+File: C://latex_s/latex_image/others/pcb2.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/pcb2.png>
+File: C://latex_s/latex_image/others/pcb3.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/pcb3.png>
+File: C://latex_s/latex_image/others/06031.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/06031.png>
 
 
 [6]
-File: C:/latex_image/vca821.png Graphic file (type bmp)
-<C:/latex_image/vca821.png>
-File: C:/latex_image/06032.png Graphic file (type bmp)
-<C:/latex_image/06032.png>
+File: C://latex_s/latex_image/others/vca821.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/vca821.png>
+File: C://latex_s/latex_image/others/06032.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/06032.png>
 
 
 [7]
-File: C:/latex_image/06038.jpg Graphic file (type bmp)
-<C:/latex_image/06038.jpg>
-File: C:/latex_image/06041.png Graphic file (type bmp)
-<C:/latex_image/06041.png>
-File: C:/latex_image/06042.jpg Graphic file (type bmp)
-<C:/latex_image/06042.jpg>
+File: C://latex_s/latex_image/others/06038.jpg Graphic file (type bmp)
+<C://latex_s/latex_image/others/06038.jpg>
+File: C://latex_s/latex_image/others/06041.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/06041.png>
+File: C://latex_s/latex_image/others/06042.jpg Graphic file (type bmp)
+<C://latex_s/latex_image/others/06042.jpg>
 
 
 [8]
-File: C:/latex_image/fig.png Graphic file (type bmp)
-<C:/latex_image/fig.png>
+File: C://latex_s/latex_image/others/fig.png Graphic file (type bmp)
+<C://latex_s/latex_image/others/fig.png>
 
 
 [9]
@@ -686,11 +686,11 @@ L3 programming layer <2022/08/05>
  ) 
 Here is how much of TeX's memory you used:
  16954 strings out of 473832
- 436558 string characters out of 5733158
- 1099333 words of memory out of 5000000
+ 438557 string characters out of 5733158
+ 1099364 words of memory out of 5000000
  39792 multiletter control sequences out of 15000+600000
  586251 words of font info for 104 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,10n,111p,410b,1952s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,10n,111p,431b,1952s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on agc.pdf (10 pages).

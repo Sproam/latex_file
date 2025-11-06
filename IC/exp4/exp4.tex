@@ -1,0 +1,284 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\usepackage{indentfirst}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251029}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+\section{实验目的}
+\begin{itemize}
+    \item 理解MOSFET的小信号模型，会根据MOSFET的小信号模型画出不同放
+大电路的等效小信号模型
+    \item 理解工作点的概念
+    \item 理解不同的单级放大器的类型及特点，如增益极性及计算，输入输出阻抗
+特征及计算
+    \item 理解不同类型的共源放大器特点
+    \item 理解共源共栅提高输出阻抗的特征，会根据小信号模型计算共源共栅级的
+输出阻抗，并能进行快速的输出阻抗分析与估算
+    \item 理解基本电流镜的原理级特征，了解共源共栅电流镜的特点
+\end{itemize}
+\section{实验内容}
+\begin{itemize}
+    \item 按要求搭建电路， 电路参数自由合理设置， 仿真其DC特性， 得出三条相应曲线， 并进
+行相应分析讨论
+    \item 当负载电容为10pF时（即Vout和地之间有
+一个10pF的电容） ， 对照16-18页内容仿真（ 直流工作点
+确认、 AC仿真、 正弦激励瞬态仿真） 并进行相应分析讨论，
+注意需将输出电压的直流工作点设置在VDD/2
+    \item 搭建电流镜负载单级共源放大电路如图所示， 当负载电
+容为10pF时（ 即Vout和地之间有一个10pF的电容） ， 对
+照23-25页内容仿真（ 直流工作点确认、 AC仿真、 正弦激
+励瞬态仿真） 并进行相应分析讨论， 注意需将输出电压的
+直流工作点设置在VDD/2
+    \item 搭建如图所示共源共栅放大电路仿真平台并对电路各性能进行仿真并完成相应表格，并完成以下实验：
+    \subitem 对该放大器进行dc仿真， 判断所有MOS管是否工作在饱和区并测算其功耗大小
+    \subitem 对该放大器进行ac仿真，在负载电容为1pF的情况下，在1Hz~1GHz范围内仿真其频率响应，
+判断其低频增益是否实现45dB以上，单位增益带宽做到5MHz以上。 思考此电路增益与上节
+课实验电路增益之间的变化(增大或减小)以及其原因
+    \subitem 对该放大电路进行Tran仿真，向放大电路输入端输入正弦波，频率分别设置为10Hz, -3dB带
+宽频率以及单位增益带宽频率，观察输出波形变化
+\end{itemize}
+\subsection{电阻负载单级共源放大电路}
+搭建电阻负载单级共源放大电路图如图1所示，仿真其DC特性，得到图2-4。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{1}
+\caption{电阻负载单级共源放大电路图}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{2}
+        \caption{$V_{out}-V_{in}$关系图}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{3}
+        \caption{$I_D-V_{in}$关系图}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{4}
+        \caption{$g_m-V_{in}$关系图}
+    \end{minipage}
+\end{figure}
+分析DC仿真得到的三幅图像：
+\begin{itemize}
+    \item 图2为$V_{out}-V_{in}$关系图，可分为三个阶段，当$V_{in}<V_{th}$时，晶体管处于截止区，输出电压与直流电源电压相等；当$V_{th}<V_{in}<V_{ds}+V_{th}$时，晶体管处于饱和区，输出大致呈线性；当$V_{in}>V_{ds}+V_{th}$时，晶体管处于线性区
+    \item 图3为$I_D-V_{in}$关系图，同样分为截止区、饱和区和线性区三个阶段，截止区晶体管不导通，晶体管电流几乎为零，饱和区
+    \item 图4
+\end{itemize}
+\subsection{考虑负载电容的单级共源放大电路}
+\subsubsection{直流工作点与DC仿真}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{5_1}
+        \caption{直流工作点}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{5_2}
+        \caption{DC仿真}
+    \end{minipage}
+\end{figure}
+\subsubsection{AC仿真与幅频、相频特性曲线}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{6_1}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{6_2}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+\subsubsection{正弦波激励瞬态仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{7}
+\caption{正弦波激励瞬态仿真波形图}
+%\label{fig:}
+\end{figure}
+\subsection{电流镜负载单级共源放大电路}
+\subsubsection{直流工作点与DC仿真}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{9}
+        \caption{直流工作点}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{8}
+        \caption{DC仿真}
+    \end{minipage}
+\end{figure}
+\subsubsection{AC仿真与幅频、相频特性曲线}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{10}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{11}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+\subsubsection{正弦波激励瞬态仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{12}
+\caption{正弦波激励瞬态仿真波形图}
+%\label{fig:}
+\end{figure}
+\subsection{共源共栅放大电路}
+\subsubsection{直流工作点与DC仿真}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{14}
+        \caption{直流工作点}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{13}
+        \caption{DC仿真}
+    \end{minipage}
+\end{figure}
+\subsubsection{AC仿真与幅频、相频特性曲线}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{15_1}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{15_2}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+\subsubsection{正弦波激励瞬态仿真}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{16}
+        \caption{10Hz正弦波激励}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{17}
+        \caption{31.623kHz正弦波激励}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{18}
+        \caption{7.719MHz正弦波激励}
+    \end{minipage}
+\end{figure}
+\section{实验思考}
+\section{实验小结}
+
+}
+\end{document}
+
+
+
+·

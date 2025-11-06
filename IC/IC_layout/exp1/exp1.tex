@@ -1,0 +1,142 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
+\newcommand{\ExperimentTitle}{实验一 \,CMOS反相器版图绘制}
+\newcommand{\CourseName}{模拟集成电路版图设计实验}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251104}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+\section{实验目的}
+\begin{itemize}
+    \item 了解CMOS集成电路基本工艺流程
+    \item 了解基本N/PMOS器件的结构及掩膜层（Mask）
+    \item 了解基本的版图绘制： MOS器件、 多晶硅（Poly） 连接、 金属（Metal）
+    \item 连接、 接触孔（ Contact） 、 过孔（ Via） 、 衬底电位连接、 阱（ Well）
+    \item 电位连接、 信号线及端口命名（Label）
+    \item 学习基本的版图绘制：图形与路径（Path）
+\end{itemize}
+\section{实验内容}
+\begin{itemize}
+    \item 绘制一个CMOS反相器版图， 标注VDD、 GND、 VIN、 VOUT各端口
+    \item PMOS 的 W/L ： 4u/0.18u ， Finger=4 ； NMOS 的 W/L ： 1u/0.18u，Finger=2（注意：课件及操作参考指南中不是使用该尺寸）
+    \item 逐层显示相应的Mask， 说明每层Mask的含义
+\end{itemize}
+\subsection{CMOS反相器版图绘制}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{1}
+\caption{CMOS反相器版图}
+%\label{fig:}
+\end{figure}
+
+\subsection{CMOS反相器版图检查}
+DRC检查如下图所示：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{2}
+\caption{DRC检查结果}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{3}
+\caption{LVS检查结果}
+%\label{fig:}
+\end{figure}
+\section{实验思考}
+\section{实验小结}
+
+}
+\end{document}
+
+
