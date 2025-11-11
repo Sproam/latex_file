@@ -24,7 +24,7 @@
 \newcommand{\StudentName}{谢嘉锐}
 \newcommand{\Score}{} % 分数留空
 \newcommand{\MainTitleA}{课程实验报告}
-\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\MainTitleB}{实验四\ \ 单极放大电路分析与仿真}
 \newcommand{\ExperimentTitle}{}
 \newcommand{\CourseName}{模拟集成电路设计}
 \newcommand{\CourseCode}{EIT319}
@@ -100,10 +100,9 @@
 \begin{itemize}
     \item 理解MOSFET的小信号模型，会根据MOSFET的小信号模型画出不同放
 大电路的等效小信号模型
-    \item 理解工作点的概念
+    \item 理解工作点的概念和不同类型的共源放大器特点
     \item 理解不同的单级放大器的类型及特点，如增益极性及计算，输入输出阻抗
 特征及计算
-    \item 理解不同类型的共源放大器特点
     \item 理解共源共栅提高输出阻抗的特征，会根据小信号模型计算共源共栅级的
 输出阻抗，并能进行快速的输出阻抗分析与估算
     \item 理解基本电流镜的原理级特征，了解共源共栅电流镜的特点
@@ -154,12 +153,14 @@
         \caption{$g_m-V_{in}$关系图}
     \end{minipage}
 \end{figure}
+
 分析DC仿真得到的三幅图像：
 \begin{itemize}
-    \item 图2为$V_{out}-V_{in}$关系图，可分为三个阶段，当$V_{in}<V_{th}$时，晶体管处于截止区，输出电压与直流电源电压相等；当$V_{th}<V_{in}<V_{ds}+V_{th}$时，晶体管处于饱和区，输出大致呈线性；当$V_{in}>V_{ds}+V_{th}$时，晶体管处于线性区
-    \item 图3为$I_D-V_{in}$关系图，同样分为截止区、饱和区和线性区三个阶段，截止区晶体管不导通，晶体管电流几乎为零，饱和区
-    \item 图4
+    \item 图2为$V_{out}-V_{in}$关系图，可分为三个阶段。当$V_{in}<V_{TH}$时，晶体管处于截止区，输出电压与$V_{DD}$近似相等；当$V_{TH}<V_{in}<V_{DS}+V_{TH}$时，晶体管处于饱和区，输出大致呈线性变化；当$V_{in}>V_{DS}+V_{TH}$时，晶体管处于线性区，近似为一个可变电阻。仿真结果与理论预期相符。
+    \item 图3为$I_D-V_{in}$关系图，同样分为截止区、饱和区和线性区三个阶段。截止区晶体管不导通，晶体管电流几乎为零；饱和区$I_D$与$V_{in}$呈平方律关系；线性区晶体管呈现电阻特性，由于其等效电阻远小于$R_D$，故$V_{out}$趋于$\frac{V_{DD}}{R_D}$。仿真结果与理论预期相符。
+    \item 图4为$g_m-V_{in}$关系图，根据$g_m=\frac{\partial I_D}{\partial V_{in}}$，同样分为三个阶段。截止区时，几乎无沟道电流，跨导为零；饱和区时，$g_m=\mu_n C_{ox}\frac{W}{L}(V_{in}-V_{TH})$，即$g_m$与$V_{in}$呈线性关系上升；线性区时，跨导不断下降。仿真结果与理论预期相符。
 \end{itemize}
+
 \subsection{考虑负载电容的单级共源放大电路}
 \subsubsection{直流工作点与DC仿真}
 \begin{figure}[H]
@@ -174,6 +175,9 @@
         \caption{DC仿真}
     \end{minipage}
 \end{figure}
+
+通过设置$V_{in}$的直流偏置为1V，调整电路的直流工作点，$V_{DD}$为1.8V，将输出电压的直流工作点设置在$V_{DD}/2$左右，实验中为913mV，DC仿真曲线与上一实验类似。
+
 \subsubsection{AC仿真与幅频、相频特性曲线}
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -187,6 +191,9 @@
         \caption{相频特性曲线}
     \end{minipage}
 \end{figure}
+
+根据幅频特性曲线和相频特性曲线图，低频增益约为7dB，-3dB点出现在1.32MHz附近，低频时相移为180度，这是共源放大电路的反相输出特性导致的，高频时相移为90度，这是电容的阻抗特性导致的。
+
 \subsubsection{正弦波激励瞬态仿真}
 \begin{figure}[H]
 \centering
@@ -194,6 +201,7 @@
 \caption{正弦波激励瞬态仿真波形图}
 %\label{fig:}
 \end{figure}
+
 \subsection{电流镜负载单级共源放大电路}
 \subsubsection{直流工作点与DC仿真}
 \begin{figure}[H]
@@ -208,6 +216,10 @@
         \caption{DC仿真}
     \end{minipage}
 \end{figure}
+
+通过设置$V_{in}$的直流偏置为1.52V，调整电路的直流工作点，$V_{DD}$为5V，将输出电压的直流工作点设置在$V_{DD}/2$左右，实验中为2.48V,
+DC仿真曲线与实验一类似。
+
 \subsubsection{AC仿真与幅频、相频特性曲线}
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -221,6 +233,9 @@
         \caption{相频特性曲线}
     \end{minipage}
 \end{figure}
+
+根据幅频特性曲线和相频特性曲线图，低频增益约为22dB，-3dB点出现在47.863kHz附近，低频时相移为180度，这是共源放大电路的反相输出特性导致的，高频时相移为90度，这是电容的阻抗特性导致的。
+
 \subsubsection{正弦波激励瞬态仿真}
 \begin{figure}[H]
 \centering
@@ -228,7 +243,9 @@
 \caption{正弦波激励瞬态仿真波形图}
 %\label{fig:}
 \end{figure}
+
 \subsection{共源共栅放大电路}
+
 \subsubsection{直流工作点与DC仿真}
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -242,6 +259,9 @@
         \caption{DC仿真}
     \end{minipage}
 \end{figure}
+
+通过设置$V_{in}$的直流偏置为$1.48V$，调整电路的直流工作点，通过计算证实所有MOS管工作均在饱和区，即$V_{DS}>V_{GS}-V_{TH}$ 且 $V_{GS} > V_{TH}$ 。DC仿真曲线与实验一类似。根据直流工作点信息，直流电源电压为$5V$，总电流为$39.54\mu A$总功耗$P = 5V \times 39.54\mu A = 0.198mW$.
+
 \subsubsection{AC仿真与幅频、相频特性曲线}
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -255,30 +275,89 @@
         \caption{相频特性曲线}
     \end{minipage}
 \end{figure}
+
+根据幅频特性曲线和相频特性曲线图，低频增益约为48dB，超过45dB。-3dB点出现在31.623kHz附近，单位带宽增益频率在7.719MHz附近，超过5MHz。此电路的电路增益相比于电流镜负载共源放大电路提高了约2倍（以dB为单位），增加了约25dB。其原因是用共源共栅放大电路替换了原来的共源放大电路，前者输出本征增益近似为$g_{m1}r_{o1}g_{m2}r_{o2}$，而共源放大电路的输出本征增益为$g_{m}r_{o}$，考虑$g_{m1}\approx g_{m2},\ \ r_{o1}\approx r_{o2}$，可认为前者的本征增益是后者的平方，以dB为单位时，前者约为后者的两倍。共源共栅放大电路增大了等效输出电阻，进而大大增加了增益和带宽，但为使两个晶体管都工作在饱和区，其电压摆幅会下降。同时，电路中的电流镜电路也增加了两个PMOS，使得增益进一步提高。
+
+
+共源共栅放大电路的相频特性曲线与简单共源放大电路的相频特性曲线有所不同，由于电流镜的存在引入了次极点，使得相移在极高频时低于90度。
+
 \subsubsection{正弦波激励瞬态仿真}
 \begin{figure}[H]
     \begin{minipage}{0.32\linewidth}
         \centering
         \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{16}
-        \caption{10Hz正弦波激励}
+        \caption{10Hz正弦波激励(失真)}
     \end{minipage}
     \begin{minipage}{0.32\linewidth}
         \centering
         \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{17}
-        \caption{31.623kHz正弦波激励}
+        \caption{31.623kHz正弦波激励(失真)}
     \end{minipage}
     \begin{minipage}{0.32\linewidth}
         \centering
         \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{18}
-        \caption{7.719MHz正弦波激励}
+        \caption{7.719MHz正弦波激励(无失真)}
     \end{minipage}
 \end{figure}
+
+由不同频率正弦波激励的瞬态仿真结果图可知，当频率较低时，由于放大倍数很大（48dB），且设置的输入正弦波信号的幅度较大，导致出现了失真现象，在-3dB点处，输出电压幅值为输入电压幅值的0.707倍，失真现象减弱，相移为135度，在单位增益带宽频率时，输出电压幅值等于输入电压幅值，几乎无失真，相移为90度。在减小输入信号幅度之后，失真现象消除。
+
+\begin{table}[H]
+  \centering
+  \caption{仿真性能表}
+  %\label{tab:}
+  \begin{tabular}{cc}
+    \toprule[1.5pt]
+    \textbf{性能} & \textbf{值}\\
+    \midrule[0.75pt]
+    低频增益(dB) &  48\\
+    -3dB带宽(Hz) &  31.623k\\
+    单位增益带宽(Hz) & 7.719M\\
+    功耗($\mu W$) & 198\\
+    \bottomrule[1.5pt]
+  \end{tabular}
+\end{table}
 \section{实验思考}
+
+在增益较大时需要注意输入信号的幅度，否则容易出现失真现象。
+
+\noindent1. $R_D$应设置成多大？为什么需要$R_D$?
+
+对于共源放大电路$A_v=-g_mR_D$，$R_D$将晶体管电流的变化转换呈电压增益，在满足输出摆幅的前提下，选择尽可能大的$R_D$以获得所需的增益。通常让$R_D$上的直流压降 $I_{DS}R_D$ 占电源电压的一半左右，为输出信号提供较大的对称摆动空间。
+
+\vspace{1em}
+\noindent2. $V_{O}$应设置成多大?
+
+通常将$V_O$设置在$V_{DD}/2$处，使输出电压获得最大对称输出摆幅。同时应使得最低输出电压高于维持饱和状态所需的最低电压$V_{DS,sat}$。
+\vspace{1em}
+
+
+\noindent 3. 为什么需要有直流电压，该如何设置直流电压偏置？
+
+晶体管需要工作在饱和区才能实现线性放大，改变直流电压可调整静态工作点，使晶体管稳定工作在饱和区，交流小信号是叠加在直流偏置点上的微小扰动。如果没有直流偏置，仅输入一个纯交流信号（如正弦波），那么在信号的负半周，可能会低于阈值电压，导致晶体管截止，信号失真。
+通常调整直流电压至输出静态工作点为$V_{DD}/2$，偏置方法包括电阻分压网络、源极电阻负反馈、电流镜等。
+\vspace{1em}
+
+\noindent 4. 应该如何设置$I_{DS}$以满足设计指标如增益、带宽等？
+
+根据$g_m = \sqrt{2\mu C_{ox} (W/L) I_{DS}}\ ,  \quad A_v=-g_mR_D$，通常增大$I_{DS}$以获得更大的增益，但过大的$I_{DS}$会使得$V_O$过小，压缩输出摆幅，因此要适当地增大$I_{DS}$的值。由于带宽增益积的存在，提高增益需要以降低带宽为代价，故通常根据带宽和增益指标各自的重要程度决定跨导的取值，再确定$I_{DS}$。
+
+\vspace{1em}
+\noindent5. 为什么应该工作在饱和区而不是线性区?
+
+饱和区时，漏极电流几乎完全由栅源电压控制而基本不受漏源电压的影响。此时晶体管表现为一个高输出阻抗的压控电流源，能够实现线性放大、很高的电压增益、良好的输入输出隔离（输出端电压的变化对输入端和控制电流的影响很小）；而线性区时，漏极电流不仅受栅源电压控制，也受到漏源电压的控制。此时晶体管表现为一个压控电阻，其电阻值由栅源电压控制，输出阻抗很低，无法获得有效的电压放大，输出电压的变化也会显著地影响工作状态，不具有线性放大的能力。因此为了实现高增益和高线性度的电压放大，晶体管应该工作在饱和区，而线性区主要用于开关和可变电阻等。
+
 \section{实验小结}
+通过本次实验，我完成了以下目标：
+\begin{itemize}
+    \item \textbf{小信号模型与工作点理解：} 掌握了MOSFET的小信号模型，并通过仿真验证了不同单级放大电路（如共源放大器）的小信号等效电路。深刻理解了设置直流工作点（Bias）对于保证晶体管工作在饱和区以实现线性放大的重要性。
+    \item \textbf{单级放大器特性分析：} 熟悉了不同类型单级放大器的核心特性。通过仿真，我能够分析和计算电路的电压增益、输入/输出阻抗，并理解了共源放大器具有反相放大的特点。
+    \item \textbf{共源共栅与电流镜技术：} 学习并验证了共源共栅（Cascode）结构能显著提高放大器输出阻抗和电压增益的原理。同时，掌握了基本电流镜的工作原理，并将其作为有源负载应用于放大器设计中，以获得比电阻负载更高的增益。
+    \item \textbf{仿真与设计能力：} 能够独立使用仿真工具搭建电路，通过DC、AC和瞬态仿真，分析电路的静态工作点、频率响应（增益、带宽）和时域波形，并根据仿真结果对电路参数进行调整以满足设计指标。
+\end{itemize}
 
 }
 \end{document}
 
 
 
-·

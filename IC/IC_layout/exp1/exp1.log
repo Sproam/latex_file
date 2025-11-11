@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  5 NOV 2025 16:00
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  11 NOV 2025 17:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -509,26 +509,26 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@cols=\count349
 \TX@ftn=\toks28
 )
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 92.
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 88.
  (./exp1.aux)
 \openout1 = `exp1.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 92.
-LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: listings package is loaded.
@@ -538,7 +538,7 @@ Package caption Info: End \AtBeginDocument code.
  (c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 92.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 88.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -575,16 +575,10 @@ Package translations Info: loading dictionary `translations-basic-dictionary' fo
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 (c:/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd) (c:/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd) (c:/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd) (c:/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd)
-Overfull \hbox (23.99997pt too wide) in alignment at lines 93--93
+Overfull \hbox (23.99997pt too wide) in alignment at lines 89--89
 [][][] 
  []
 
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.05249> on input line 93.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.53937> on input line 93.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.52812> on input line 93.
 
 
 [1
@@ -597,27 +591,98 @@ File: C:/latex_s/latex_image/20251104/1.png Graphic file (type bmp)
 [2
 
 ]
-File: C:/latex_s/latex_image/20251104/2.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251104/2.png>
-File: C:/latex_s/latex_image/20251104/3.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251104/3.png>
+File: C:/latex_s/latex_image/20251104/7.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/7.png>
+File: C:/latex_s/latex_image/20251104/8.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/8.png>
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.53937> on input line 129.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 129.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 129.
+File: C:/latex_s/latex_image/20251104/9.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/9.png>
+File: C:/latex_s/latex_image/20251104/10.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/10.png>
+File: C:/latex_s/latex_image/20251104/11.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/11.png>
 
 
 [3]
+File: C:/latex_s/latex_image/20251104/12.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/12.png>
+File: C:/latex_s/latex_image/20251104/13.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/13.png>
 
-[4] (./exp1.aux)
+Package fontspec Info: 
+(fontspec)             Could not resolve font "FangSong/BI" (it probably
+(fontspec)             doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Could not resolve font "FangSong/B" (it probably
+(fontspec)             doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Could not resolve font "FangSong/I" (it probably
+(fontspec)             doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'FangSong(0)' created for font 'FangSong'
+(fontspec)             with options [Script={CJK}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->"FangSong/OT:script=hani;language=dflt;"
+
+
+Overfull \hbox (37.88568pt too wide) in paragraph at lines 164--183
+ [][] 
+ []
+
+
+
+[4]
+File: C:/latex_s/latex_image/20251104/error.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/error.png>
+File: C:/latex_s/latex_image/20251104/2.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/2.png>
+
+
+[5]
+File: C:/latex_s/latex_image/20251104/3.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/3.png>
+File: C:/latex_s/latex_image/20251104/5.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/5.png>
+File: C:/latex_s/latex_image/20251104/4.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/4.png>
+
+
+[6]
+File: C:/latex_s/latex_image/20251104/6.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251104/6.png>
+
+
+[7]
+
+[8] (./exp1.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16445 strings out of 473832
- 423927 string characters out of 5733158
- 784396 words of memory out of 5000000
- 39309 multiletter control sequences out of 15000+600000
- 582559 words of font info for 87 fonts, out of 8000000 for 9000
+ 16815 strings out of 473832
+ 437433 string characters out of 5733158
+ 797359 words of memory out of 5000000
+ 39650 multiletter control sequences out of 15000+600000
+ 582626 words of font info for 99 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,9n,111p,418b,468s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,9n,111p,418b,599s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on exp1.pdf (4 pages).
+Output written on exp1.pdf (8 pages).

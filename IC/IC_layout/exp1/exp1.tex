@@ -25,9 +25,8 @@
 \newcommand{\Score}{} % 分数留空
 \newcommand{\MainTitleA}{课程实验报告}
 \newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
-\newcommand{\ExperimentTitle}{实验一 \,CMOS反相器版图绘制}
+\newcommand{\ExperimentTitle}{\huge \textbf{实验一 \ CMOS反相器版图绘制}}
 \newcommand{\CourseName}{模拟集成电路版图设计实验}
-\newcommand{\CourseCode}{EIT319}
 \newcommand{\AcademicYear}{2025--2026}
 \newcommand{\Semester}{1}
 \newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
@@ -68,11 +67,8 @@
     % 课程信息
     \begin{center}
         \zihao{4}
-        \begin{tabular}{l}
             课程名：\CourseName \\
-            课程代码：\CourseCode \\
             \AcademicYear 学年\quad 第 \Semester\ 学期 \\
-        \end{tabular}
     \end{center}
 
     \vfill
@@ -118,23 +114,146 @@
 \caption{CMOS反相器版图}
 %\label{fig:}
 \end{figure}
-
+所有MASK如下图所示：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{7}
+\caption{MASK总览图}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{8}
+        \caption{NPLUS}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{9}
+        \caption{NWELL}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{10}
+        \caption{METAL}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{11}
+        \caption{CONTACT}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{12}
+        \caption{POLY(上)和PPLUS(下)}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{13}
+        \caption{COMP}
+    \end{minipage}
+\end{figure}
+\begin{table}[H]
+  \centering
+  \caption{Cadence 版图设计关键层说明}
+  %\label{tab:layers_custom}
+  \begin{tabular}{cc} % <-- 修改为两列：左对齐(l)和段落(p)
+    \toprule[1.5pt]
+    \textbf{层名称} & \textbf{含义与主要作用} \\
+    \midrule[0.75pt]
+    \texttt{NWELL} & \textbf{N阱}: 在P型衬底上制造的N型掺杂区域，为PMOS晶体管提供局部N型衬底环境。 \\
+    \addlinespace
+    \texttt{COMP} & \textbf{有源区/扩散区}: 定义晶体管源极和漏极将被制作的区域。 \\
+    \addlinespace
+    \texttt{NPLUS} & \textbf{N+注入区}: N型重掺杂注入层，用于形成NMOS的源极和漏极。 \\
+    \addlinespace
+    \texttt{PPLUS} & \textbf{P+注入区}: P型重掺杂注入层，用于形成PMOS的源极和漏极。 \\
+    \addlinespace
+    \texttt{POLY} & \textbf{多晶硅}: 主要用作晶体管的栅极，跨越有源区形成沟道。 \\
+    \addlinespace
+    \texttt{CONTACT} & \textbf{接触孔}: 连接第一层金属与下方的多晶硅或有源区。 \\
+    \addlinespace
+    \texttt{METAL} & \textbf{金属层}: 作为电路的“导线”，连接芯片上的各个器件。 \\
+    \bottomrule[1.5pt]
+  \end{tabular}
+\end{table}
 \subsection{CMOS反相器版图检查}
+\subsubsection{DRC检查}
 DRC检查如下图所示：
+检查过程中发现如下错误：
+Min Space between metal1 = 0.23um，表示两条金属线之间的间距超过了允许的最小值0.23um，可能导致意外的短路和串扰，通过微调金属线的位置解决了该问题。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{error}
+\caption{DRC错误提示}
+%\label{fig:}
+\end{figure}
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.6\textwidth]{2}
-\caption{DRC检查结果}
+\caption{DRC最终检查结果}
 %\label{fig:}
 \end{figure}
+\subsubsection{LVS检查}
+检查过程中发现如下错误：
+\begin{itemize}
+    \item 器件参数不一致，原因根据原理图生成版图之后，修改了版图中晶体管的参数，如沟道宽度、长度、栅指数量等，但是原理图没有同步更改，导致LVS报错，修改原理图中器件参数后该错误消除。
+    \item 版图中端口名称没有放置准备，导致端口不匹配，调整端口名称摆放位置后该错误消除。
+    \item 版图文件和原理图文件的命名不一致，但Cadence默认两者名称一致，导致查找不到文件，通过更改设置中的原理图名称解决了该错误。
+\end{itemize}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.6\textwidth]{3}
-\caption{LVS检查结果}
+\caption{LVS最终检查结果}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{PEX与后仿真}
+PEX结果如下图所示，包括寄生电阻、寄生电容等信息，体现了理论与实际之间的差别。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{5}
+        \caption{PEX结果总览图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{4}
+        \caption{PEX主要部分}
+    \end{minipage}
+\end{figure}
+后仿真结果如下，图中代表OUT\_cal的曲线为深蓝色（与背景颜色较为接近），代表OUT的曲线为绿色。结果分析：由于后仿真中考虑了寄生电容和寄生电阻的影响，其传输延迟显著增加，同时由于存在大量的寄生RC网络，输出节点的充放电速度会变慢，导致输出波形的上升沿和下降沿变得平缓。从仿真波形来看，可以预测到后仿真的波形整体向右平移，同时波形下降过程耗时更长，仿真结果符合理论预期：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{6}
+\caption{}
 %\label{fig:}
 \end{figure}
 \section{实验思考}
+在本次CMOS反相器版图绘制实验中，我遇到了DRC（设计规则检查）和LVS（版图与原理图验证）阶段的一些挑战，这让我深刻体会到版图设计不仅是图形的绘制，更是一项需要遵循严格物理与电气规则的精密工作。
+
+在DRC检查中，出现了“距离过近”的错误。这通常是由于对工艺所要求的最小间距规则不熟悉导致的，例如金属线间距、有源区与阱的间距等。解决这些问题需要仔细查阅设计规则手册，并精确调整相关图形的位置与尺寸。
+
+在LVS检查中，虽然最终通过了验证，但在初步检查时也遇到了器件参数不一致、端口名称在版图中放置错误等问题。LVS确保了我们所绘制的版图在电气连接上与设计的电路原理图完全一致，是保证电路功能正确性的核心环节。
+
+PEX（寄生参数提取）与后仿真环节则让我直观地看到了理论与实际的差别。原理图仿真通常是理想化的，而PEX提取出的寄生电容和寄生电阻，使得后仿真波形相比前仿会产生额外的延迟。在高性能电路设计中，必须通过精心的版图布局来最小化寄生效应，例如采用更宽的电源线来减小电阻，或者合理安排走线来减小交叉电容。
+
+总而言之，通过本次实验，我了解了版图绘制工具的使用方法，建立了我对集成电路设计中“物理实现”的系统认知。从DRC、LVS到PEX、后仿真，每一步至关重要。
 \section{实验小结}
+通过本次实验，我基本达到了预定的学习目标，具体总结如下：
+\begin{itemize}
+    \item \textbf{了解了CMOS基本工艺流程：} 通过逐层绘制N阱、有源区、多晶硅、金属等掩膜版，我对从衬底制备到金属互连的CMOS制造过程有了更形象的理解。
+    \item \textbf{掌握了基本MOS器件结构与掩膜层：} 我学习并实践了NMOS和PMOS晶体管的版图构成，理解了NWELL（N阱）、PPLUS/NPLUS（源漏注入）、COMP（有源区）、POLY（多晶硅栅）等关键掩膜层在器件形成中的作用。
+    \item \textbf{学会了基本版图绘制与连接方法：} 我掌握了使用软件绘制MOS器件、通过多晶硅（Poly）连接栅极、通过金属（Metal）连接源漏和电源/地的方法。
+    \item \textbf{掌握了不同层之间的连接技术：} 我学会了如何使用接触孔（Contact）连接金属与有源区/多晶硅，以及如何为衬底和N阱添加电位连接，确保器件正常工作。
+    \item \textbf{学会了信号标注与端口创建：} 我掌握了在版图上为VDD、GND、VIN、VOUT等重要节点添加文本标签（Label）以创建端口的方法，这是后续进行LVS和仿真的基础。
+    \item \textbf{熟悉了版图绘制工具的基本操作：} 我通过实践，熟练掌握了使用矩形（Rectangle）和路径（Path）等工具进行图形绘制与布线的操作，为更复杂的版图设计打下了基础。
+\end{itemize}
 
 }
 \end{document}
