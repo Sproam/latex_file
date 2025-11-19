@@ -25,7 +25,7 @@
 \newcommand{\Score}{} % 分数留空
 \newcommand{\MainTitleA}{课程实验报告}
 \newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
-\newcommand{\ExperimentTitle}{\huge \textbf{实验二 \quad  RC版图绘制}}
+\newcommand{\ExperimentTitle}{\huge \textbf{实验二 \quad  电阻与电容的版图绘制}}
 \newcommand{\CourseName}{模拟集成电路版图设计实验}
 \newcommand{\AcademicYear}{2025--2026}
 \newcommand{\Semester}{1}
@@ -101,12 +101,63 @@
     \item 进一步熟悉使用Calibre进行DRC、 LVS和LPE， 进一步熟练后仿
 \end{itemize}
 \section{实验内容}
+\subsection{实验要求}
 \begin{itemize}
     \item 完成指定参数单级共源放大电路版图设计并完成DRC
     \item 完成LVS， 并记录修改版图以通过LVS的过程
     \item 完成LVS， 并记录修改版图以通过LVS的过程
 \end{itemize}
+\subsection{单极共源放大电路的仿真}
+\subsubsection{DC仿真}
+搭建电路图如图中所示，通过DC仿真，获得其直流偏置电压应为1.273V，此时输出电压的静态工作点约为电源电压的一半，可获得最大对称输出摆幅。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{1}
+        \caption{单极共源放大电路}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{2}
+        \caption{相关仿真电路}
+    \end{minipage}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3}
+\caption{DC仿真结果图}
+%\label{fig:}
+\end{figure}
+\subsubsection{AC仿真}
+幅频特性曲线和相频特性曲线如下，低频时的增益约为19.56dB，-3dB点频率为13.17MHz，单位增益带宽频率为129.94MHz。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{3}
+        \caption{幅频特性曲线图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{4}
+        \caption{相频特性曲线图}
+    \end{minipage}
+\end{figure}
+\subsubsection{Tran仿真}
+输出100mV，10kHz正弦波激励，其输出结果如下，相移约135度
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{6}
+\caption{Tran仿真结果}
+%\label{fig:}
+\end{figure}
 }
+\subsection{版图设计与DRC}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{7}
+\caption{dummy}
+%\label{fig:}
+\end{figure}
 \end{document}
 
 

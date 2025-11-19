@@ -110,7 +110,7 @@
 \subsection{CMOS反相器版图绘制}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{1}
+\includegraphics[width=0.8\textwidth]{1}
 \caption{CMOS反相器版图}
 %\label{fig:}
 \end{figure}
@@ -188,14 +188,14 @@ DRC检查如下图所示：
 Min Space between metal1 = 0.23um，表示两条金属线之间的间距超过了允许的最小值0.23um，可能导致意外的短路和串扰，通过微调金属线的位置解决了该问题。
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{error}
+\includegraphics[width=0.8\textwidth]{error}
 \caption{DRC错误提示}
 %\label{fig:}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{2}
+\includegraphics[width=0.8\textwidth]{2}
 \caption{DRC最终检查结果}
 %\label{fig:}
 \end{figure}
@@ -208,7 +208,7 @@ Min Space between metal1 = 0.23um，表示两条金属线之间的间距超过�
 \end{itemize}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{3}
+\includegraphics[width=0.8\textwidth]{3}
 \caption{LVS最终检查结果}
 %\label{fig:}
 \end{figure}
@@ -230,7 +230,7 @@ PEX结果如下图所示，包括寄生电阻、寄生电容等信息，体现�
 后仿真结果如下，图中代表OUT\_cal的曲线为深蓝色（与背景颜色较为接近），代表OUT的曲线为绿色。结果分析：由于后仿真中考虑了寄生电容和寄生电阻的影响，其传输延迟显著增加，同时由于存在大量的寄生RC网络，输出节点的充放电速度会变慢，导致输出波形的上升沿和下降沿变得平缓。从仿真波形来看，可以预测到后仿真的波形整体向右平移，同时波形下降过程耗时更长，仿真结果符合理论预期：
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{6}
+\includegraphics[width=0.8\textwidth]{6}
 \caption{}
 %\label{fig:}
 \end{figure}

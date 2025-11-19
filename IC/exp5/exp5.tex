@@ -1,0 +1,223 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\usepackage{indentfirst}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{实验五 \, 差分放大电路分析与仿真}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251112}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+\section{实验目的}
+\begin{itemize}
+    \item 理解差分放大电路的基本结构与工作原理
+    \item 掌握差分放大电路的直流工作点设计与仿真方法
+    \item 学习差模增益与共模增益的仿真与分析方法
+    \item 探索共模增益的优化方法
+    \item 分析负载不对称对共模抑制比的影响
+    \item 掌握使用Cadence Virtuoso进行差分电路仿真的完整流程
+\end{itemize}
+\section{实验内容}
+\subsection{理论准备}
+该放大电路的共模输出表达式为：
+$$V_{CM, OUT}=V_{DD}-\frac{1}{2}I_{TAIL}R_D$$
+该放大电路共模增益的表达式为（$R_{SS}$为尾电流源的输出阻抗）：
+$$A_{CM}=-\frac{R_D/2}{1/(2g_m)+R_{SS}}$$
+该放大电路差模增益的表达式为：
+$$A_{DM}=-g_mR_D$$
+\subsection{实验要求}
+自行搭建仿真平台， 利用5V器件设计并仿真差分放大电路的DC工作点、 共模增益、 差模增益， 计算低频共模抑制比（CMRR）。
+
+设计约束：电源电压： $V_{DD}=5.0V$；放大器尾电流： $I_{TAIL}=100\mu A$；输入共模电平： $V_{CM, IN}=2.5V$；输出共模电平： $V_{CM, OUT}=(V_{OP}+V_{ON})/2=2.5V$， 通过调节电阻$R_D$的大小实现；输出负载电容： $C_L=1pF$；
+
+性能指标要求：低频差模增益： >30dB；低频共模增益： <-20dB；差模单位增益频率（UGF） ： >100MHz
+
+\subsection{DC工作点设计与仿真}
+要求：设计尾电流镜的W、 L， 使得尾电流镜的镜像电流误差小于± 10\%；电阻$R_D$的值， 为使$V_{CM, IN}=2.5V$时， $V_{CM, OUT}=(VOP+VON)/2=2.5V$，理论上$R_D=V_{DD}/2I_{TAIL}$
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3}
+\caption{实验电路图}
+%\label{fig:}
+\end{figure}
+搭建电路图如图1所示设置尾电流镜中NMOS的沟道长度为800nm，沟道宽度为6um，栅指数目（nf）为8，并联数目（m）为4，通过DC仿真得到镜像电流为$102.768\mu A$，相对误差约为2.4\%，符合要求。对于$R_D$，为了使$V_{CM, OUT}=V_{DD}-\frac{1}{2}I_{TAIL}R_D=(V_{OP}+V_{ON})/2=2.5V$，理论上$R_D=V_{DD}/2I_{TAIL}=48.65k\Omega$，通过将$R_D$设置为参数进行扫描，得出满足要求的$R_D$值为$48.66k\Omega$，符合理论预期。镜像电流与电阻参数扫描结果如图2，3所示。
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{1}
+        \caption{镜像电流}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{2}
+        \caption{电阻参数扫描结果}
+    \end{minipage}
+\end{figure}
+\subsection{差模增益$A_{DM}$设计与仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{6}
+\caption{差模输入设置图}
+%\label{fig:}
+\end{figure}            
+如图中所示，两端输入设置为在共模输入的基础上，一端为1V，另一端为0V，实现1V的差模输入，通过AC仿真获得结果如下：
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{4}
+        \caption{幅频特性曲线和相频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{5}
+        \caption{单位增益带宽频率点}
+    \end{minipage}
+\end{figure}
+通过AC仿真，观察到低频时的增益为约30.47dB，UGF约为120MHz，满足了实验要求。
+\subsection{共模增益$A_{CM}$设计与优化}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{7}
+        \caption{共模输入设置图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{8}
+        \caption{共模增益随频率变化图}
+    \end{minipage}
+\end{figure}
+通过图中输入设置来进行共模增益仿真，测得共模增益在低频时约为-17dB，尚未达到实验要求。理论上，增大尾电流源中NMOS的沟道长度可以降低漏极电流，进而增大输出阻抗，降低共模增益。通过将尾电流源中NMOS的沟道长度改为1.2um，沟道宽度改为2um，最终实现约-22dB的共模增益，满足实验要求。理论上，进一步增大沟道长度可以再降低共模增益，但是尺寸过大不利于集成，因此在满足实验要求的前提下，不继续增大沟道长度。另一种调整方案为将尾电流源中的基本电流镜改为共源共栅电流镜，其输出阻抗更大，能使共模增益有效降低。
+
+共模响应随着频率的先减小后增大，其原因是中高频时由于负载电容的存在使得共模增益下降，但当频率进一步提高时，尾电流源中的寄生电容影响增大，与负载电容的影响相抗衡，进而使得共模响应回升。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{8}
+\caption{改进后共模响应}
+%\label{fig:}
+\end{figure}
+\subsection{仿真设计放大器的共模抑制比}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{10}
+\caption{失配时共模对差模增益}
+%\label{fig:}
+\end{figure}
+测得失配时共模对差模增益$A_{CM-AM}$约为 -34.38dB，共模抑制比$$CMRR=\left| \frac{A_{DM}}{A_{CM-AM}} \right|=64.85dB$$
+\section{实验思考}
+在本次实验中，通过对差分放大电路的仿真与优化，我对电路性能的理论分析与实践调整有了更深的理解。
+
+首先，在直流工作点设计中，负载电阻 $R_D$ 的理论计算值与仿真扫描得到的精确值（$48.66k\Omega$）存在微小差异。这主要是因为实际电路中的寄生电阻等参数的影响，表明为了保证电路性能达标，仿真调试是不可或缺的；
+
+其次，在共模增益的优化中，初版设计（-17dB）未能满足小于-20dB的要求。根据共模增益公式 $A_{CM}=-\frac{R_D/2}{1/(2g_m)+R_{SS}}$，降低共模增益的关键在于提高尾电流源的输出阻抗 $R_{SS}$。通过增大尾电流源NMOS管的沟道长度L（从800nm到1.2um），可以有效提高其输出阻抗，从而成功将共模增益优化至-22dB，其代价是晶体管的面积变大，并且寄生电容也会相应增加，可能对电路的带宽产生负面影响。表明设计本身是一个在面积、功耗、增益、带宽等多个维度中进行取舍和平衡的过程。若要进一步提升性能，可以采用输出阻抗更高的结构，如共源共栅电流镜；
+
+共模响应随着频率的先减小后增大，其原因可能是中高频时由于负载电容的存在使得共模增益下降，但当频率进一步提高时，尾电流源中的寄生电容影响增大，与负载电容的影响相抗衡，进而使得共模响应回升。
+
+最后，关于共模抑制比的仿真，实验通过引入负载失配来测量 $A_{CM-DM}$，并计算CMRR。这直观地验证了差分电路的性能高度依赖于电路的对称性。任何不对称（如电阻、晶体管尺寸的失配）都会导致共模信号被转换成差模信号输出，从而降低电路的共模抑制能力。
+\section{实验小结}
+通过本次实验，我对差分放大电路的设计与仿真有了系统性的掌握，具体收获如下：
+\begin{itemize}
+    \item 通过搭建由差分对管、电阻负载和尾电流源组成的电路，我深入理解了差分放大器如何通过对称结构放大差模信号、抑制共模信号。
+    \item 根据设计指标（如尾电流、输入/输出共模电平）进行理论计算，并通过Cadence的DC仿真与参数扫描工具，精确地设置了尾电流源尺寸和负载电阻$R_D$的值，使电路工作在预期的直流偏置点。
+    \item 掌握了在AC仿真中分别设置差模和共模输入信号的方法，成功仿真了电路的幅频和相频特性，并从仿真结果中准确提取了低频差模增益和共模增益。
+    \item 针对初版设计中共模增益不达标的问题，通过分析尾电流源输出阻抗对共模抑制能力的影响，采取了增大尾电流源晶体管沟道长度的优化措施，成功将共模增益降低至-22dB，满足了设计要求。
+    \item 通过仿真观察，理解了实际电路中负载电阻的失配会破坏电路的对称性，导致共模信号可以转化为差模输出，从而降低共模抑制比（CMRR），并计算出失配下的CMRR为64.85dB。
+    \item 完整地实践了从搭建电路原理图、配置输入激励、运行仿真、到利用波形查看器分析结果的过程，提高了使用Cadence Virtuoso进行电路仿真的能力。
+\end{itemize}
+
+}
+\end{document}
+
+
+
+·

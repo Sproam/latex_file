@@ -1,0 +1,265 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\usepackage{indentfirst}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{实验六 \quad 放大电路的频率响应}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251119}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+
+\section{实验目的}
+\begin{itemize}
+    \item 理解并掌握放大电路的频率响应特性
+    \item 掌握传输函数与零极点的分析方法
+    \item 学习使用Cadence Virtuoso进行频率响应仿真
+    \item 分析差分放大电路的频率特性
+    \item 掌握将仿真数据导入Matlab进行对比分析的方法
+    \item 探索电路结构对频率响应的影响
+\end{itemize}
+
+\section{实验内容}
+
+\subsection{实验要求}
+\begin{itemize}
+    \item 仿真观察图示电路及相关尺寸下该电路的工作点是否正常，并计算此时电路的功耗
+    \item 仿真直流特性曲线（输入差模电压从-5V变化到+5V时，输入输出特性曲线），并进行分析说明
+    \item 求出该电路的等效跨导、输出阻抗、-3dB带宽、单位增益带宽，并根据前述参数写出近似传输函数（近似认为是单极点系统）
+    \item 仿真交流特性曲线，比较仿真值与计算值的差异，并进行分析讨论
+    \item 开环放大状态下，输入信号幅度10mV正弦波情况下，分别仿真100Hz、-3dB频率、UGF三个频率下的输入输出波形，并进行分析说明
+    \item 将电路连接成单位增益缓冲器的形式，输入信号幅度1V正弦波情况下，分别仿真100Hz、-3dB频率、UGF三个频率下的输入输出波形，并进行分析说明
+    \item 将电路连接成单位增益缓冲器的形式，输入信号幅度1V方波情况下，分析此时的输出电压压摆率特性，并进行仿真验证
+    \item 如果想将电路低频增益加大，有什么方法？请进行仿真验证并说明工作原理
+    \item 如果想将-3dB带宽加大，有什么方法？请进行仿真验证并说明工作原理
+\end{itemize}
+
+\subsection{电路图及功耗}
+搭建电路图如图中所示，直流偏置为2V，进行DC仿真，根据$|V_{DS}|>|V_{D,sat}|$的判据可知所有晶体管均工作在饱和区，该电路的工作点正常。静态直流工作点为：总电流$19.94\mu A$，总电压$5V$，功耗$P=19.94\mu A\times 5V = 9.97 \times 10^{-5}W$。
+
+观察直流特性曲线，当输入差模信号从-5V变化到+5V时，出现两种工作区，线性放大区：差模输入$V_{IN}$约在-1V到+1V之间，输出随输入快速变化，此区间内输入电压被有效放大，适合作为放大器使用；饱和区：$V_{IN}$超过±1V时，输出迅速到达下/上限，表现为放大器饱和，此区间内输入电压无法被有效放大，但可以用来作为比较器使用。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1}
+\caption{电路图}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{2}
+\caption{DC仿真结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{交流仿真}
+
+\begin{table}[H]
+  \centering
+  \caption{电路参数}
+  %\label{tab:}
+  \begin{tabular}{cccc}
+    \toprule[1.5pt]
+    \textbf{参数} & \textbf{公式} & \textbf{理论值} \\
+    \midrule[0.75pt]
+    等效跨导 & $G_m=g_{m1}$ & $42.092\mu \Omega^{-1}$   \\
+    输出阻抗 & $R_{out} = r_{O1} || r_{O2}$ & $14.29M\Omega$  \\
+    -3dB带宽 & $f_{-3dB}=1/(2\pi R_{out} C_o)$ &  $11.14kHz$ \\
+    单位增益带宽 & $f_{UGF}=G_m/C_o$ & $6.88MHz$  \\    
+    \bottomrule[1.5pt]
+  \end{tabular}
+\end{table}
+传递函数为$$G_m(s)=\frac{A_{v0}}{1+s/\omega_p}=\frac{G_mR_o}{1+sC_oR_o}$$
+与理论值相比，仿真测得-3dB带宽频率为$12.40kHz$，略大于理论值，表明实际负载电容小于理论值或实际输出电阻小于理论值；单位增益带宽频率为$6.12MHz$，略小于仿真值，表明实际等效跨导小于理论值或实际负载电容大于理论值。这些偏差可能是由于电路中的寄生电容、公式的化简等。
+
+\subsection{瞬态仿真}
+在开环状态，即无反馈回路的情况下，输入不同频率的正弦波，其输出如下图所示：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{4}
+\caption{100Hz正弦波激励}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{5}
+\caption{-3dB频率正弦波激励}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{6}
+\caption{UGF频率正弦波激励}
+%\label{fig:}
+\end{figure}
+
+分析说明：在100Hz时，由于该电路的低频增益较大，约为54.46dB，导致理论输出电压最大值超过了电源电压，出现了失真；在-3dB频率，输出信号的增益为51.46dB，输出电压变为低频时的0.707倍，略有失真，相移约为135°（180°-45°），这是由共源放大电路的反相输出特性和负载电容共同导致的；在UGF频率，输出信号的放大倍数为1。
+
+\subsection{单位增益缓冲器}
+将电路连接成单位增益缓冲器的形式，输入不同频率的正弦波，其输出如下图所示：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{7}
+\caption{100Hz正弦波激励}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{8}
+\caption{-3dB频率正弦波激励}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{9}
+\caption{UGF频率正弦波激励}
+%\label{fig:}
+\end{figure}
+
+分析说明：在低频和-3dB频率点，输出幅度和输入幅度基本相等，说明此时缓冲器能够稳定跟随输入信号，满足单位增益的理论要求，信号未发生明显失真。随着频率升高到UGF（单位增益带宽）附近，放大器的增益逐渐下降，输出信号幅度明显低于输入，相位偏移增加，无法实现理想的缓冲效果。这表明放大器的频率响应受限于自身增益带宽积，超过带宽后输出无法有效跟随输入。
+
+\subsection{压摆率测试}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{10}
+\caption{输入输出特性}
+%\label{fig:}
+\end{figure}
+
+根据$SR=\frac{dv_0}{dt}$，测得压摆率$SR=(2.481V-2.388V) / (488.05\mu s-488.04\mu s)=9.3V/\mu s$
+
+\subsection{电路改进}
+根据增益公式、跨导公式、等效电阻公式$|A_v|=g_{m1}(r_{O1} || r_{O2})\quad g_{m1}=\sqrt{2I_d \mu C \frac{W}{L}} $ $r_O=1/\lambda I_d$ 通过增加沟道宽度，可增加跨导，进而提升低频增益，将沟道宽度由3um改为6um，低频增益由54.46dB变为55.97dB。对于$I_d$，该参量增大会导致跨导增大，等效电阻减小，因此它对于增益的影响难以定性描述，但通过参数扫描发现，在5uA至15uA范围内，保持其他参数不变，随着$I_d$的增大，增益减小，增益由54.46dB变为53.66dB，因此在一定范围内减小$I_d$可以提高增益。
+
+根据-3dB带宽频率公式和等效电阻公式$f_{-3dB}=1/(2\pi R_{out} C_o)\quad r_O=1/\lambda I_d$，通过增大$I_d$，可以减小MOS管的电阻，进而增大带宽，通过将$I_d$从10uA改为15uA，-3dB带宽由12.04kHz增大为16.03kHz。
+
+从上述分析可知，根据增益带宽积的概念，增益和带宽难以同时提高，特别体现在$I_d$变化带来的影响上。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{12}
+\caption{$I_d$参数扫描图}
+%\label{fig:}
+\end{figure}
+\section{实验思考}
+
+本次实验通过对放大电路频率响应的深入分析，让我受益匪浅。
+
+首先，理论计算与仿真结果的对比揭示了寄生参数的影响。虽然理论公式能给出大致的设计方向，但实际电路中的寄生电容和非理想效应会导致带宽和增益与预期存在偏差。例如，仿真得到的-3dB带宽略大于理论值，这提示我们在高频设计时必须充分考虑这些二阶效应。
+
+其次，瞬态仿真展示了频率对信号的影响。在低频下，高增益可能导致输出饱和失真；而在高频（如UGF）下，增益下降和相位滞后则会导致信号无法有效跟随。这说明设计放大器时，不仅要关注直流工作点，更要根据应用场景的频率范围来优化电路。
+
+最后，电路改进部分的参数扫描体现了增益与带宽之间的矛盾。增加电流虽然能提升带宽，却往往以牺牲增益为代价。
+
+\section{实验小结}
+通过本次实验，我对放大电路的频率响应特性有了全面的掌握，具体收获如下：
+\begin{itemize}
+    \item \textbf{理解并掌握了放大电路的频率响应特性：} 通过AC仿真，我观测了幅频和相频特性曲线，直观理解了低频增益、-3dB带宽和单位增益带宽等关键指标的物理意义。
+    \item \textbf{掌握了传输函数与零极点的分析方法：} 我学会了根据电路参数计算等效跨导和输出阻抗，进而推导出近似的单极点传输函数，并与仿真结果进行了验证。
+    \item \textbf{学习了使用Cadence Virtuoso进行频率响应仿真：} 我熟练掌握了使用Cadence进行DC工作点分析、AC小信号分析以及瞬态仿真的完整流程。
+    \item \textbf{分析了差分放大电路的频率特性：} 通过对开环和闭环（单位增益缓冲器）状态下的波形分析，我深入理解了频率对差分放大电路信号传输特性的影响。
+    \item \textbf{掌握了将仿真数据导入Matlab进行对比分析的方法：} 虽然报告中主要展示了Cadence的波形，但在数据处理过程中，我了解了如何利用工具进行数据的进一步分析。
+    \item \textbf{探索了电路结构对频率响应的影响：} 通过改变晶体管尺寸和偏置电流，我验证了这些参数对增益和带宽的影响规律，深刻理解了增益带宽积这一重要概念。
+\end{itemize}
+
+}
+\end{document}
+
+
+
+·
