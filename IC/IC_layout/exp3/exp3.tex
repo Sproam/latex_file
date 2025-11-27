@@ -1,0 +1,406 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
+\newcommand{\ExperimentTitle}{\huge \textbf{实验三 \quad 差分放大电路仿真与版图设计}}
+\newcommand{\CourseName}{模拟集成电路版图设计实验}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+            课程名：\CourseName \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251125}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+\section{实验目的}
+\begin{itemize}
+    \item 了解版图设计中的差分对及电流镜的匹配方法
+    \item 了解差分对管的共质心匹配画法
+    \item 了解版图的整体布局布线方法
+    \item 进一步熟悉使用Calibre进行DRC、 LVS和LPE， 进一步熟练后仿
+\end{itemize}
+\section{实验内容}
+\subsection{实验要求}
+\begin{itemize}
+    \item 搭建电流镜放大器电路， 进行DC、 AC、 Trans.仿真
+    \item 完成放大器的版图整体布局， 并完成DRC、 LVS和LPE
+    \item 进行后仿（ 重复前仿的AC仿真和Trans.仿真） ， 和前仿结果做比较，
+并做相关讨论
+\end{itemize}
+
+\subsection{DC仿真}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1}
+\caption{带直流静态工作点的电路原理图}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{2_1}
+        \caption{symbol图}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{2_2}
+        \caption{DC仿真结果}
+    \end{minipage}
+\end{figure}
+对共模输入进行扫描，结果如上图所示，当共模输入在1V附近时，共模输出稳定为540mV左右，共模输出几乎不会变化，因此将输入共模偏置设置为1V。
+
+关键晶体管的直流工作点已在图1中显示，输出对管的gds分别为579.439nS和1.14224uS，其具体数值和相关参数计算如下
+\begin{table}[H]
+  \centering
+  \caption{电路参数表}
+  %\label{tab:}
+  \begin{tabular}{cccc}
+    \toprule[1.5pt]
+    \textbf{参数} & \textbf{公式} & \textbf{值} \\
+    \midrule[0.75pt]
+    输入对管的跨导 & $G_m=g_{m1}$ & 281.301uS   \\
+    输出对管的输出电阻 & $R_{out}=r_{ds1}||r_{ds2}$ & 580.83k$\Omega$\\
+    环路增益 & $A=G_m R_{out}$ & 163.39(44.26dB)  \\
+    -3dB频率 & $f=1/2\pi R_{out}C$  & 27.40kHz  \\
+    单位增益频率 & $f=g_m/2\pi C$  & 4.48MHz  \\
+    压摆率 & $rate=I_{TAIL}/C$ &  2 V/us  \\
+    \bottomrule[1.5pt]
+  \end{tabular}
+\end{table}
+
+\subsection{AC仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{4}
+\caption{AC仿真电路图}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{5}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{12}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+
+通过仿真，获得低频增益约为44.17dB，-3dB带宽约为27.78kHz，UGF约为4.47MHz。与理论值44.26dB，27.40kHz，4.48MHz很接近，验证了理论公式的正确性。
+
+
+
+\subsection{Tran仿真}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{10}
+\caption{单位增益缓冲器电路图}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{11}
+\caption{方波输入}
+%\label{fig:}
+\end{figure}
+压摆率和建立时间测试结果如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{28}
+\caption{前仿压摆率}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{29}
+\caption{前仿建立时间}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{7}
+\caption{正弦波激励}
+%\label{fig:}
+\end{figure}
+
+当输入信号为频率为-3dB频率正弦信号时，输出没有发生相移，这是因为连接成单位增益缓冲器后，根据带宽增益积的概念，其放大倍数变为1，增益降低导致其-3dB带宽大大增加，因此没有发生相移现象。
+
+\subsection{版图设计与DRC}
+版图设计如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{20}
+\caption{版图总览}
+%\label{fig:}
+\end{figure}
+
+\textbf{DRC错误1. metal1间距过小，通过调整金属线的位置解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{17}
+\caption{DRC错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{DRC错误2. metal2间距过小，通过调整金属线的位置解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{18}
+\caption{DRC错误2}
+%\label{fig:}
+\end{figure}
+
+\textbf{DRC错误3. 版图对象没有落在版图设定的网格点上，通过重新绘制金属线解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{16}
+\caption{DRC错误3}
+%\label{fig:}
+\end{figure}
+DRC最终结果如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{19}
+\caption{DRC最终结果}
+%\label{fig:}
+\end{figure}
+
+
+\subsection{LVS}
+
+\textbf{LVS错误1. MOS管间没有正确连接，导致尺寸被判断为与源文件不匹配，通过补充必要的通孔来解决}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{13}
+\caption{LVS错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{LVS错误2. 端口缺少连接，通过添加金属线来解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{14}
+\caption{LVS错误2（红框内为后续补充金属线）}
+%\label{fig:}
+\end{figure}
+
+LVS最终结果如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{15}
+\caption{LVS最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{PEX}
+寄生参数提取如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{21}
+\caption{寄生参数总览(横置)}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{22}
+        \caption{部分寄生参数}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{23}
+        \caption{部分寄生参数}
+    \end{minipage}
+\end{figure}
+
+\subsection{后仿真}
+\subsubsection{DC仿真}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{25}
+\caption{DC前后仿对比}
+%\label{fig:}
+\end{figure}
+相对于前仿，后仿的共模输出略有降低。版图布线后引入了更多的寄生电容、寄生电阻等，这些寄生参数可能导致输入差分对管、偏置电路等工作点发生偏移。实际工作范围变窄，一些极限状态可能更早发生，从而造成共模输出工作点偏移，导致输出降低。
+\subsubsection{AC仿真}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{26}
+        \caption{幅频特性曲线前后仿对比}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{27}
+        \caption{相频特性曲线前后仿对比}
+    \end{minipage}
+\end{figure}
+
+相对于前仿，后仿的低频增益略微降低，可能是由于寄生参数导致实际输出电阻变小或者跨导变小，进而降低低频增益；同时，由于寄生电容的存在，电路的带宽也略微降低。
+
+\subsubsection{Trans仿真}
+压摆率和建立时间测试结果如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{31}
+\caption{后仿压摆率}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{32}
+\caption{后仿建立时间}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{30}
+\caption{方波激励前后仿对比}
+%\label{fig:}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{前后仿真压摆率和建立时间对比}
+  %\label{tab:}
+  \begin{tabular}{cccc}
+    \toprule[1.5pt]
+    \textbf{参数} & \textbf{前仿} & \textbf{后仿} & \textbf{后仿相对于前仿} \\
+    \midrule[0.75pt]
+    压摆率 & 20.47 kV/s & 19.73 kV/s & 减小 \\
+    建立时间 & 93.45ns & 93.52ns & 增大 \\
+    \bottomrule[1.5pt]
+  \end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{33}
+\caption{正弦波激励前后仿对比}
+%\label{fig:}
+\end{figure}
+
+从上表及仿真波形可以看出，后仿真的压摆率略有下降，建立时间略有增加。这是版图提取的寄生电容和寄生电阻导致的。寄生电容增加了节点的总电容，导致充放电变慢；寄生电阻增加了信号传输的延迟。但整体偏差较小，说明版图设计较为合理，寄生参数影响在可控范围内。
+
+\section{实验思考}
+\begin{enumerate}
+    \item \textbf{版图匹配机制}：
+    \begin{itemize}
+        \item \textbf{共质心布局}：在差分对和电流镜的设计中，采用了共质心布局（如ABBA或二维交叉结构）。这种布局方式能够有效抵消芯片表面的一阶工艺梯度（如氧化层厚度、掺杂浓度的线性变化），确保匹配器件的几何中心重合，从而提高匹配精度。
+        \item \textbf{方向一致性}：所有匹配器件均沿同一方向放置。这避免了离子注入过程中因注入角度不同而产生的阴影效应，防止因源/漏区非对称扩散导致的阈值电压偏差。
+    \end{itemize}
+    
+    \item \textbf{Dummy管的作用}：
+    \begin{itemize}
+        \item \textbf{抑制光刻与刻蚀的邻近效应}：在匹配器件阵列的两端添加了Dummy管。由于光刻和刻蚀工艺受图形密集度影响，阵列边缘的器件与中心器件的加工环境不同，导致有效沟道长度（$L_{eff}$）和宽度（$W_{eff}$）不一致。Dummy管为核心器件提供了“一致的邻域环境”，保证了尺寸的精确复制。
+  
+    \end{itemize}
+
+    \item \textbf{寄生参数}：
+    互连线的寄生电阻在高频下不可忽略。在高频时，寄生参数的存在可能会引入新的零极点，对电路在高频下的性能造成较大影响。
+
+    \item \textbf{设计规则}：
+    DRC和LVS是保证流片良率的基石。在布局布线初期就应充分考虑设计规则（如金属密度、天线效应等），基础规则例如水平方向和垂直方向的连接线采用不同金属层等，避免后期出现难以修复的全局性错误。
+\end{enumerate}
+
+\section{实验小结}
+\begin{enumerate}
+    \item \textbf{掌握了匹配方法}：深入理解并掌握了差分对及电流镜的版图匹配技巧，能够根据电路要求选择合适的匹配策略。
+    \item \textbf{实现了共质心布局}：熟练绘制了差分对管的共质心版图，有效抑制了梯度假象，提高了电路的对称性。
+    \item \textbf{优化了布局布线}：掌握了模拟版图的整体规划方法，合理安排了电源线、地线及信号线的走向，减少了不必要的交叉和干扰。
+    \item \textbf{熟练了工具流程}：能够独立完成从电路设计到版图验证（DRC/LVS/PEX）及后仿真的全流程，验证了设计结果的正确性。
+\end{enumerate}
+
+
+
+}
+\end{document}
+
+

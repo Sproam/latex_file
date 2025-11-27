@@ -83,7 +83,7 @@
     \clearpage
 }
 
-\graphicspath{{C:/latex_s/latex_image/20251104}}
+\graphicspath{{C:/latex_s/latex_image/20251118}}
 
 \begin{document}
 \makecover
@@ -105,7 +105,7 @@
 \begin{itemize}
     \item 完成指定参数单级共源放大电路版图设计并完成DRC
     \item 完成LVS， 并记录修改版图以通过LVS的过程
-    \item 完成LVS， 并记录修改版图以通过LVS的过程
+    \item 完成LPE， 进行后仿（频率响应仿真） 和前仿的比较并做相关讨论
 \end{itemize}
 \subsection{单极共源放大电路的仿真}
 \subsubsection{DC仿真}
@@ -143,21 +143,155 @@
     \end{minipage}
 \end{figure}
 \subsubsection{Tran仿真}
-输出100mV，10kHz正弦波激励，其输出结果如下，相移约135度
+输入100mV，-3dB带宽频率正弦波激励，其输出结果如下，相移约135度，放大倍数约为低频时的0.707倍，符合理论预期。
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{6}
 \caption{Tran仿真结果}
 %\label{fig:}
 \end{figure}
-}
+
 \subsection{版图设计与DRC}
+
+绘制版图如下：
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{7}
-\caption{dummy}
+\includegraphics[width=0.75\textwidth]{17}
+\caption{版图总览}
 %\label{fig:}
 \end{figure}
+
+\textbf{错误1 Min width of thick MetalTop = 1.8（厚顶层金属间宽度太小），通过移动金属层位置解决。}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{16}
+\caption{DRC错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{错误2 Min Space between metal1 = 0.23（金属线间距太小），移动金属线后解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{10}
+\caption{DRC错误2}
+%\label{fig:}
+\end{figure}
+
+\textbf{错误3 金属线属性设置错误，将METTOP层设置成了METAL1层，更正后再添加通孔解决。}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{24}
+\caption{DRC错误3}
+%\label{fig:}
+\end{figure}
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{11}
+\caption{DRC最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{LVS}
+
+\textbf{错误1 没有在OUT处打通孔}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{13}
+\caption{LVS错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{错误2 标签属性设置错误，导致端口不匹配，应该为metal2 label类型}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{14}
+\caption{LVS错误2}
+%\label{fig:}
+\end{figure}
+
+\textbf{错误3 金属线未能正确连接}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{15}
+\caption{LVS错误3}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{12}
+\caption{LVS最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{PEX及后仿}
+\begin{figure}[H]
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{18}
+        \caption{寄生电阻}
+    \end{minipage}
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{19}
+        \caption{电容晶体管寄生参数}
+    \end{minipage}
+        \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{20}
+        \caption{PEX总览}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{21}
+        \caption{后仿-前仿 幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{22}
+        \caption{后仿-前仿 相频特性曲线}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{23}
+\caption{后仿-前仿 Trans仿真结果}
+%\label{fig:}
+\end{figure}
+
+\textbf{前后仿真差别原因分析：}
+从仿真结果可以看出，后仿真的增益略低于前仿真，带宽有所减小且后仿真相比于前仿真存在一定的延时。这主要是由于版图中引入了寄生参数：
+\begin{itemize}
+    \item \textbf{寄生电阻：} 金属连线、多晶硅栅以及接触孔都存在一定的电阻，这些寄生电阻会增加信号路径的损耗，导致增益下降。
+    \item \textbf{寄生电容：} 金属线之间、金属线与衬底之间、以及MOS管源漏区的扩散电容等寄生电容，会增加节点的总电容，从而降低电路的极点频率，导致带宽变窄。
+    \item \textbf{版图布局：} 实际的版图布局可能引入额外的耦合效应，进一步影响电路的高频特性。
+\end{itemize}
+
+\section{实验思考}
+在本次实验的版图设计与验证过程中，DRC和LVS环节暴露出了许多细节问题。
+
+首先， 我对于电路结构的认识不够深入，没有把版图和电路充分联系起来，导致在绘制版图的时候遗漏了OUT处的通孔设置；其次，对于不同金属层没有清晰的认识，导致使用混乱；此外，我对很多操作比如设置通孔等还不太熟悉，但通过这次实验我掌握了很多有用的技巧。
+
+通过解决这些错误，我深刻体会到版图设计中各类细节的重要性，在设计时要时刻注意，尽早发现并解决问题，避免在最后阶段面对大量错误而无从下手。
+
+\section{实验小结}
+通过本次实验，我完成了单级共源放大电路的版图设计与验证，具体收获如下：
+\begin{itemize}
+    \item \textbf{深入理解了电阻与电容的版图实现：} 通过实际绘制，掌握了方块电阻的概念，了解了如何通过调整长宽比来实现特定阻值，并学习了电阻和电容（如MIM电容）的版图结构及匹配规则，如使用Dummy器件来减小刻蚀效应带来的失配。
+    \item \textbf{掌握了常用无源器件的版图画法：} 熟悉了多晶硅电阻、MIM电容等常用器件的版图层次结构，理解了不同掩膜层在器件形成中的作用。
+    \item \textbf{熟练运用Calibre进行物理验证：} 通过反复修改DRC和LVS错误，熟练掌握了Calibre工具的使用方法，能够快速定位并修复版图中的物理规则违例和连接性错误。
+    \item \textbf{掌握了寄生参数提取与后仿真流程：} 学会了使用PEX工具提取版图的寄生参数（R、C、CC），并进行了后仿真。通过对比前、后仿真结果，我直观地看到了寄生效应对电路性能（如增益、带宽）的影响，加深了对“设计-仿真-版图-验证”完整IC设计流程的理解。
+\end{itemize}
+
+}
 \end{document}
 
 

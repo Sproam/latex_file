@@ -151,19 +151,42 @@
     \toprule[1.5pt]
     \textbf{参数} & \textbf{公式} & \textbf{理论值} \\
     \midrule[0.75pt]
-    等效跨导 & $G_m=g_{m1}$ & $42.092\mu \Omega^{-1}$   \\
+    等效跨导 & $G_m=g_{m1}$ & $42.092\mu S$   \\
     输出阻抗 & $R_{out} = r_{O1} || r_{O2}$ & $14.29M\Omega$  \\
     -3dB带宽 & $f_{-3dB}=1/(2\pi R_{out} C_o)$ &  $11.14kHz$ \\
     单位增益带宽 & $f_{UGF}=G_m/C_o$ & $6.88MHz$  \\    
     \bottomrule[1.5pt]
   \end{tabular}
 \end{table}
-传递函数为$$G_m(s)=\frac{A_{v0}}{1+s/\omega_p}=\frac{G_mR_o}{1+sC_oR_o}$$
-与理论值相比，仿真测得-3dB带宽频率为$12.40kHz$，略大于理论值，表明实际负载电容小于理论值或实际输出电阻小于理论值；单位增益带宽频率为$6.12MHz$，略小于仿真值，表明实际等效跨导小于理论值或实际负载电容大于理论值。这些偏差可能是由于电路中的寄生电容、公式的化简等。
-
+$$G_m(s)=\frac{A_{v0}}{1+s/\omega_p}=\frac{G_mR_o}{1+sC_oR_o}$$
+传递函数如上式，与理论值相比，仿真测得-3dB带宽频率为$12.40kHz$，略大于理论值，表明实际负载电容小于理论值或实际输出电阻小于理论值；单位增益带宽频率为$6.12MHz$，略小于理论值，表明实际等效跨导小于理论值或实际负载电容大于理论值。这些偏差可能是由于电路中的寄生电容、公式的化简等。
+仿真电路图、相频特曲线和幅频特性曲线如下图所示：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{cir1}
+\caption{AC仿真电路图}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{3}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{3_2}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
 \subsection{瞬态仿真}
-在开环状态，即无反馈回路的情况下，输入不同频率的正弦波，其输出如下图所示：
-
+在开环状态，即无反馈回路的情况下，输入不同频率的正弦波，其电路图和输出如下图所示：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{cir2}
+\caption{单位增益缓冲器电路图}
+%\label{fig:}
+\end{figure}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.6\textwidth]{4}
@@ -185,7 +208,7 @@
 %\label{fig:}
 \end{figure}
 
-分析说明：在100Hz时，由于该电路的低频增益较大，约为54.46dB，导致理论输出电压最大值超过了电源电压，出现了失真；在-3dB频率，输出信号的增益为51.46dB，输出电压变为低频时的0.707倍，略有失真，相移约为135°（180°-45°），这是由共源放大电路的反相输出特性和负载电容共同导致的；在UGF频率，输出信号的放大倍数为1。
+分析说明：在100Hz时，由于该电路的低频增益较大，约为54.46dB，导致理论输出电压最大值超过了电源电压，出现了失真，此时的相移为0°；在-3dB频率，输出信号的增益为51.46dB，输出电压变为低频时的0.707倍，略有失真，相移较低频时减小45°；在UGF频率，输出信号的放大倍数为1，相移更加显著。
 
 \subsection{单位增益缓冲器}
 将电路连接成单位增益缓冲器的形式，输入不同频率的正弦波，其输出如下图所示：
@@ -236,11 +259,65 @@
 \caption{$I_d$参数扫描图}
 %\label{fig:}
 \end{figure}
+
+\subsection{电路频率特性分析}
+
+\subsubsection{传输函数分析}
+
+该电路的传输函数如下，存在一个零点、一个主极点和一个镜像极点。在节点E处，对应的等效阻抗$R=1/g_m=1/21.7951u=45.88k \Omega$，寄生电容为$0.226pF$。相关信息如下图所示。
+$$ \frac{V_{out}}{V_{in}}(s)=\frac{A_0}{1+s/\omega_{p1}}\left(\frac{1}{1+s/\omega_{p2}}+1\right)=\frac{A_0(2+s/\omega_{p2})}{(1+s/\omega_{p1})(1+s/\omega_{p2})}$$
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{res}
+        \caption{跨导（等效阻抗的倒数）}
+    \end{minipage}  
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{cap}
+        \caption{节点处寄生电容}
+    \end{minipage}
+\end{figure}
+通过DC仿真获得$g_{mP}=21.1951u$，$r_{OP}=26.92M \Omega$，$r_{OP}=30.47M \Omega$，$C_L=10pF$，$C_E=1.226pF$，$A_0=54.46dB$，计算得到以下参数。 
+\begin{table}[H]
+  \centering
+  \caption{零极点频率}
+  %\label{tab:}
+  \begin{tabular}{cccc}
+    \toprule[1.5pt]
+    \textbf{参数} & \textbf{公式} & \textbf{理论值} \\
+    \midrule[0.75pt]
+    主极点 & $\omega_{p1}\approx \frac{1}{(r_{ON}||r_{OP})C_L}$ & $7k \ rad/s$   \\
+    镜像极点 & $\omega_{p2}\approx g_{mP}/C_E$ & $17.29M\ rad/s$  \\
+    零点 & $\omega_z=2g_{mP}/C_E$ &  $34.58M  \ rad/s$ \\ 
+    \bottomrule[1.5pt]
+  \end{tabular}
+\end{table}
+\subsubsection{AC仿真}
+将输出电容改为10pF，$V_F$处添加一个到地电容后，重新进行AC仿真，结果对比如图所示。可以发现更改后电路的频率响应图相比于之前的向左平移了一段距离。对于幅频特性曲线，表明-3dB带宽和单位增益增宽减小，这是输出电容增大导致的，根据公式$f_{-3dB}=1/(2\pi R_{out} C_o)$和$f_{UGF}=G_m/C_o$可知输出电容增大时，电路的电路将带宽将降低；对于相频特性曲线，根据零点和极点的公式，$V_F$处添加一个到地电容将导致电容$C_E$增大，导致镜像极点和零点左移，而增大输出电容也会导致主极点左移。结果符合理论预期。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{13}
+\caption{电容改变前后频率响应对比}
+%\label{fig:}
+\end{figure}
+\subsubsection{理论与仿真对比}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{mat_fig}
+\caption{理论-仿真对比}
+%\label{fig:}
+\end{figure}
+
+利用matlab画出理论幅频、相频特性曲线和仿真结果的对比图如上图所示。仿真结果与理论预期基本吻合。一开始由于直接采用1pF作为节点E处的电容$C_E$，忽略了其他寄生电容的影响，导致$C_E$偏小，即镜像极点和零点偏大，将其修正为1.224pF后，理论曲线与仿真结果更加吻合。
+
 \section{实验思考}
 
 本次实验通过对放大电路频率响应的深入分析，让我受益匪浅。
 
-首先，理论计算与仿真结果的对比揭示了寄生参数的影响。虽然理论公式能给出大致的设计方向，但实际电路中的寄生电容和非理想效应会导致带宽和增益与预期存在偏差。例如，仿真得到的-3dB带宽略大于理论值，这提示我们在高频设计时必须充分考虑这些二阶效应。
+首先，理论计算与仿真结果的对比揭示了寄生参数的影响。虽然理论公式能给出大致的设计方向，但实际电路中的寄生电容和非理想效应会导致带宽和增益与预期存在偏差。例如，仿真得到的-3dB带宽略大于理论值，表明高频设计时必须充分考虑这些二阶效应。
 
 其次，瞬态仿真展示了频率对信号的影响。在低频下，高增益可能导致输出饱和失真；而在高频（如UGF）下，增益下降和相位滞后则会导致信号无法有效跟随。这说明设计放大器时，不仅要关注直流工作点，更要根据应用场景的频率范围来优化电路。
 
@@ -253,7 +330,7 @@
     \item \textbf{掌握了传输函数与零极点的分析方法：} 我学会了根据电路参数计算等效跨导和输出阻抗，进而推导出近似的单极点传输函数，并与仿真结果进行了验证。
     \item \textbf{学习了使用Cadence Virtuoso进行频率响应仿真：} 我熟练掌握了使用Cadence进行DC工作点分析、AC小信号分析以及瞬态仿真的完整流程。
     \item \textbf{分析了差分放大电路的频率特性：} 通过对开环和闭环（单位增益缓冲器）状态下的波形分析，我深入理解了频率对差分放大电路信号传输特性的影响。
-    \item \textbf{掌握了将仿真数据导入Matlab进行对比分析的方法：} 虽然报告中主要展示了Cadence的波形，但在数据处理过程中，我了解了如何利用工具进行数据的进一步分析。
+    \item \textbf{掌握了将仿真数据导入Matlab进行对比分析的方法：} 在数据处理过程中，我了解了如何利用matlab进行数据的进一步分析，通过理论和仿真结果对比来实现理论和仿真的相互验证。
     \item \textbf{探索了电路结构对频率响应的影响：} 通过改变晶体管尺寸和偏置电流，我验证了这些参数对增益和带宽的影响规律，深刻理解了增益带宽积这一重要概念。
 \end{itemize}
 

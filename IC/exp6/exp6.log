@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  19 NOV 2025 22:34
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  26 NOV 2025 21:40
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -608,30 +608,42 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 [3]
-File: C:/latex_s/latex_image/20251119/4.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251119/4.png>
-File: C:/latex_s/latex_image/20251119/5.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251119/5.png>
+File: C:/latex_s/latex_image/20251119/cir1.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/cir1.png>
+File: C:/latex_s/latex_image/20251119/3.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/3.png>
+File: C:/latex_s/latex_image/20251119/3_2.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/3_2.png>
 
 
 [4]
+File: C:/latex_s/latex_image/20251119/cir2.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/cir2.png>
+File: C:/latex_s/latex_image/20251119/4.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/4.png>
+
+
+[5]
+File: C:/latex_s/latex_image/20251119/5.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/5.png>
 File: C:/latex_s/latex_image/20251119/6.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251119/6.png>
 File: C:/latex_s/latex_image/20251119/7.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251119/7.png>
 
 
-[5]
+[6]
 File: C:/latex_s/latex_image/20251119/8.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251119/8.png>
 File: C:/latex_s/latex_image/20251119/9.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251119/9.png>
+
+
+[7]
 File: C:/latex_s/latex_image/20251119/10.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251119/10.png>
 
-
-[6]
-Overfull \hbox (5.91031pt too wide) in paragraph at lines 227--228
+Overfull \hbox (5.91031pt too wide) in paragraph at lines 250--251
 []\TU/SimSun(0)/m/n/12 根 据 增 益 公 式、|  跨 导 公 式、|  等 效 电 阻 公 式 $\OMS/lmsy/m/n/12 j\OML/lmm/m/it/12 A[]\OMS/lmsy/m/n/12 j \OT1/lmr/m/n/12 = \OML/lmm/m/it/12 g[]\OT1/lmr/m/n/12 (\OML/lmm/m/it/12 r[]\OMS/lmsy/m/n/12 jj\OML/lmm/m/it/12 r[]\OT1/lmr/m/n/12 ) \OML/lmm/m/it/12 g[] \OT1/lmr/m/n/12 = []$
  []
 
@@ -639,23 +651,37 @@ File: C:/latex_s/latex_image/20251119/12.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251119/12.png>
 
 
-[7]
-
 [8]
+File: C:/latex_s/latex_image/20251119/res.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/res.png>
+File: C:/latex_s/latex_image/20251119/cap.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/cap.png>
+File: C:/latex_s/latex_image/20251119/13.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/13.png>
 
-[9] (./exp6.aux)
+
+[9]
+File: C:/latex_s/latex_image/20251119/mat_fig.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251119/mat_fig.png>
+
+
+[10]
+
+[11]
+
+[12] (./exp6.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16647 strings out of 473832
- 429943 string characters out of 5733158
- 793385 words of memory out of 5000000
- 39496 multiletter control sequences out of 15000+600000
+ 16828 strings out of 473832
+ 435721 string characters out of 5733158
+ 793387 words of memory out of 5000000
+ 39676 multiletter control sequences out of 15000+600000
  593381 words of font info for 100 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,10n,111p,408b,472s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,12n,111p,408b,601s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on exp6.pdf (9 pages).
+Output written on exp6.pdf (12 pages).
