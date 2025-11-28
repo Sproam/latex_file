@@ -1,0 +1,244 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\usepackage{indentfirst}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{模拟集成电路设计}
+\newcommand{\ExperimentTitle}{实验七 \quad 噪声特性分析与仿真}
+\newcommand{\CourseName}{模拟集成电路设计}
+\newcommand{\CourseCode}{EIT319}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+        \begin{tabular}{l}
+            课程名：\CourseName \\
+            课程代码：\CourseCode \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+        \end{tabular}
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251128}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+
+\section{实验目的}
+
+\begin{itemize}
+    \item 理解并掌握RC低通滤波器（LPF）电路的频率响应特性与噪声特性
+    \item 学会对RC LPF电路进行AC仿真，确定其-3dB带宽
+    \item 掌握RC LPF电路的噪声谱密度与总噪声功率的仿真方法
+    \item 学习共源放大器电路的直流工作点设置与频率响应仿真
+    \item 掌握共源放大器输出噪声与输入参考噪声电压的仿真与分析
+    \item 熟悉使用Cadence Virtuoso中的Noise Summary工具进行噪声贡献分析
+    \item 通过仿真对比不同器件（如MOS管、电阻）对电路噪声的贡献程度
+\end{itemize}
+
+\section{实验内容}
+
+\subsection{实验要求}
+
+\begin{itemize}
+    \item 根据图中参考器件参数，搭建{RC LPF}电路
+    \begin{itemize}
+        \item 对{RC LPF}电路进行{AC}仿真
+        \item 仿真{RC LPF}电路的噪声谱密度和总噪声功率
+    \end{itemize}
+    \item 根据图中参考器件参数，搭建共源放大器电路
+    \begin{itemize}
+        \item {DC}仿真选取合适的{DC}工作点
+        \item {AC}仿真得到电路带宽
+        \item 仿真共源放大器的输出噪声以及输入参考噪声电压
+    \end{itemize}
+\end{itemize}
+
+\subsection{RC LPF仿真}
+搭建电路图如下：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1}
+\caption{仿真电路图}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{AC仿真}
+
+AC仿真结果如下图所示，-3dB点对应的频率为159.595kHz，用于后续的积分噪声设置，原因是可以认为绝大部分噪声集中在-3dB带宽内。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{2}
+\caption{幅频特性曲线}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{noise仿真}
+
+仿真获得噪声谱如下，RC低通滤波器的噪声谱密度在低频段较高且平坦，截止频率附近急剧下降，高频段则变得很低。这是由于RC低通滤波器只允许低频信号（包括噪声）通过，高频信号及噪声均被强烈衰减。这种特性有助于在实际应用中抑制高频噪声，只保留低频有用信号，但同时也需要注意低频段本身的噪声贡献。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3}
+\caption{噪声谱}
+%\label{fig:}
+\end{figure}
+
+分析下图所示的Noise Summary，仅包含电阻热噪声，输出噪声总功率约为$2.079\times 10^{-10}W$。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{4}
+\caption{Noise Summary}
+%\label{fig:}
+\end{figure}
+
+\subsection{共源放大电路仿真}
+
+\subsubsection{DC仿真}
+
+通过对输入直流偏置信号进行扫描，结果如下图所示，得出在输入在545.5mV时，输出为$V_{DD}/2$，可实现最大输出信号摆幅。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{5}
+\caption{DC仿真结果}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{AC仿真}
+
+对共源放大电路进行AC仿真，结果如下图所示，利用Cadence自带计算器得出带宽为350.2MHz。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{6}
+\caption{AC仿真结果}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{7}
+\caption{计算得到带宽}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{Noise仿真}
+
+Noise仿真结果如下图所示，噪声功率随着频率升高而迅速降低，之后在高频基本保持平坦。其原因分析如下：在低频段（低于100Hz）时，闪烁噪声占主导，与频率呈反比关系，随着频率升高而迅速降低；在高频段（高于100Hz）时，闪烁噪声可以忽略，电路内的热噪声成为主导，由于热噪声与频率无关，因此噪声谱趋于平坦。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{8}
+\caption{噪声谱密度}
+%\label{fig:}
+\end{figure}
+
+分析下图所示的Noise Summary，包含闪烁噪声、热噪声、电阻热噪声三个部分，其中热噪声占比最高，白噪声次之，电阻热噪声占比最低。输出噪声电压为约为0.00238V，输入参考噪声电压约为0.00023V。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{9}
+\caption{Noise Summary}
+%\label{fig:}
+\end{figure}
+
+
+
+\section{实验思考}
+
+本次实验深入探究了电路噪声的来源与特性。通过对RC低通滤波器和共源放大器的仿真，我深刻理解了热噪声和闪烁噪声在不同频段的表现差异。特别是通过Noise Summary工具，能够直观地看到各器件对总噪声的贡献比例，这对于低噪声电路设计至关重要。此外，在共源放大器设计中，合理的直流工作点选取不仅影响增益和摆幅，也对噪声性能有一定影响。通过理论分析与仿真验证相结合，我对模拟集成电路中的噪声分析方法有了更系统的掌握。
+
+\section{实验小结}
+
+\begin{itemize}
+    \item 深入理解了RC低通滤波器的频率响应与噪声特性，验证了其滤除高频噪声的功能。
+    \item 熟练掌握了RC LPF电路的AC仿真方法，并成功测得其-3dB带宽。
+    \item 掌握了噪声谱密度曲线的绘制及总噪声功率的计算方法，理解了噪声带宽的概念。
+    \item 学会了通过DC扫描确定共源放大器的最佳直流工作点，并完成了频率响应仿真。
+    \item 掌握了共源放大器输出噪声与输入参考噪声电压的仿真流程，理解了二者的折算关系。
+    \item 熟练使用Cadence Virtuoso的Noise Summary工具，能够快速定位电路中的主要噪声源。
+    \item 通过对比分析，明确了MOS管闪烁噪声与热噪声在不同频段的主导地位及其对电路性能的影响。
+\end{itemize}
+}
+\end{document}
+
+
+
+·
