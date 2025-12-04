@@ -168,6 +168,24 @@ AC仿真结果如下图所示，-3dB点对应的频率为159.595kHz，用于后�
 %\label{fig:}
 \end{figure}
 
+改变RC电路中电阻的值，其-3dB点频率降低至15.934kHz，低频时的噪声谱密度有所增加，但是输出噪声功率几乎保持不变，其表达式为 $P_{n, out}=\frac{kT}{C}$，与电阻值无关，将电阻值由100K欧姆增大为1M欧姆后的Noise Summary显示输出噪声总功率约为$2.076\times 10^{-10}W$，几乎不变，符合理论预期。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{11}
+\caption{改变电阻值后的幅频特性曲线}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{12}
+\caption{改变电阻值后的Noise Summary}
+%\label{fig:}
+\end{figure}
+
+
+
 \subsection{共源放大电路仿真}
 
 \subsubsection{DC仿真}
@@ -201,12 +219,19 @@ AC仿真结果如下图所示，-3dB点对应的频率为159.595kHz，用于后�
 
 \subsubsection{Noise仿真}
 
-Noise仿真结果如下图所示，噪声功率随着频率升高而迅速降低，之后在高频基本保持平坦。其原因分析如下：在低频段（低于100Hz）时，闪烁噪声占主导，与频率呈反比关系，随着频率升高而迅速降低；在高频段（高于100Hz）时，闪烁噪声可以忽略，电路内的热噪声成为主导，由于热噪声与频率无关，因此噪声谱趋于平坦。
+Noise仿真结果如下图所示，噪声功率随着频率升高而迅速降低，之后在高频基本保持平坦。其原因分析如下：在低频段（低于100Hz）时，闪烁噪声占主导，与频率呈反比关系，随着频率升高而迅速降低；在高频段（高于100Hz）时，闪烁噪声可以忽略，电路内的热噪声成为主导，由于热噪声与频率无关，因此噪声谱趋于平坦。将总坐标改为对数坐标后，观察到拐点频率约为10MHz左右。
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{8}
 \caption{噪声谱密度}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{10}
+\caption{对数坐标下的噪声谱密度}
 %\label{fig:}
 \end{figure}
 

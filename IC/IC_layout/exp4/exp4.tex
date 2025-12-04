@@ -1,0 +1,297 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
+\newcommand{\ExperimentTitle}{\huge \textbf{实验四 PAD和ESD保护电路版图绘制}}
+\newcommand{\CourseName}{模拟集成电路版图设计实验}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+            课程名：\CourseName \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251202}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+\section{实验目的}
+
+\begin{itemize}
+    \item 了解基本的ESD保护电路（基于二极管） 及其工作原理
+    \item 了解基本的ESD保护电路版图画法
+    \item 了解芯片焊盘（PAD） 的基本概念及版图画法
+    \item 进一步熟悉使用Calibre进行DRC、 LVS和LPE， 进一步熟练后仿
+\end{itemize}
+
+\section{实验内容}
+
+\subsection{实验要求}
+\begin{itemize}
+    \item 在Lab 3电流镜OTA放大器电路版图基础上，加入ESD保护电路和PAD
+    \item 完成DRC、LVS和LPE
+    \item 进行后仿（频率响应仿真），并和前仿及Lab 4的后仿结果做比较,并做相关讨论
+\end{itemize}
+
+\subsection{ESD电路搭建}
+搭建ESD电路，并生成其对应symbol图如下图所示
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1}
+\caption{ESD电路图}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{2}
+\caption{Symbol图}
+%\label{fig:}
+\end{figure}
+
+\subsection{版图绘制与DRC}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{13}
+\caption{最终版图}
+%\label{fig:}
+\end{figure}
+
+
+
+\textbf{DRC 错误1. 所有位于 active polygons（COMP）之间的区域，只要间距大于等于20，这些区域都必须填充 Dummy COMP。（以下区域除外）通过减小COMP层之间的距离解决。}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{11}
+\caption{DRC错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{DRC 错误2. 金属层间距低于最小值，通过调整金属层的位置解决。}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{5}
+\caption{DRC错误2}
+%\label{fig:}
+\end{figure}
+
+\textbf{DRC 错误3. offgrid错误，版图对象没有落在版图设定的网格点上，通过微调各对象的坐标解决。}
+
+
+DRC最终结果如下图所示
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{12}
+\caption{DRC最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{LVS}
+
+\textbf{LVS 错误1. 过孔覆盖了GuardRing，导致错误连接，通过调整过孔位置解决。}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{6}
+\caption{LVS错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{LVS 错误2. 标签命名错误，将E\_GND写成了GND，导致错误，通过更正标签名称解决。}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{7}
+\caption{LVS错误2}
+%\label{fig:}
+\end{figure}
+
+LVS最终结果如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{8}
+\caption{LVS最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{PEX}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{14}
+\caption{PEX总览（横置）}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{15}
+        \caption{部分寄生参数}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{16}
+        \caption{部分寄生参数}
+    \end{minipage}
+\end{figure}
+
+
+
+
+\subsection{版图设计DRC}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{22}
+\caption{最终版图设计}
+%\label{fig:}
+\end{figure}
+
+
+
+\textbf{DRC 错误1. offgrid错误，通过微调金属线坐标解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{20}
+\caption{DRC错误1}
+%\label{fig:}
+\end{figure}
+
+\textbf{DRC 错误2. 金属线间隔小于允许的最小值，通过微调金属线位置解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{19}
+\caption{DRC错误2}
+%\label{fig:}
+\end{figure}
+
+DRC最终结果如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{21}
+\caption{DRC最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{LVS}
+
+\textbf{LVS 错误1. 金属线属性设置错误，使用了PAD中不包含的METTAL1，更改金属线属性后解决}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{17}
+\caption{LVS错误1}
+%\label{fig:}
+\end{figure}
+
+LVS最终结果如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{18}
+\caption{LVS最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{PEX}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{23}
+\caption{PEX总览（横置）}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{24}
+        \caption{部分寄生参数}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{25}
+        \caption{部分寄生参数}
+    \end{minipage}
+\end{figure}
+
+\section{实验思考}
+\section{实验小结}
+}
+\end{document}
+
+
