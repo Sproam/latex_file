@@ -25,7 +25,7 @@
 \newcommand{\Score}{} % 分数留空
 \newcommand{\MainTitleA}{课程实验报告}
 \newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
-\newcommand{\ExperimentTitle}{\huge \textbf{实验四 PAD和ESD保护电路版图绘制}}
+\newcommand{\ExperimentTitle}{\huge \textbf{实验四 \quad PAD和ESD保护电路版图绘制}}
 \newcommand{\CourseName}{模拟集成电路版图设计实验}
 \newcommand{\AcademicYear}{2025--2026}
 \newcommand{\Semester}{1}
@@ -107,11 +107,11 @@
 \begin{itemize}
     \item 在Lab 3电流镜OTA放大器电路版图基础上，加入ESD保护电路和PAD
     \item 完成DRC、LVS和LPE
-    \item 进行后仿（频率响应仿真），并和前仿及Lab 4的后仿结果做比较,并做相关讨论
+    \item 进行后仿（频率响应仿真），并和前仿及Lab 4的后仿结果做比较，并做相关讨论
 \end{itemize}
 
 \subsection{ESD电路搭建}
-搭建ESD电路，并生成其对应symbol图如下图所示
+搭建ESD电路，并生成其对应symbol图如下图所示：
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{1}
@@ -126,7 +126,9 @@
 %\label{fig:}
 \end{figure}
 
-\subsection{版图绘制与DRC}
+\subsection{版图绘制}
+
+绘制版图如下：
 
 \begin{figure}[H]
 \centering
@@ -135,7 +137,7 @@
 %\label{fig:}
 \end{figure}
 
-
+\subsection{DRC}
 
 \textbf{DRC 错误1. 所有位于 active polygons（COMP）之间的区域，只要间距大于等于20，这些区域都必须填充 Dummy COMP。（以下区域除外）通过减小COMP层之间的距离解决。}
 \begin{figure}[H]
@@ -152,8 +154,6 @@
 \caption{DRC错误2}
 %\label{fig:}
 \end{figure}
-
-\textbf{DRC 错误3. offgrid错误，版图对象没有落在版图设定的网格点上，通过微调各对象的坐标解决。}
 
 
 DRC最终结果如下图所示
@@ -212,9 +212,27 @@ LVS最终结果如下
 \end{figure}
 
 
+\subsection{在OTA电路中加入ESD和PAD}
+
+在OTA电路中加入ESD和PAD后搭建电路图和Symbol如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3}
+\caption{加入ESD和PAD的OTA电路}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{4}
+\caption{Symbol}
+%\label{fig:}
+\end{figure}
 
 
-\subsection{版图设计DRC}
+\subsection{版图设计}
+
+设计版图如下：
 
 \begin{figure}[H]
 \centering
@@ -223,7 +241,7 @@ LVS最终结果如下
 %\label{fig:}
 \end{figure}
 
-
+\subsection{DRC}
 
 \textbf{DRC 错误1. offgrid错误，通过微调金属线坐标解决}
 \begin{figure}[H]
@@ -289,8 +307,84 @@ LVS最终结果如下
     \end{minipage}
 \end{figure}
 
+\subsection{后仿}
+
+\subsubsection{前仿与后仿对比}
+搭建仿真电路图如下并仿真频率特性。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{27}
+\caption{仿真电路图}
+%\label{fig:}
+\end{figure}
+
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{28}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{29}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{加入ESD与PAD前后的后仿对比}
+对比下图中两种电路的后仿差别：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{30}
+\caption{对比的两种电路（是否有ESD与PAD）}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{31}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{32}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+
+PAD（焊盘）和ESD（静电放电保护结构）本质上是非理想的无源器件，它们会引入寄生参数，主要包括寄生电容和寄生电阻。例如，对于PAD，其金属焊盘本身面积较大，相对衬底会形成平板电容；ESD也包含大尺寸器件，结电容较大。
+
+分析曲线差别，在低频和中频段（1Hz 到 10MHz左右），两条曲线几乎重合。但在高频段（大约 100MHz 以后），对于相频特性曲线，改进后（红色曲线）比改进前（绿色曲线）下降得更快，相位滞后更多。这意味着在高频处引入了额外的极点。两者的幅频特性曲线差别较小，但在高频段，改进后（红色曲线）依旧下降得略快一点。
+
+分析其原因：PAD和ESD的寄生电容直接并联在输出端增加了总负载电容；输入端、输出端及其他引脚引入的大电容与电路的电阻形成了额外的RC时间常数。这会导致电路的相位裕度降低，使系统在闭环使用时稳定性变差（更容易振荡或产生过冲）。
+
+总的来说，改进后的电路，其前仿与改进前电路的后仿相近，改进前电路在版图中引入的寄生参数（主要是寄生电容），在数值上恰好与改进后电路在原理图中添加的PAD/ESD模型参数相当。改进后电路的后仿相对于前方仿，其幅频特性曲线和相频特性曲线在高频段均下降得更快，这是寄生参数带来的影响。
+
+
 \section{实验思考}
+
+本次实验重点探究了PAD与ESD电路的设计权衡与版图实现细节：
+
+\begin{enumerate}
+    \item ESD电路虽然能有效防止静电击穿栅氧化层，保护内部电路，但其引入的寄生电容和电阻会影响电路的高频特性（如带宽降低和相位裕度减小）。在设计时需根据应用场景，在ESD鲁棒性与电路性能指标之间取得平衡。
+    \item PAD和ESD的版图设计不同于普通器件。PAD需要足够大的面积以适应封装打线，这直接引入了较大的对地电容；ESD器件则需要特别考虑大电流泄放路径的金属线宽，以及防止闩锁效应的保护环设计。
+    \item 在实际绘制过程中，深刻体会到布局布线细节的重要性。例如，为了满足大电流泄放要求，金属连线往往较宽，容易触发金属密度或间距的DRC错误；同时，过孔的放置需要严格遵循规则，避免过孔错误覆盖导致连接异常（LVS错误）。
+    \item 将核心电路（如OTA）与I/O接口（PAD/ESD）集成时，不仅要关注核心模块的功能，更要关注接口电路引入的寄生效应及电源/地线的布局规划，这对于保证芯片在实际环境下的可靠性至关重要。
+\end{enumerate}
+
 \section{实验小结}
+
+本次实验完成了预定目标，具体总结如下：
+
+\begin{enumerate}
+    \item \textbf{掌握了ESD电路原理}：深入理解了基于二极管的ESD保护电路工作机制，明白了其在正常工作时的高阻态特性及在静电冲击下的低阻泄放通路特性。
+    \item \textbf{熟悉了ESD版图绘制}：掌握了ESD保护结构的版图画法，特别是针对大电流泄放路径的金属连线布局及保护环的设置。
+    \item \textbf{理解了PAD设计规范}：了解了芯片焊盘（PAD）的基本概念、结构与版图绘制要求，认识到其作为芯片与外部电路物理接口的重要性。
+    \item \textbf{提升了后端验证与仿真能力}：进一步熟练了使用Calibre工具进行DRC、LVS和LPE流程，通过对比加入PAD/ESD前后的后仿结果，量化分析了寄生参数对电路频率响应的影响，加深了对“设计-验证-仿真”全流程的理解。
+\end{enumerate}
+
 }
 \end{document}
 
