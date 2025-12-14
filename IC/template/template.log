@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  28 NOV 2025 11:40
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  10 DEC 2025 16:57
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -590,9 +590,6 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 [1
 
 ]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 103.
-
 
 [2
 
@@ -603,11 +600,11 @@ L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16287 strings out of 473832
- 417128 string characters out of 5733158
+ 16283 strings out of 473832
+ 417069 string characters out of 5733158
  779371 words of memory out of 5000000
- 39160 multiletter control sequences out of 15000+600000
- 586136 words of font info for 86 fonts, out of 8000000 for 9000
+ 39156 multiletter control sequences out of 15000+600000
+ 582527 words of font info for 83 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  93i,9n,111p,416b,413s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
