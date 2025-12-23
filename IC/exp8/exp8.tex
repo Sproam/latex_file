@@ -285,6 +285,7 @@ $M_3, M_4$ 为 PMOS 电流镜负载。为了减小噪声贡献及失配，取非
     \begin{equation}
         \left(\frac{W}{L}\right)_5 = 110
     \end{equation}
+    考虑到版图设计中单指宽度过大带来的栅电阻和匹配问题，采用多指并联结构（如 $M=10$，单指宽度 $11\mu m$）。
     估算 $g_{m5} = \sqrt{2 \cdot 30\mu \cdot 110 \cdot 100\mu} \approx 812 \mu S$。
     次主极点 $p_2 \approx g_{m5}/C_L \approx 400M rad/s \approx 64MHz$，远大于 $GBW$，满足稳定性。
 \end{itemize}
@@ -309,20 +310,20 @@ $M_7$ 与 $M_8$ 构成 NMOS 镜像，比例为 1:1 ($20\mu A : 20\mu A$)。
 \begin{table}[h]
 \centering
 \caption{MOS 管与无源器件参数表}
-\begin{tabular}{llccc}
+\begin{tabular}{llcccc}
 \toprule
-\textbf{符号} & \textbf{功能} & \textbf{宽度 W ($\mu m$)} & \textbf{长度 L ($\mu m$)} & \textbf{宽长比} \\
+\textbf{符号} & \textbf{功能} & \textbf{总宽 W ($\mu m$)} & \textbf{长 L ($\mu m$)} & \textbf{指/倍率} & \textbf{单指宽 ($\mu m$)} \\
 \midrule
-$M_1, M_2$ & 差分输入对 (NMOS) & 5 & 1 & 5 \\
-$M_3, M_4$ & 第一级负载 (PMOS) & 11 & 1 & 11 \\
-$M_5$ & 第二级驱动 (PMOS) & 110 & 1 & 110 \\
-$M_6$ & 第二级负载 (NMOS) & 50 & 1 & 50 \\
-$M_7$ & 偏置二极管 (NMOS) & 10 & 1 & 10 \\
-$M_8$ & 尾电流源 (NMOS) & 10 & 1 & 10 \\
+$M_1, M_2$ & 差分输入对 (NMOS) & 5 & 1 & 1 & 5 \\
+$M_3, M_4$ & 第一级负载 (PMOS) & 11 & 1 & 1 & 11 \\
+$M_5$ & 第二级驱动 (PMOS) & 110 & 1 & 10 & 11 \\
+$M_6$ & 第二级负载 (NMOS) & 50 & 1 & 5 & 10 \\
+$M_7$ & 偏置二极管 (NMOS) & 10 & 1 & 1 & 10 \\
+$M_8$ & 尾电流源 (NMOS) & 10 & 1 & 1 & 10 \\
 \midrule
-$C_M$ & 密勒补偿电容 & \multicolumn{3}{c}{$1.0 pF$} \\
-$R_M$ & 调零电阻 & \multicolumn{3}{c}{$2.5 k\Omega$} \\
-$I_B$ & 理想偏置电流 & \multicolumn{3}{c}{$20 \mu A$} \\
+$C_M$ & 密勒补偿电容 & \multicolumn{4}{c}{$1.0 pF$} \\
+$R_M$ & 调零电阻 & \multicolumn{4}{c}{$2.5 k\Omega$} \\
+$I_B$ & 理想偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -346,20 +347,7 @@ $I_B$ & 理想偏置电流 & \multicolumn{3}{c}{$20 \mu A$} \\
 \end{figure}
 
 
-\subsection{AC仿真}
-闭环情况下：
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{6}
-        \caption{幅频特性曲线}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{7}
-        \caption{相频特性曲线}
-    \end{minipage}
-\end{figure}
+
 连接成单位增益缓冲器：
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -369,7 +357,7 @@ $I_B$ & 理想偏置电流 & \multicolumn{3}{c}{$20 \mu A$} \\
     \end{minipage}
     \begin{minipage}{0.49\linewidth}
         \centering
-        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{10}
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{9}
         \caption{相频特性曲线}
     \end{minipage}
 \end{figure}
@@ -384,7 +372,7 @@ $I_B$ & 理想偏置电流 & \multicolumn{3}{c}{$20 \mu A$} \\
 压摆率测试结果如下图所示，为$54.57ns$
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{13}
+\includegraphics[width=0.75\textwidth]{14}
 \caption{压摆率测试结果}
 %\label{fig:}
 \end{figure}

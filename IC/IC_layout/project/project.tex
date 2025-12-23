@@ -1,0 +1,506 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
+\newcommand{\ExperimentTitle}{\huge \textbf{Project 1: 基于两级运放的同相比例放大电路}}
+\newcommand{\CourseName}{模拟集成电路版图设计实验}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+            课程名：\CourseName \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251209}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+
+\section{实验目的}
+
+\begin{itemize}
+    \item 学习在Cadence Virtuoso下绘制模拟电路Layout
+    \item 进一步熟悉使用Calibre进行DRC、 LVS和LPE， 进一步熟练后仿
+    \item 了解焊盘（PAD） 、 ESD保护电路基本概念及版图画法
+\end{itemize}
+
+\section{实验内容}
+
+\subsection{实验要求}
+
+\begin{itemize}
+    \item 设计一个两级运放电路， 要求低频增益不低于60dB， UGF不小于1MHz，
+典型情况下相位裕度不低于60° ， Corner下相位裕度不低于45 ° ， 功
+耗越小越好
+    \item 在该运放电路基础上， 设计一个低频闭环增益为2的同相比例放大器
+    \item 完成电路设计、 前仿（ DC、 AC、 Tran、 Noise等） 、 版图设计与验证
+（含ESD保护和PAD） 、 后仿真（需要和前仿真对比， 并做性能总结） 
+\end{itemize}
+
+\subsection{电路设计}
+电路原理图、相关参数与实际电路图如下，为节省版图设计空间，实际电路图中将$R_M$去除，同时加入dummy优化电路性能。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1}
+\caption{电路原理图}
+%\label{fig:}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{MOS 管与无源器件参数表(单位：$\mu m$)}
+\begin{tabular}{llcccc}
+\toprule[1.5pt]
+\textbf{符号} & \textbf{功能} & \textbf{总宽 W} & \textbf{长 L} & \textbf{Multiplier} & \textbf{Number of Fingers} \\
+\midrule[0.75pt]
+$M_1, M_2$ & 差分输入对 (NMOS) & 5 & 1 & 2 & 1 \\
+$M_3, M_4$ & 第一级负载 (PMOS) & 10 & 1 & 2 & 1 \\
+$M_5$ & 第二级驱动 (PMOS) & 100 & 1 & 2 & 10 \\
+$M_6$ & 第二级负载 (NMOS) & 50 & 1 & 5 & 2 \\
+$M_7$ & 偏置二极管 (NMOS) & 10 & 1 & 1 & 2 \\
+$M_8$ & 尾电流源 (NMOS) & 10 & 1 & 1 & 2 \\
+\midrule[0.75pt]
+$C_M$ & 密勒补偿电容 & \multicolumn{4}{c}{$1.0 pF$} \\
+$I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
+\bottomrule[1.5pt]
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{2}
+\caption{电路图（含dummmy）}
+%\label{fig:}
+\end{figure}
+
+\subsection{仿真电路}
+
+将原两级放大电路加入ESD后，仿真测试其性能。电路图如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{5}
+\caption{加入ESD的两级放大电路}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{DC仿真}
+
+仿真电路及DC仿真结果如下图所示，MOS管均工作在饱和区，其总电流为145.081uA，功耗为0.729mW。
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{6}
+        \caption{仿真电路图（含静态工作点）}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{7}
+        \caption{DC仿真结果}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{8}
+\caption{放大电路静态工作点}
+%\label{fig:}
+\end{figure}
+
+\subsection{AC仿真}
+
+测试结果如下图所示，根据测试结果，所设计两级运算放大器的低频增益为87.53dB，UGF为13.74MHz，典型情况下相位裕度为61.94°，符合要求。
+
+
+\begin{figure}[H]
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ac1}
+        \caption{幅频特性曲线}
+    \end{minipage}
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{ac2}
+        \caption{相频特性曲线}
+    \end{minipage}
+\end{figure}
+
+更改工艺角后，幅频特性曲线和相频特性曲线几乎保持不变，如下图所示，相位裕度为61.94°，符合要求。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{corner}
+\caption{不同工艺角下相频特性曲线}
+%\label{fig:}
+\end{figure}
+
+\subsection{Tran仿真}
+
+将电路连接成闭环增益为2的同相比例放大电路，并将直流偏置电压由2.5V改为2V，避免顶部失真。仿真结果如下图所示，可以看到输入为10KHz正弦波时，放大倍数为2，相位偏移为0，无失真现象；输入为UGF频率正弦波时，放大倍数略小于1，出现一定的相位偏移。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{tran}
+\caption{同相比例放大电路}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{tran1}
+\caption{10KHz正弦波激励}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{tran2}
+\caption{UGF频率正弦波激励}
+%\label{fig:}
+\end{figure}
+
+
+将输入改为方波信号，测试其压摆率，结果如下图所示，使用Cadence自带的计算器测得在闭环增益为2的同相比例放大电路的压摆率为5.702V/us。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{tran3}
+\caption{方波激励}
+%\label{fig:}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{tran4}
+\caption{压摆率}
+%\label{fig:}
+\end{figure}
+
+\subsection{noise仿真}
+
+对闭环增益为2的同相比例放大电路进行noise仿真，结果如下图所示，其中总噪声功率约为$2.036\times 10^{-7}W$，总输入参考噪声功率约为$5.690\times 10^{-8}W$，对噪声贡献较大的是各MOS管的闪烁噪声。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{noise}
+\caption{噪声谱密度}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{noise1}
+\caption{noise summary}
+%\label{fig:}
+\end{figure}
+
+\subsection{放大电路版图设计}
+设计放大电路版图（不含ESD与PAD）如下
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3}
+\caption{核心电路版图}
+%\label{fig:}
+\end{figure}
+
+
+\subsubsection{DRC}
+
+DRC错误1. offgrid错误，通过微调金属层坐标解决。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{drc1}
+\caption{DRC错误1}
+%\label{fig:}
+\end{figure}
+
+DRC错误2. 金属层间距过小，通过调整金属层位置解决。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{drc2}
+\caption{DRC错误2}
+%\label{fig:}
+\end{figure}
+
+最终DRC结果如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{drc_final}
+\caption{最终DRC结果}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{LVS}
+
+LVS错误1. 忘记打孔导致连接错误，通过添加过孔解决。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{lvs1}
+\caption{LVS错误1}
+%\label{fig:}
+\end{figure}
+
+LVS错误2. NMOS管外围的Guard Ring属性设置成了NGuardRing，通过改为PGuardRing解决。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{lvs2}
+\caption{LVS错误2}
+%\label{fig:}
+\end{figure}
+
+LVS最终结果如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{lvs_final}
+\caption{LVS最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{完整版图设计}
+设计完整电路版图（含ESD与PAD）如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{4}
+\caption{完整电路版图}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{DRC}
+
+DRC错误1. offgrid错误，通过调整金属层坐标解决。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{drc_3}
+\caption{DRC错误1}
+%\label{fig:}
+\end{figure}
+
+DRC错误2. Metal5层上用于bond pad的金属线之间的最小间距，必须大于等于1um，通过调整金属线的位置解决。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{drc_4}
+\caption{DRC错误2}
+%\label{fig:}
+\end{figure}
+
+DRC最终结果如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{drc_final_2}
+\caption{DRC最终结果}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{LVS}
+
+设计完整电路版图时未发生LVS错误，LVS最终结果如下：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{lvs_final_2}
+\caption{LVS最终结果}
+%\label{fig:}
+\end{figure}
+
+
+\subsubsection{PEX}
+提取寄生参数如下图所示：
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{pex}
+\caption{PEX总览（横放）}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{pex1}
+\caption{部分寄生参数}
+%\label{fig:}
+\end{figure}
+
+\subsection{后仿}
+
+\subsubsection{DC}
+
+DC后仿结果如下图所示，与前仿相比，
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs1}
+\caption{DC仿真结果对比}
+%\label{fig:}
+\end{figure}
+
+\subsubsection{AC}
+
+AC后仿结果如下图所示，与前仿相比，
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs2}
+\caption{幅频特性曲线对比}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs3}
+\caption{相频特性曲线对比}
+%\label{fig:}
+\end{figure}
+
+
+
+\subsubsection{tran}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs5}
+\caption{10KHz正弦波激励输出对比}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs6}
+\caption{UGF频率正弦波激励输出对比}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs8}
+\caption{方波激励输出对比}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs7}
+\caption{后仿压摆率}
+%\label{fig:}
+\end{figure}
+
+
+
+\subsubsection{noise}
+
+对闭环增益为2的同相比例放大电路进行noise仿真，结果如下图所示，可以发现几乎无差别，各寄生参数对噪声的影响较小；观察noise summary，总噪声功率约为$2.038\times 10^{-7}W$，总输入参考噪声功率约为$5.693\times 10^{-8}W$，相比于前仿，噪声功率分别提升0.098\%和0.053\$，对噪声贡献较大的是依旧是各MOS管的闪烁噪声。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{vs4}
+\caption{噪声功率谱对比}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{noise2}
+\caption{}
+%\label{fig:}
+\end{figure}
+
+\section{实验思考}
+\section{实验小结}
+% --------- 性能分析三线表 ---------
+\begin{table}[H]
+    \centering
+    \caption{性能分析总结表}
+    \begin{tabular}{lcc}
+        \toprule[1.5pt]
+        	\textbf{性能指标} & \textbf{仿真结果} & \textbf{要求} \\
+        \midrule[0.75pt]
+        低频增益 & 87.53 dB & $\geq$ 60 dB \\
+        单位增益带宽(UGF) & 13.74 MHz & $\geq$ 1 MHz \\
+        相位裕度(典型) & 61.94$^\circ$ & $\geq$ 60$^\circ$ \\
+        相位裕度(Corner) & 61.94$^\circ$ & $\geq$ 45$^\circ$ \\
+        功耗 & 0.729 mW & 越小越好 \\
+        压摆率 & 5.702 V/$\mu$s & -- \\
+        总噪声功率 & $2.036\times 10^{-7}$ W (前仿) & -- \\
+        总噪声功率 & $2.038\times 10^{-7}$ W (后仿) & -- \\
+        输入参考噪声功率 & $5.690\times 10^{-8}$ W (前仿) & -- \\
+        输入参考噪声功率 & $5.693\times 10^{-8}$ W (后仿) & -- \\
+        DRC/LVS & 均通过 & -- \\
+    \bottomrule[1.5pt]
+    \end{tabular}
+\end{table}
+% -----------------------------------
+}
+\end{document}
+
+
+
+
