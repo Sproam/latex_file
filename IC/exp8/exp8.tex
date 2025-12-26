@@ -149,12 +149,12 @@
       \hline
       & 表达式 & 设计要求 \\
       \hline
-      $A_{V0}$ & $g_{m1} r_{o2}//4g_{m5} r_{o5//6}$ & $>66$\,dB \\
+      $A_{V0}$ & $g_{m2} r_{o2//4}g_{m5} r_{o5//6}$ & $>66$\,dB \\
       \hline
-      UGF & $g_{m1}/(2\pi C_{M})$ & $>5$\,MHz \\
+      UGF & $g_{m2}/(2\pi C_{M})$ & $>5$\,MHz \\
       \hline
       PM & & $p_o > 2.2\times$UGF \\
-      \cline{1-2}
+      \hline
       SR & $2I_{B}/C_{M}$ & $>5$\,V/$\mu$s \\
       \hline
       $I_Q$ & $7I_{B}$ & $<200$\,$\mu$A \\
@@ -169,7 +169,7 @@
       \hline
       其他信息 & 表达式 \\
       \hline
-      $p_1$ & $\displaystyle\frac{1}{2\pi r_{o2}//4(g_{m5}r_{o5//6})C_{M}}$ \\
+      $p_1$ & $\displaystyle\frac{1}{2\pi r_{o2//4}(g_{m5}r_{o5//6}C_{M})}$ \\
       \hline
       $p_o$ & $\displaystyle\frac{g_{m5}}{2\pi C_{O}}$ \\
       \hline
@@ -267,9 +267,9 @@ $M_3, M_4$ 为 PMOS 电流镜负载。为了减小噪声贡献及失配，取非
 \end{equation}
 代入 $I_{D3}=10\mu A$，取 $V_{OV} \approx 0.25V$：
 \begin{equation}
-    \left(\frac{W}{L}\right)_{3,4} = \frac{20\mu}{30\mu \cdot 0.0625} \approx 10.6 \Rightarrow \text{取 } 11
+    \left(\frac{W}{L}\right)_{3,4} = \frac{20\mu}{30\mu \cdot 0.0625} \approx 10.6 \Rightarrow \text{取 } 10
 \end{equation}
-\textbf{结论:} $W_3 = W_4 = 11\mu m$。
+\textbf{结论:} $W_3 = W_4 = 10\mu m$。
 
 \subsubsection{步骤 5: 第二级放大与负载设计 ($M_5, M_6$)}
 根据电路图，第二级驱动管为 $M_5$ (PMOS)，负载管为 $M_6$ (NMOS)。
@@ -283,7 +283,7 @@ $M_3, M_4$ 为 PMOS 电流镜负载。为了减小噪声贡献及失配，取非
     \item \textbf{$M_5$ (PMOS 驱动):} 为了将次主极点推至高频以满足 $60^\circ$ 相位裕度，需较大的 $g_{m5}$。
     设定 $W_5$ 较大以补偿 PMOS 较低的迁移率：
     \begin{equation}
-        \left(\frac{W}{L}\right)_5 = 110
+        \left(\frac{W}{L}\right)_5 = 100
     \end{equation}
     考虑到版图设计中单指宽度过大带来的栅电阻和匹配问题，采用多指并联结构（如 $M=10$，单指宽度 $11\mu m$）。
     估算 $g_{m5} = \sqrt{2 \cdot 30\mu \cdot 110 \cdot 100\mu} \approx 812 \mu S$。
@@ -302,36 +302,67 @@ $M_7$ 与 $M_8$ 构成 NMOS 镜像，比例为 1:1 ($20\mu A : 20\mu A$)。
 \begin{equation}
     R_M \approx \frac{1}{g_{m5}} \approx \frac{1}{812\mu S} \approx 1.2k\Omega
 \end{equation}
-为进一步优化相位裕度，通常取稍大值，设定为 $2.5k\Omega$。
+为进一步优化相位裕度，取稍大值，设定为 $2.5k\Omega$。
 
 \subsection{最终参数汇总}
 所有晶体管沟道长度设定为 $L = 1\mu m$。
 
 \begin{table}[h]
 \centering
-\caption{MOS 管与无源器件参数表}
+\caption{MOS 管与无源器件参数表(单位：$\mu m$)}
 \begin{tabular}{llcccc}
-\toprule
-\textbf{符号} & \textbf{功能} & \textbf{总宽 W ($\mu m$)} & \textbf{长 L ($\mu m$)} & \textbf{指/倍率} & \textbf{单指宽 ($\mu m$)} \\
-\midrule
-$M_1, M_2$ & 差分输入对 (NMOS) & 5 & 1 & 1 & 5 \\
-$M_3, M_4$ & 第一级负载 (PMOS) & 11 & 1 & 1 & 11 \\
-$M_5$ & 第二级驱动 (PMOS) & 110 & 1 & 10 & 11 \\
-$M_6$ & 第二级负载 (NMOS) & 50 & 1 & 5 & 10 \\
-$M_7$ & 偏置二极管 (NMOS) & 10 & 1 & 1 & 10 \\
-$M_8$ & 尾电流源 (NMOS) & 10 & 1 & 1 & 10 \\
-\midrule
-$C_M$ & 密勒补偿电容 & \multicolumn{4}{c}{$1.0 pF$} \\
+\toprule[1.5pt]
+\textbf{符号} & \textbf{功能} & \textbf{总宽 W} & \textbf{长 L} & \textbf{Multiplier} & \textbf{Number of Fingers} \\
+\midrule[0.75pt]
+$M_1, M_2$ & 差分输入对 (NMOS) & 5 & 1 & 2 & 1 \\
+$M_3, M_4$ & 第一级负载 (PMOS) & 10 & 1 & 2 & 1 \\
+$M_5$ & 第二级驱动 (PMOS) & 100 & 1 & 2 & 10 \\
+$M_6$ & 第二级负载 (NMOS) & 50 & 1 & 5 & 2 \\
+$M_7$ & 偏置二极管 (NMOS) & 10 & 1 & 1 & 2 \\
+$M_8$ & 尾电流源 (NMOS) & 10 & 1 & 1 & 2 \\
+\midrule[0.75pt]
 $R_M$ & 调零电阻 & \multicolumn{4}{c}{$2.5 k\Omega$} \\
-$I_B$ & 理想偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
-\bottomrule
+$C_M$ & 密勒补偿电容 & \multicolumn{4}{c}{$1.0 pF$} \\
+$I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
+\bottomrule[1.5pt]
 \end{tabular}
 \end{table}
+
 
 \subsection{实验电路如下}
 
 \subsection{DC仿真}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{5}
+\caption{仿真电路图（含静态工作点）}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{4}
+\caption{}
+%\label{fig:}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{关键参数DC仿真结果}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+参数 & $g_{m2}$ & $r_{o2//4}$ & $r_{o5//6}$ & $g_{m5}$ \\ \hline
+数值 & $95.438\,\mu S$ & $1.378\,M\Omega$ & $0.238\,M\Omega$ & $770.872\,\mu S$ \\ \hline
+\end{tabular}
+\end{table}
+
 \subsection{STB仿真}
+
+
+
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{12}
@@ -347,7 +378,29 @@ $I_B$ & 理想偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \end{figure}
 
 
+根据STB仿真，电路低频增益为87.75dB，相位裕度为76.33$^\circ$，UGF为14.36MHz。其与理论值的比较如下表所示：
 
+\begin{table}[H]
+    \centering
+    \caption{理论值与仿真值对比}
+    \begin{tabular}{cccc}
+        	\toprule[1.5pt]
+        	\textbf{参数} & \textbf{理论值} & \textbf{仿真值} & \textbf{差异} \\
+        \midrule[0.75pt]
+        低频增益($A_v$) & $87.7\,\mathrm{dB}$ & $87.75\,\mathrm{dB}$ & $+0.05\,\mathrm{dB}$ \\
+        单位增益带宽(UGF) & $15.2\,\mathrm{MHz}$ & $14.36\,\mathrm{MHz}$ & $-0.84\,\mathrm{MHz}$ \\
+        相位裕度(PM) & -- & $76.33^\circ$ & -- \\
+  
+        \bottomrule[1.5pt]
+    \end{tabular}
+\end{table}
+
+
+
+
+
+
+\subsection{Trans仿真}
 连接成单位增益缓冲器：
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -362,7 +415,6 @@ $I_B$ & 理想偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
     \end{minipage}
 \end{figure}
 
-\subsection{Trans仿真}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{14}
@@ -372,10 +424,15 @@ $I_B$ & 理想偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 压摆率测试结果如下图所示，为$54.57ns$
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\textwidth]{14}
+\includegraphics[width=0.75\textwidth]{15}
 \caption{压摆率测试结果}
 %\label{fig:}
 \end{figure}
+
+\subsection{}
+
+
+
 
 \section{实验思考}
 \section{实验小结}

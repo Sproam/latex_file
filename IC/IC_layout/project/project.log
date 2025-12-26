@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  23 DEC 2025 17:55
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  24 DEC 2025 20:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -510,7 +510,8 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@ftn=\toks28
 )
 Package translations Info: No language package found. I am going to use `english' as default language. on input line 88.
- (./project.aux)
+
+No file project.aux.
 \openout1 = `project.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 88.
@@ -535,7 +536,7 @@ Package caption Info: listings package is loaded.
 Package caption Info: subfigure package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count350
- (c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
+(c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 88.
@@ -678,69 +679,79 @@ File: C:/latex_s/latex_image/20251209/4.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/4.png>
 File: C:/latex_s/latex_image/20251209/drc_3.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/drc_3.png>
-File: C:/latex_s/latex_image/20251209/drc_4.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/drc_4.png>
 
 
 [12]
+File: C:/latex_s/latex_image/20251209/drc_4.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/drc_4.png>
 File: C:/latex_s/latex_image/20251209/drc_final_2.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/drc_final_2.png>
-File: C:/latex_s/latex_image/20251209/lvs_final_2.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/lvs_final_2.png>
 
 
 [13]
+File: C:/latex_s/latex_image/20251209/lvs_final_2.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/lvs_final_2.png>
 File: C:/latex_s/latex_image/20251209/pex.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/pex.png>
 File: C:/latex_s/latex_image/20251209/pex1.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/pex1.png>
+
+
+[14]
 File: C:/latex_s/latex_image/20251209/vs1.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/vs1.png>
 
 
-[14]
+[15]
+File: C:/latex_s/latex_image/20251209/current.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/current.png>
 File: C:/latex_s/latex_image/20251209/vs2.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/vs2.png>
-File: C:/latex_s/latex_image/20251209/vs3.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/vs3.png>
-
-
-[15]
-File: C:/latex_s/latex_image/20251209/vs5.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/vs5.png>
-File: C:/latex_s/latex_image/20251209/vs6.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/vs6.png>
 
 
 [16]
-File: C:/latex_s/latex_image/20251209/vs8.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/vs8.png>
-File: C:/latex_s/latex_image/20251209/vs7.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251209/vs7.png>
+File: C:/latex_s/latex_image/20251209/vs3.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/vs3.png>
+File: C:/latex_s/latex_image/20251209/vs5.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/vs5.png>
 
 
 [17]
+File: C:/latex_s/latex_image/20251209/vs6.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/vs6.png>
+File: C:/latex_s/latex_image/20251209/vs8.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/vs8.png>
+
+
+[18]
+File: C:/latex_s/latex_image/20251209/vs7.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251209/vs7.png>
 File: C:/latex_s/latex_image/20251209/vs4.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/vs4.png>
+
+
+[19]
 File: C:/latex_s/latex_image/20251209/noise2.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251209/noise2.png>
 
 
-[18]
+[20]
 
-[19] (./project.aux)
+[21]
+
+[22] (./project.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 17205 strings out of 473832
- 446556 string characters out of 5733158
- 789377 words of memory out of 5000000
- 40053 multiletter control sequences out of 15000+600000
- 586179 words of font info for 95 fonts, out of 8000000 for 9000
+ 17237 strings out of 473832
+ 447836 string characters out of 5733158
+ 798384 words of memory out of 5000000
+ 40085 multiletter control sequences out of 15000+600000
+ 586195 words of font info for 97 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,10n,111p,424b,518s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,11n,111p,424b,518s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on project.pdf (19 pages).
+Output written on project.pdf (22 pages).

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  23 DEC 2025 16:51
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  26 DEC 2025 16:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -610,11 +610,18 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 [4]
 
 [5]
+File: C:/latex_s/latex_image/20251210/5.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/5.png>
+
+
+[6]
+File: C:/latex_s/latex_image/20251210/4.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/4.png>
 File: C:/latex_s/latex_image/20251210/12.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/12.png>
 
 
-[6]
+[7]
 File: C:/latex_s/latex_image/20251210/11.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/11.png>
 File: C:/latex_s/latex_image/20251210/9.png Graphic file (type bmp)
@@ -623,28 +630,28 @@ File: C:/latex_s/latex_image/20251210/9.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/9.png>
 
 
-[7]
-File: C:/latex_s/latex_image/20251210/14.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/14.png>
-File: C:/latex_s/latex_image/20251210/14.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/14.png>
-
-
 [8]
+File: C:/latex_s/latex_image/20251210/14.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/14.png>
+File: C:/latex_s/latex_image/20251210/15.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/15.png>
 
-[9] (./exp8.aux)
+
+[9]
+
+[10] (./exp8.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16583 strings out of 473832
- 428125 string characters out of 5733158
- 798386 words of memory out of 5000000
- 39424 multiletter control sequences out of 15000+600000
+ 16677 strings out of 473832
+ 431936 string characters out of 5733158
+ 798388 words of memory out of 5000000
+ 39516 multiletter control sequences out of 15000+600000
  604202 words of font info for 113 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  93i,13n,111p,408b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on exp8.pdf (9 pages).
+Output written on exp8.pdf (10 pages).

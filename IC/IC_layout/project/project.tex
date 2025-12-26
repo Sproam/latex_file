@@ -115,7 +115,7 @@
 \end{itemize}
 
 \subsection{电路设计}
-电路原理图、相关参数与实际电路图如下，为节省版图设计空间，实际电路图中将$R_M$去除，同时加入dummy优化电路性能。
+电路原理图、相关参数与实际电路图如下，为节省版图设计空间，实际电路图中去掉了$R_M$，同时加入dummy优化电路性能。
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{1}
@@ -150,7 +150,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 %\label{fig:}
 \end{figure}
 
-\subsection{仿真电路}
+\subsection{电路仿真}
 
 将原两级放大电路加入ESD后，仿真测试其性能。电路图如下：
 \begin{figure}[H]
@@ -162,7 +162,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 
 \subsubsection{DC仿真}
 
-仿真电路及DC仿真结果如下图所示，MOS管均工作在饱和区，其总电流为145.081uA，功耗为0.729mW。
+仿真电路及DC仿真结果如下图所示，MOS管均工作在饱和区，其总电流为145.081uA，功耗为0.725mW。
 
 \begin{figure}[H]
     \begin{minipage}{0.49\linewidth}
@@ -202,7 +202,8 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
     \end{minipage}
 \end{figure}
 
-更改工艺角后，幅频特性曲线和相频特性曲线几乎保持不变，如下图所示，相位裕度为61.94°，符合要求。
+对于工艺角，可能是由于了5p0器件，更改工艺角后幅频特性曲线和相频特性曲线保持不变，如下图所示，相位裕度均为61.94°，无法测得Corner下的相位裕度，不过根据典型情况下的相位裕度，推断Corner下相位裕度也能符合实验要求。
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{corner}
@@ -267,7 +268,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \end{figure}
 
 \subsection{放大电路版图设计}
-设计放大电路版图（不含ESD与PAD）如下
+设计放大电路版图（不含ESD与PAD）如下图所示，对于输入差分对管，采用共质心画法，即四角交叉结构以提升匹配程度；对于电流镜，采用了插指匹配，将MOS管的multipier设置成2，并形成ABAB的摆放方式，以提升匹配程度；同时，在电流镜和差分对管两端均加入了dummy以优化电路性能。对于宽长比较大（如100和50）的MOS管，采用增大multiplier和number of fingers的方法，方便电路布局；在布线方面，水平方向和垂直方向采用不同材质的金属层，之间用通孔连接，使版图布线更加规范。
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{3}
@@ -329,7 +330,7 @@ LVS最终结果如下：
 \end{figure}
 
 \subsection{完整版图设计}
-设计完整电路版图（含ESD与PAD）如下：
+设计完整电路版图（含ESD与PAD）如下图所示，采用ESD和PAD包围核心电路的布局，方便布线并使版图更加紧凑。
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{4}
@@ -392,9 +393,11 @@ DRC最终结果如下：
 
 \subsection{后仿}
 
-\subsubsection{DC}
+在前后仿的对比中，使用红色代表后仿曲线，使用绿色代表前仿真曲线。
 
-DC后仿结果如下图所示，与前仿相比，
+\subsubsection{DC仿真}
+
+DC后仿结果如下图所示，与前仿相比，总电流增大至145.235uA，功率变为0.726mW。当差模输入低于-3V时，输出被拉至0电平以下，在高于3V时，输出超过了电源电压，可能是由于输入差模信号电平过低或过高时，触发ESD的保护，使得保护二极管导通，可以观察到偏离常规电平的电压值与保护二极管的导通电压相近，也有可能是MOS管中的一些寄生二极管导致。这些现象在前仿中可能由于理想器件特性而未出现。
 
 \begin{figure}[H]
 \centering
@@ -403,9 +406,16 @@ DC后仿结果如下图所示，与前仿相比，
 %\label{fig:}
 \end{figure}
 
-\subsubsection{AC}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{current}
+\caption{静态工作点}
+%\label{fig:}
+\end{figure}
 
-AC后仿结果如下图所示，与前仿相比，
+\subsubsection{AC仿真}
+
+AC后仿结果如下图所示，与前仿相比，后仿的低频增益略微增大，为87.65dB，单位增益带宽下降，为12.96MHz，相位裕度略微降低，为60.35$^\circ$，均符合要求。在高频时，后仿的幅频特性曲线和相频特性曲线下降得更快。
 
 \begin{figure}[H]
 \centering
@@ -421,9 +431,9 @@ AC后仿结果如下图所示，与前仿相比，
 %\label{fig:}
 \end{figure}
 
+\subsubsection{tran仿真}
 
-
-\subsubsection{tran}
+tran后仿结果如下图所示，与前仿相比，在输入为10KHz正弦波激励时，前后仿几乎无差别；在UGF频率正弦波激励时，后仿输出波形出现一定的延迟。在输入为方波时，压摆率略微下降，为5.552V/us，且增益略微下降。
 
 \begin{figure}[H]
 \centering
@@ -455,9 +465,9 @@ AC后仿结果如下图所示，与前仿相比，
 
 
 
-\subsubsection{noise}
+\subsubsection{noise仿真}
 
-对闭环增益为2的同相比例放大电路进行noise仿真，结果如下图所示，可以发现几乎无差别，各寄生参数对噪声的影响较小；观察noise summary，总噪声功率约为$2.038\times 10^{-7}W$，总输入参考噪声功率约为$5.693\times 10^{-8}W$，相比于前仿，噪声功率分别提升0.098\%和0.053\$，对噪声贡献较大的是依旧是各MOS管的闪烁噪声。
+对闭环增益为2的同相比例放大电路进行noise仿真，结果如下图所示，可以发现几乎无差别，各寄生参数对噪声的影响较小；观察noise summary，总噪声功率约为$2.038\times 10^{-7}W$，总输入参考噪声功率约为$5.693\times 10^{-8}W$，相比于前仿，噪声功率分别增大0.098\%和0.053\%，对噪声贡献较大的是依旧是各MOS管的闪烁噪声。
 
 \begin{figure}[H]
 \centering
@@ -469,35 +479,52 @@ AC后仿结果如下图所示，与前仿相比，
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{noise2}
-\caption{}
+\caption{noise summary 对比}
 %\label{fig:}
 \end{figure}
 
-\section{实验思考}
-\section{实验小结}
-% --------- 性能分析三线表 ---------
+
+\subsection{性能分析}
+
+所设计两级放大电路的各性能指标如下图所示，其中压摆率、噪声功率均在连接成闭环增益为2的同相比例放大电路下测得。所有的指标（除无法测量的Corner下相位裕度以外）均符合项目要求。
+% --------- 性能分析前后仿对比表 ---------
 \begin{table}[H]
     \centering
-    \caption{性能分析总结表}
-    \begin{tabular}{lcc}
+    \caption{性能分析前后仿对比表}
+    \begin{tabular}{lcccc}
         \toprule[1.5pt]
-        	\textbf{性能指标} & \textbf{仿真结果} & \textbf{要求} \\
+            \textbf{性能指标} & \textbf{前仿} & \textbf{后仿} & \textbf{后仿变化} &\textbf{要求} \\
         \midrule[0.75pt]
-        低频增益 & 87.53 dB & $\geq$ 60 dB \\
-        单位增益带宽(UGF) & 13.74 MHz & $\geq$ 1 MHz \\
-        相位裕度(典型) & 61.94$^\circ$ & $\geq$ 60$^\circ$ \\
-        相位裕度(Corner) & 61.94$^\circ$ & $\geq$ 45$^\circ$ \\
-        功耗 & 0.729 mW & 越小越好 \\
-        压摆率 & 5.702 V/$\mu$s & -- \\
-        总噪声功率 & $2.036\times 10^{-7}$ W (前仿) & -- \\
-        总噪声功率 & $2.038\times 10^{-7}$ W (后仿) & -- \\
-        输入参考噪声功率 & $5.690\times 10^{-8}$ W (前仿) & -- \\
-        输入参考噪声功率 & $5.693\times 10^{-8}$ W (后仿) & -- \\
-        DRC/LVS & 均通过 & -- \\
-    \bottomrule[1.5pt]
+        低频增益 & 87.53 dB & 87.64 dB & 增大 &$\geq$ 60 dB \\
+        单位增益带宽 & 13.74 MHz & 12.96 MHz & 减小&$\geq$ 1 MHz \\
+        相位裕度(典型) & 61.94$^\circ$ & 60.35$^\circ$ & 减小 & $\geq$ 60$^\circ$ \\
+        相位裕度(Corner) & -- & -- &  -- &$\geq$ 45$^\circ$ \\
+        功耗 & 0.725 mW & 0.726mW & 增大 & 越小越好 \\
+        压摆率 & 5.702 V/$\mu$s & 5.552 V/$\mu$s & 增大&-- \\
+        总噪声功率 & $2.036\times 10^{-7}$ W & $2.038\times 10^{-7}$ W & 增大 & -- \\
+        输入参考噪声功率 & $5.690\times 10^{-8}$ W & $5.693\times 10^{-8}$ W &增大 & -- \\
+        \bottomrule[1.5pt]
     \end{tabular}
 \end{table}
 % -----------------------------------
+\section{实验思考}
+
+\begin{enumerate}
+    \item \textbf{版图匹配}：在本次实验中，在助教的指导下，我对于差分输入对和电流镜负载等关键器件，采用了共质心布局、插指结构以及添加dummy等匹配技术。这些措施有效减小了因工艺梯度和边界效应引起的失配，保证了电路性能的对称性和稳定性，让我对版图设计有了更加深刻的认识。
+    \item \textbf{电路设计}：在设计元件参数的时候，一开始我只考虑到增益、UGF等指标，没有对multipier和number of fingers等参数作更改，导致对于一些宽长比较大（100或50）的器件，在生成版图时，出现了难以布局的情况；在考虑了版图设计的约束后，我通过调整器件的multiplier和number of fingers参数，尽量使器件的单指宽度接近（均为2.5um或5um），方便了后续的版图设计，今后对于电路设计，我会有更加充分的考量。
+    \item \textbf{寄生参数}：通过对比前后仿真结果，发现后仿真的单位增益带宽和相位裕度均有所下降。这说明版图中的寄生电容和电阻对高频性能有较大影响。在设计中应尽量缩短关键信号线的长度，合理规划金属层走线，以减小寄生效应。
+    \item \textbf{版图验证}：在进行设计规则检查和版图与原理图一致性检查时，遇到了诸如金属层间距不足、漏打通孔、保护环属性设置错误等问题。通过逐一排查和修正这些错误，深刻体会到了版图设计中细致严谨的重要性，也掌握了利用验证报告定位问题的技巧。
+
+\end{enumerate}
+
+\section{实验小结}
+
+\begin{enumerate}
+    \item \textbf{版图绘制技能}：熟练掌握了在EDA软件环境下绘制模拟集成电路版图的方法，成功完成了两级运放核心电路以及包含静电保护和焊盘的完整版图设计。
+    \item \textbf{版图验证与后仿}：进一步熟悉了使用验证工具进行设计规则检查、版图与原理图一致性检查以及寄生参数提取的流程。通过后仿真分析，验证了版图设计的正确性，并深入理解了寄生参数对电路性能的具体影响。
+    \item \textbf{保护电路与焊盘设计}：掌握了焊盘和静电放电保护电路的基本概念及版图画法，理解了其在芯片输入输出接口中的重要保护作用，并实现了其与核心电路的有效集成。
+\end{enumerate}
+
 }
 \end{document}
 
