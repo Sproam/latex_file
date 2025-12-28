@@ -97,7 +97,27 @@
 {\fontsize{12pt}{14.4pt}\selectfont
 \setlength{\parindent}{2em}
 \section{实验目的}
+
+\begin{itemize}
+    \item \textbf{掌握两级运算放大器的基本原理：} 深入理解两级密勒补偿运算跨导放大器（OTA）的电路拓扑结构、工作原理及各级功能。
+    \item \textbf{学习密勒补偿与极点分裂技术：} 通过理论分析和仿真，掌握密勒补偿电容 $C_M$ 和调零电阻 $R_M$ 对系统稳定性的影响，体会“极点分裂”对改善相位裕度（PM）的作用。
+    \item \textbf{掌握晶体管级电路设计流程：} 学习从设计指标（Gain, UGF, SR等）出发，转化到小信号参数约束（$g_m, r_o$），再到几何尺寸（$W/L$）和偏置电流（$I_B$）设计的完整设计方法。
+    \item \textbf{熟练使用EDA仿真工具：} 熟练运用 Cadence Virtuoso 进行 DC（直流分析）、STB（稳定性分析）、AC（频率特性分析）和 TRAN（瞬态分析），验证并迭代优化电路设计。
+\end{itemize}
 \section{实验内容}
+
+\subsection{实验要求}
+
+\begin{enumerate}
+    \item \textbf{理论预习与计算：} 根据设计流程完成前三个步骤，手工计算所有管子的 $W/L$、补偿电容 $C_M$、调零电阻 $R_M$ 以及偏置电流 $I_B$。
+    \item \textbf{电路搭建与DC调试：} 在仿真软件中搭建电路，确保各管子工作在饱和区，标注直流工作点（Operating Point）和节点电压。
+    \item \textbf{稳定性仿真（STB）：} 测量开环增益波形，准确记录低频增益 $A_{V0}$、单位增益带宽 $UGF$ 和相位裕度 $PM$。
+    \item \textbf{闭环特性仿真（AC/TRAN）：} 
+    \begin{itemize}
+        \item 将运放接成单位增益缓冲器，通过 AC 仿真测量闭环 $-3\text{dB}$ 带宽；
+        \item 通过 TRAN 仿真测量阶跃响应波形，并根据波形斜率计算实际压摆率 $SR$。
+    \end{itemize}
+\end{enumerate}
 
 \subsection{整理设计指标要求}
 
@@ -132,13 +152,20 @@
 
 当补偿电容存在时，求解$p_1$时，利用密勒效应，将跨接在第二级放大器输入输出端的电容分解为两个到地电容，分解到输入端的电容值约为$G_{M2} R_o C_M$，其值相比于$C_1$大得多，因此两者并联时可以只考虑$G_{M2} R_o C_M$；当求解$p_o$时，认为高频时第二级变为“二极管接法”的电阻，其电阻值较小，因此并联时可忽略其他电阻。
 
+根据以上分析，画出波特图草图如下图所示，此时若UGF带宽内放大器近似于一个单极点系统，则UGF可以近似用$g_{m2}/(2\pi C_{M})$计算。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{baud}
+\caption{波特图草图}
+%\label{fig:}
+\end{figure}
+
 \subsection{形成电学指标约束 - 压摆率表达式}
 在信号路径上$C_M, C_O$较大，可能成为限制压摆率的因素，分别分析其上升充电过程和下降放电过程。
 
-对于$C_M$，无论是充电，其电流均主要由$M_8, M_6$的电流限制，两者的电流均由电流源$I_B$决定；放电时，其电流均主要由$M_8, M_5$的电流限制，但由于$M_5$的电流不受偏置控制，减小$V_1$的值，电流即可增加，因此$C_M$的压摆率可近似为$I_B/C_M$
+对于$C_M$，充电时，其电流均主要由$M_8, M_6$的电流限制，其中$M_8$的电流较小，故主要受$M_8$控制；放电时，其电流均主要由$M_8, M_5$的电流限制，但由于$M_5$的电流不受偏置控制，减小$V_1$的值，电流即可增加，故主要受$M_8$控制，因此$C_M$的压摆率可近似为$I_8/C_M$
 
-对于$C_O$，充电时，由于$M_5$的电流不受偏置控制，减小$V_1$的值，电流即可增加，因此
-
+对于$C_O$，同理分析可得压摆率可近似为$I_6/C_o$。综合两个电容对压摆率的限制，最终压摆率取较小的一个，可认为是$I_8/C_M$。
 
 \begin{table}[htbp]
   \centering
@@ -213,17 +240,9 @@ $$
 \end{table}
 
 
-电流镜需要插指匹配，而差分对需要共质心匹配，因此对应的MOS管的finger*multiplier设置为偶数，宽长比保持一致。
+电流镜需要插指匹配，而差分对需要共质心匹配，因此对应的MOS管的finger*multiplier设置为偶数，宽长比保持一致，对于宽长比较大的MOS管，采用增加multipiler和number of fingers的方法调整其总体尺寸，方便后续版图设计。
 
 
-\subsection{工艺参数假设}
-基于 $0.5\mu m$ CMOS 典型工艺模型进行手算估值：
-\begin{itemize}
-    \item NMOS 迁移率参数: $\mu_n C_{ox} = 100 \mu A/V^2$
-    \item PMOS 迁移率参数: $\mu_p C_{ox} = 30 \mu A/V^2$
-    \item 阈值电压: $V_{THN} \approx 0.7V, V_{THP} \approx -0.8V$
-    \item 沟道长度调制系数: $\lambda_n = 0.1 V^{-1}, \lambda_p = 0.2 V^{-1}$ (设 $L=1\mu m$)
-\end{itemize}
 
 \subsection{详细计算过程}
 
@@ -329,10 +348,19 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \end{table}
 
 
-\subsection{实验电路如下}
+\subsection{电路参数}
+
+总体电路设计如下图所示。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1}
+\caption{总体电路设计（含相关参数）}
+%\label{fig:}
+\end{figure}
 
 \subsection{DC仿真}
 
+对该电路进行DC仿真，其实验结果如下图所示，根据直流静态工作点，所有MOS管均处于饱和区，电路总电流为145.081uA，直流电压为5V，总功耗为0.725mW，符合实验要求。
 
 \begin{figure}[H]
 \centering
@@ -360,7 +388,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 
 \subsection{STB仿真}
 
-
+对电路进行STB仿真，其电路图及输出幅频特性曲线和相频特性曲线如下图所示，根据STB仿真，电路低频增益为87.75dB，相位裕度为76.33$^\circ$，UGF为14.36MHz，满足实验要求。
 
 
 \begin{figure}[H]
@@ -377,9 +405,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 %\label{fig:}
 \end{figure}
 
-
-根据STB仿真，电路低频增益为87.75dB，相位裕度为76.33$^\circ$，UGF为14.36MHz。其与理论值的比较如下表所示：
-
+其与利用DC仿真所得参数计算出的理论值的比较如下表所示，可以发现仿真结果与理论预期相差不大。
 \begin{table}[H]
     \centering
     \caption{理论值与仿真值对比}
@@ -387,8 +413,8 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
         	\toprule[1.5pt]
         	\textbf{参数} & \textbf{理论值} & \textbf{仿真值} & \textbf{差异} \\
         \midrule[0.75pt]
-        低频增益($A_v$) & $87.7\,\mathrm{dB}$ & $87.75\,\mathrm{dB}$ & $+0.05\,\mathrm{dB}$ \\
-        单位增益带宽(UGF) & $15.2\,\mathrm{MHz}$ & $14.36\,\mathrm{MHz}$ & $-0.84\,\mathrm{MHz}$ \\
+        低频增益($A_v$) & $87.67\,\mathrm{dB}$ & $87.75\,\mathrm{dB}$ & $+0.08\,\mathrm{dB}$ \\
+        单位增益带宽(UGF) & $15.20\,\mathrm{MHz}$ & $14.36\,\mathrm{MHz}$ & $-0.84\,\mathrm{MHz}$ \\
         相位裕度(PM) & -- & $76.33^\circ$ & -- \\
   
         \bottomrule[1.5pt]
@@ -396,24 +422,20 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \end{table}
 
 
+\subsection{AC仿真}
 
+AC仿真所得幅频特性曲线如下图所示，-3dB带宽约为18.51MHz，相较于STB仿真中测得的UGF，增大了约21.78\%，
 
-
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{9}
+\caption{幅频特性曲线}
+%\label{fig:}
+\end{figure}
 
 \subsection{Trans仿真}
-连接成单位增益缓冲器：
-\begin{figure}[H]
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{9}
-        \caption{幅频特性曲线}
-    \end{minipage}
-    \begin{minipage}{0.49\linewidth}
-        \centering
-        \includegraphics[width=0.95\linewidth,height=0.8\linewidth]{9}
-        \caption{相频特性曲线}
-    \end{minipage}
-\end{figure}
+连接成单位增益缓冲器，测试该放大电路的压摆率，结果如下图所示，测得压摆率为$18.99V/\mu s$，符合实验要求。
+
 
 \begin{figure}[H]
 \centering
@@ -421,7 +443,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \caption{Trans仿真结果}
 %\label{fig:}
 \end{figure}
-压摆率测试结果如下图所示，为$54.57ns$
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{15}
@@ -429,12 +451,130 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 %\label{fig:}
 \end{figure}
 
-\subsection{}
+\subsection{性能总结}
+
+根据性能总结表所示，所设计电路满足了所有性能指标。
+
+\begin{table}[H]
+\centering
+\caption{基础电路性能总结}
+\begin{tabular}{lccc}
+	\toprule[1.5pt]
+\textbf{参数} & \textbf{目标} & \textbf{仿真值} &  \textbf{是否满足}\\
+\midrule[0.75pt]
+总功耗 & $\le 1\,$mW & $0.725\,$mW & 是 \\
+低频增益 ($A_{v0}$) & $\ge 66\,$dB & $87.75\,$dB & 是 \\
+单位增益带宽 (UGF) & $\ge 5\,$MHz & $14.36\,$MHz & 是 \\
+相位裕度 (PM) & $>60^\circ$ & $76.33^\circ$ & 是 \\
+压摆率 (SR) & $\ge 4\,$V/$\mu$s & $18.99\,$V/$\mu$s & 是 \\
+\bottomrule[1.5pt]
+\end{tabular}
+\end{table}
 
 
+\section{提高版电路}
+
+
+
+\subsection{电路参数}
+对于高增益的密勒补偿运算跨导放大器，设计其电路中各元件参数如下图所示，其中最为关键的是$R_D$的阻值设置，根据电路分析可知，该电阻与流过该电阻的乘积需要略大于其下方MOS管的过驱动电压，即$R_D\times I_{REF}\approx V_ov+100mV$，输入电流源为$10\mu A$，过驱动电压约为$200mA$，故设计$R_D$为$40k\Omega$，经过仿真验证，该阻值可使两个MOS管均工作在饱和区。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{design}
+\caption{总体电路设计（含相关参数）}
+%\label{fig:}
+\end{figure}
+
+\subsection{DC仿真}
+
+对该电路进行DC仿真，根据静态工作点可知所有的器件均工作在饱和区，总电流约为70.942uA，直流电压为5V，总功耗为0.355mW。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{power}
+\caption{仿真电路图（含直流静态工作点）}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{dc}
+\caption{DC仿真结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{STB仿真}
+
+STB仿真结果如下，分析其低频增益，对于第一级，等效跨导为输入对管的跨导$G_{m1}g_{m,in}$，等效输出阻抗为两个输出阻抗的并联，在输出节点往上看$R_{out1}\approx g_{m}r_{o1}r_{o2}$，往下看$R_{out2}\approx g_{m}r_{o3}(r_{o4}||r_{in})$；对于第二级，等效跨导为第二级放大管的跨导$G_{m2}=g_{m,2}$，等效输出阻抗为$R_{out3}=r_{o5}||r_{o6}$，故总的低频增益为$A_v=G_{m1}(R_{out1}||R_{out2})G_{m2}R_{out3}$。仿真测得低频增益约为115.24dB，UGF约为24.13MHz，相位裕度为66.89$^\circ$，符合实验要求。
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{stb}
+\caption{STB仿真结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{AC仿真}
+
+将电路连接成单位增益缓冲器的形式并进行AC仿真，结果如下图所示，测得-3dB频率点约为43.82MHz，相对于STB仿真所测得的UGF，增大了约81.60\%，
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{ac1}
+\caption{幅频特性曲线}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{ac2}
+\caption{相频特性曲线}
+%\label{fig:}
+\end{figure}
+
+\subsection{Tran仿真}
+
+在单位增益缓冲器的电路形式下测量放大电路的压摆率，输入方波频率为500kHz，结果如下图所示，测得压摆率为15.47\,V/us，符合实验要求。观察压摆率测试的输出波形可以发现：在输入信号跳变的瞬间，输出端首先出现了一个明显的初始反向过冲（下冲）现象，这是由于两级运放中的米勒补偿电容在高频下产生了直接的前馈通路，在高速跳变瞬间，放大器的内部电路（如输入级）还来不及反应，输入的快速跳变通过补偿电容或寄生电容直接耦合到了输出端，体现了电路中右半平面零点的影响。波形末端转折平滑且仅有极微小过冲，说明电路的相位裕度设计合理，具备良好的闭环稳定性与建立特性。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{slew_rate2}
+\caption{压摆率测试波形}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{slew_rate}
+\caption{压摆率测试结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{性能总结}
+
+根据性能总结表可知，所设计电路满足了所有性能指标。
+
+\begin{table}[H]
+\centering
+\caption{提高版电路性能总结}
+\begin{tabular}{lccc}
+	\toprule[1.5pt]
+\textbf{参数} & \textbf{目标} & \textbf{仿真值} &  \textbf{是否满足}\\
+\midrule[0.75pt]
+总功耗 & $\le 1\,$mW & $0.355\,$mW & 是 \\
+低频增益 ($A_{v0}$) & $\ge 90\,$dB & $115.24\,$dB & 是 \\
+单位增益带宽 (UGF) & $\ge 10\,$MHz & $24.13\,$MHz & 是 \\
+相位裕度 (PM) & $>60^\circ$ & $66.89^\circ$ & 是 \\
+压摆率 (SR) & $\ge 5\,$V/$\mu$s & $15.47\,$V/$\mu$s & 是 \\
+\bottomrule[1.5pt]
+\end{tabular}
+\end{table}
 
 
 \section{实验思考}
+
+
 \section{实验小结}
 
 }
