@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  28 DEC 2025 23:47
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  28 DEC 2025 23:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -510,8 +510,7 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
 )
 Package translations Info: No language package found. I am going to use `english' as default language. on input line 92.
-
-No file exp8.aux.
+ (./exp8.aux)
 \openout1 = `exp8.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 92.
@@ -536,7 +535,7 @@ Package caption Info: listings package is loaded.
 Package caption Info: subfigure package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count350
-(c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
+ (c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 92.
@@ -616,89 +615,79 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 [5]
 
 [6]
-
-c:/latex_s/Latex/IC/exp8/exp8.tex:356: LaTeX Error: File `' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.356 \includegraphics[width=0.75\textwidth]{}
-                                              
-I could not locate the file with any of these extensions:
-.pdf,.PDF,.ai,.AI,.png,.PNG,.jpg,.JPG,.jpeg,.JPEG,.jp2,.JP2,.jpf,.JPF,.bmp,.BMP,.ps,.PS,.eps,.EPS,.mps,.MPS
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-File: C:/latex_s/latex_image/20251210/5.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/5.png>
+File: C:/latex_s/latex_image/20251210/1.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/1.png>
 
 
 [7]
+File: C:/latex_s/latex_image/20251210/5.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/5.png>
 File: C:/latex_s/latex_image/20251210/4.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/4.png>
-File: C:/latex_s/latex_image/20251210/12.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/12.png>
 
 
 [8]
+File: C:/latex_s/latex_image/20251210/12.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/12.png>
 File: C:/latex_s/latex_image/20251210/11.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/11.png>
-File: C:/latex_s/latex_image/20251210/9.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/9.png>
 
 
 [9]
+File: C:/latex_s/latex_image/20251210/9.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/9.png>
 File: C:/latex_s/latex_image/20251210/14.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/14.png>
-File: C:/latex_s/latex_image/20251210/15.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/15.png>
 
 
 [10]
+File: C:/latex_s/latex_image/20251210/15.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/15.png>
 File: C:/latex_s/latex_image/20251210/design.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/design.png>
-File: C:/latex_s/latex_image/20251210/power.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/power.png>
 
 
 [11]
+File: C:/latex_s/latex_image/20251210/power.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/power.png>
 File: C:/latex_s/latex_image/20251210/dc.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/dc.png>
-File: C:/latex_s/latex_image/20251210/stb.png Graphic file (type bmp)
-<C:/latex_s/latex_image/20251210/stb.png>
 
 
 [12]
+File: C:/latex_s/latex_image/20251210/stb.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/stb.png>
 File: C:/latex_s/latex_image/20251210/ac1.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/ac1.png>
+
+
+[13]
 File: C:/latex_s/latex_image/20251210/ac2.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/ac2.png>
 
 
-[13]
+[14]
 File: C:/latex_s/latex_image/20251210/slew_rate2.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/slew_rate2.png>
-
-
-[14]
 File: C:/latex_s/latex_image/20251210/slew_rate.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/slew_rate.png>
 
 
-[15] (./exp8.aux)
+[15]
+
+[16] (./exp8.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16960 strings out of 473832
- 441368 string characters out of 5733158
- 792395 words of memory out of 5000000
- 39801 multiletter control sequences out of 15000+600000
+ 16935 strings out of 473832
+ 441389 string characters out of 5733158
+ 792388 words of memory out of 5000000
+ 39773 multiletter control sequences out of 15000+600000
  604202 words of font info for 113 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  93i,13n,111p,441b,565s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on exp8.pdf (15 pages).
+Output written on exp8.pdf (16 pages).
