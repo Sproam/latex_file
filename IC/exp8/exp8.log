@@ -1,9 +1,9 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  29 DEC 2025 11:45
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.4.14)  30 DEC 2025 20:39
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**c:/latex_s/Latex/IC/exp8/exp8
+**c:/latex_s/Latex/IC/exp8/exp8.tex
 (c:/latex_s/Latex/IC/exp8/exp8.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -671,25 +671,32 @@ File: C:/latex_s/latex_image/20251210/slew_rate2.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/slew_rate2.png>
 File: C:/latex_s/latex_image/20251210/slew_rate.png Graphic file (type bmp)
 <C:/latex_s/latex_image/20251210/slew_rate.png>
+File: C:/latex_s/latex_image/20251210/noise1.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/noise1.png>
 
 
 [15]
+File: C:/latex_s/latex_image/20251210/noise2.png Graphic file (type bmp)
+<C:/latex_s/latex_image/20251210/noise2.png>
+
 
 [16]
 
-[17] (./exp8.aux)
+[17]
+
+[18] (./exp8.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 16935 strings out of 473832
- 441389 string characters out of 5733158
+ 16973 strings out of 473832
+ 442505 string characters out of 5733158
  795388 words of memory out of 5000000
- 39773 multiletter control sequences out of 15000+600000
+ 39811 multiletter control sequences out of 15000+600000
  604202 words of font info for 113 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,13n,111p,442b,565s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,13n,111p,446b,565s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on exp8.pdf (17 pages).
+Output written on exp8.xdv (18 pages, 113720 bytes).

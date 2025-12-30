@@ -1,0 +1,141 @@
+\documentclass[UTF8]{ctexart}
+\ctexset{section={format={\Large\bfseries}}}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfigure}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{siunitx}
+\usepackage{xeCJK}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{tabularx}
+\definecolor{mycolor}{RGB}{0,136,204}
+
+% ---------------- 可编辑字段 ----------------
+\newcommand{\StudentID}{23309166}
+\newcommand{\StudentName}{谢嘉锐}
+\newcommand{\Score}{} % 分数留空
+\newcommand{\MainTitleA}{课程实验报告}
+\newcommand{\MainTitleB}{实模拟集成电路版图设计实验}
+\newcommand{\ExperimentTitle}{\huge \textbf{期末考试}}
+\newcommand{\CourseName}{模拟集成电路版图设计实验}
+\newcommand{\AcademicYear}{2025--2026}
+\newcommand{\Semester}{1}
+\newcommand{\Institute}{中山大学电子与信息工程学院（微电子学院）}
+\newcommand{\DatePlace}{\today，广州}
+% ------------------------------------------
+
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+
+    % 顶部：学号 | 姓名 | 分数
+    \noindent
+    {\large
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}
+                                    >{\centering\arraybackslash}p{.41\textwidth}
+                                    >{\centering\arraybackslash}p{.33\textwidth}@{}}
+        学号：\StudentID & 姓名：\StudentName & 分数：\Score \\
+    \end{tabularx}
+    }
+    \vspace{2cm}
+
+    % 主标题（两行）
+    \begin{center}
+        {\zihao{1}\bfseries \MainTitleA \par}
+        \vspace{0.6cm}
+        {\zihao{1}\bfseries \MainTitleB \par}
+    \end{center}
+
+    \vspace{3.2cm}
+
+    % 实验题目
+    \begin{center}
+        {\zihao{3} \ExperimentTitle \par}
+    \end{center}
+
+    \vfill
+
+    % 课程信息
+    \begin{center}
+        \zihao{4}
+            课程名：\CourseName \\
+            \AcademicYear 学年\quad 第 \Semester\ 学期 \\
+    \end{center}
+
+    \vfill
+
+    % 学院与日期
+    \begin{center}
+        {\zihao{3} \Institute \par}
+        \vspace{0.8cm}
+        {\zihao{-4} \DatePlace \par}
+    \end{center}
+
+    \clearpage
+}
+
+\graphicspath{{C:/latex_s/latex_image/20251230}}
+
+\begin{document}
+\makecover
+\pagestyle{plain}
+
+\vspace*{-0.5cm}
+{\fontsize{12pt}{14.4pt}\selectfont
+\setlength{\parindent}{2em}
+\section{实验目的}
+\begin{itemize}
+    \item 
+\end{itemize}
+
+
+\section{实验内容}
+
+\subsection{实验要求}
+
+\begin{itemize}
+    \item 
+\end{itemize}
+
+\subsection{DC仿真}
+
+
+
+
+\subsection{AC仿真}
+
+
+
+\subsection{Tran仿真}
+
+
+
+\subsection{版图设计}
+
+\subsection{DRC}
+
+\subsection{LVS}
+
+\subsection{PEX}
+
+\subsection{后仿}
+
+\section{实验思考}
+
+\section{实验小结}
+
+
+
+
+}
+\end{document}
+
+

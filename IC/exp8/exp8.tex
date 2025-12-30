@@ -372,7 +372,7 @@ $I_B$ & 偏置电流 & \multicolumn{4}{c}{$20 \mu A$} \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{4}
-\caption{}
+\caption{DC仿真结果图}
 %\label{fig:}
 \end{figure}
 
@@ -548,6 +548,24 @@ STB仿真结果如下，分析其低频增益，对于第一级，等效跨导�
 \centering
 \includegraphics[width=0.75\textwidth]{slew_rate}
 \caption{压摆率测试结果}
+%\label{fig:}
+\end{figure}
+
+\subsection{Noise仿真}
+
+对电路进行noise仿真，结果如下图所示，总噪声为$1.30\times 10^{-7}\,V^2$，总输入参考噪声为$1.59\times 10^{-7}\,V^2$，输入参考噪声电压略大于总噪声功率，这是因为连接成单位增益缓冲器后，低频增益等于1，而积分上限为-3dB带宽处，导致总的等效增益略小1，符合理论。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{noise1}
+\caption{噪声谱密度图像}
+%\label{fig:}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{noise2}
+\caption{noise summary}
 %\label{fig:}
 \end{figure}
 
